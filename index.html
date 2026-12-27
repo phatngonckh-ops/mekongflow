@@ -3800,6 +3800,337 @@
             }
         }
 
+        /* === PANDORA-STYLE MINIMAL HEADER & FULL-WIDTH MEGA MENU (DESKTOP) === */
+        @media (min-width: 981px) {
+            /* Ẩn nút 3 gạch trên desktop để chỉ còn 1 thanh điều hướng thống nhất */
+            .menu-btn {
+                display: none !important;
+            }
+            .navbar {
+                background: #ffffff !important;
+                border-bottom: 1px solid #eceef2 !important;
+            }
+            .navbar .nav-inner {
+                padding-left: 1.25rem !important;
+            }
+            /* Thanh tab tối giản có gạch chân mảnh khi hover/active như Pandora */
+            .navbar .nav-pill-group {
+                background: transparent !important;
+                border: none !important;
+                box-shadow: none !important;
+                border-radius: 0 !important;
+                padding: 0 !important;
+                gap: 0.35rem !important;
+            }
+            .navbar .nav-tab {
+                position: relative;
+                background: transparent !important;
+                box-shadow: none !important;
+                border-radius: 0 !important;
+                padding: 0.65rem 0.85rem !important;
+                font-size: 0.92rem !important;
+                font-weight: 500 !important;
+                color: #1f2937 !important;
+                transition: color 0.2s ease;
+            }
+            .navbar .nav-tab::after {
+                content: "";
+                position: absolute;
+                left: 0.85rem;
+                right: 0.85rem;
+                bottom: 0;
+                height: 2px;
+                background: #111827;
+                transform: scaleX(0);
+                transform-origin: center;
+                transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+            }
+            .navbar .nav-tab:hover,
+            .navbar .nav-tab.active,
+            .navbar .nav-tab.mega-open {
+                color: #111827 !important;
+                font-weight: 600 !important;
+            }
+            .navbar .nav-tab:hover::after,
+            .navbar .nav-tab.active::after,
+            .navbar .nav-tab.mega-open::after {
+                transform: scaleX(1);
+            }
+            .navbar .nav-tab.active::after {
+                background: var(--cobalt);
+            }
+            .navbar .nav-tab .tag-pro {
+                background: var(--cobalt-soft) !important;
+                color: var(--cobalt) !important;
+                box-shadow: none !important;
+                font-size: 0.64rem !important;
+                padding: 0.12rem 0.38rem !important;
+                margin-left: 0.25rem;
+            }
+        }
+
+        /* Ẩn nút Tiện ích trên mobile (đã gom vào Hamburger Menu) */
+        @media (max-width: 980px) {
+            .nav-mega-trigger,
+            .mega-menu-panel,
+            .mega-menu-backdrop {
+                display: none !important;
+            }
+        }
+
+        .mega-menu-backdrop {
+            position: fixed;
+            inset: 0;
+            top: 66px;
+            background: rgba(17, 24, 39, 0.18);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.28s ease;
+            z-index: 95;
+        }
+        .mega-menu-backdrop.is-open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .mega-menu-panel {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: #ffffff;
+            border-top: 1px solid #f0f1f5;
+            border-bottom: 1px solid rgba(17, 24, 39, 0.08);
+            box-shadow: 0 24px 48px rgba(17, 24, 39, 0.09);
+            z-index: 110;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: opacity 0.28s ease, transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.28s ease;
+            pointer-events: none;
+        }
+        .mega-menu-panel.is-open {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+
+        .mega-inner {
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 2rem 1.75rem 2.25rem;
+            display: grid;
+            grid-template-columns: 1.05fr 1.35fr 1.1fr 1.05fr 1.1fr 1.15fr;
+            gap: 1.75rem;
+            align-items: start;
+        }
+        @media (max-width: 1180px) {
+            .mega-inner {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 1.4rem;
+            }
+        }
+
+        .mega-lead-title {
+            font-size: 0.92rem;
+            font-weight: 800;
+            letter-spacing: 0.09em;
+            color: #111827;
+            margin-bottom: 0.9rem;
+        }
+        .mega-tax-box {
+            padding-top: 0.2rem;
+        }
+        .mega-tax-lbl {
+            font-size: 0.74rem;
+            color: #6b7280;
+            margin-bottom: 0.2rem;
+        }
+        .mega-tax-val {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--cobalt);
+            margin-bottom: 0.35rem;
+        }
+        .mega-tax-note {
+            font-size: 0.75rem;
+            line-height: 1.45;
+            color: #6b7280;
+            margin: 0 0 0.7rem;
+        }
+
+        .mega-col-title {
+            font-size: 0.78rem;
+            font-weight: 500;
+            color: #9ca3af;
+            margin-bottom: 0.95rem;
+            letter-spacing: 0.02em;
+        }
+
+        .mega-list {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 0.65rem;
+        }
+        .mega-list-icons {
+            gap: 0.55rem;
+        }
+
+        .mega-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.65rem;
+            width: 100%;
+            background: none;
+            border: none;
+            padding: 0.15rem 0;
+            font: inherit;
+            font-size: 0.84rem;
+            font-weight: 500;
+            color: #1f2937;
+            text-align: left;
+            text-decoration: none;
+            cursor: pointer;
+            transition: color 0.18s ease, transform 0.18s ease;
+        }
+        .mega-link:hover {
+            color: var(--cobalt);
+            transform: translateX(2px);
+        }
+        .mega-link-muted {
+            cursor: default;
+            color: #6b7280;
+        }
+        .mega-link-muted:hover {
+            color: #6b7280;
+            transform: none;
+        }
+
+        .mega-ico {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: #f3f4f6;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: background 0.18s ease;
+        }
+        .mega-link:hover .mega-ico {
+            background: var(--cobalt-soft);
+        }
+        .mega-ico img {
+            width: 21px;
+            height: 21px;
+            object-fit: contain;
+        }
+
+        .mega-active-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--cobalt);
+            opacity: 0;
+            margin-left: auto;
+            transition: opacity 0.2s ease;
+        }
+        .mega-link[aria-pressed="true"] {
+            color: var(--cobalt);
+            font-weight: 700;
+        }
+        .mega-link[aria-pressed="true"] .mega-active-dot {
+            opacity: 1;
+        }
+
+        .mega-soon {
+            font-size: 0.65rem;
+            font-weight: 700;
+            background: #fef3c7;
+            color: #92400e;
+            padding: 0.12rem 0.45rem;
+            border-radius: 999px;
+            margin-left: auto;
+            white-space: nowrap;
+        }
+
+        .mega-privacy-note {
+            margin: 0.85rem 0 0;
+            padding-top: 0.75rem;
+            border-top: 1px solid #f3f4f6;
+            font-size: 0.73rem;
+            line-height: 1.5;
+            color: #6b7280;
+        }
+
+        .mega-promo-card {
+            background: linear-gradient(145deg, #1e45d6 0%, #3b82f6 55%, #60a5fa 100%);
+            color: #ffffff;
+            border-radius: 14px;
+            padding: 1.45rem 1.2rem;
+            cursor: pointer;
+            text-align: center;
+            box-shadow: 0 14px 28px rgba(30, 69, 214, 0.2);
+            transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease;
+        }
+        .mega-promo-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 18px 34px rgba(30, 69, 214, 0.28);
+        }
+        .mega-promo-eyebrow {
+            font-size: 0.64rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            opacity: 0.9;
+            margin-bottom: 0.45rem;
+        }
+        .mega-promo-big {
+            font-family: "Fraunces", "Newsreader", Georgia, serif;
+            font-size: 2.35rem;
+            font-weight: 700;
+            line-height: 1;
+            margin-bottom: 0.55rem;
+        }
+        .mega-promo-big span {
+            font-family: "Plus Jakarta Sans", sans-serif;
+            font-size: 0.82rem;
+            font-weight: 600;
+            opacity: 0.9;
+        }
+        .mega-promo-sub {
+            font-size: 0.74rem;
+            line-height: 1.4;
+            opacity: 0.92;
+        }
+        .mega-promo-foot {
+            margin-top: 0.65rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.2rem;
+            font-size: 0.72rem;
+            color: #6b7280;
+        }
+        .mega-text-cta {
+            background: none;
+            border: none;
+            padding: 0;
+            font: inherit;
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: #111827;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            cursor: pointer;
+            align-self: flex-start;
+        }
+        .mega-text-cta:hover {
+            color: var(--cobalt);
+        }
+
         /* Chế độ chữ to: cỡ chữ gốc nằm ở thẻ html nên phải đổi ở đây */
         /* Dropdown nhỏ gọn, thả từ từ từng mục nối tiếp nhau */
         @keyframes mfDropIn {
@@ -4167,6 +4498,7 @@
       <button class="nav-tab" data-page="ledger">Sổ thu/chi</button>
       <button class="nav-tab" data-page="stats">Thống kê</button>
       <button class="nav-tab" data-page="forecast">Dự báo <span class="tag-pro">PRO</span></button>
+      <button type="button" class="nav-tab nav-mega-trigger" id="megaMenuTrigger" aria-expanded="false" aria-controls="megaMenuPanel">Tiện ích</button>
     </nav>
 
     <div class="nav-right">
@@ -4181,6 +4513,154 @@
           <span id="headerPlanText">FREE TRIAL</span>
         </span>
       </button>
+    </div>
+  </div>
+
+  <!-- MEGA MENU FULL-WIDTH (PHONG CÁCH PANDORA CHO DESKTOP) -->
+  <div class="mega-menu-backdrop" id="megaBackdrop" aria-hidden="true"></div>
+  <div class="mega-menu-panel" id="megaMenuPanel" role="region" aria-label="Tiện ích & Danh mục MekongFlow">
+    <div class="mega-inner">
+      <!-- Cột 1: Tiêu đề lớn & Trạng thái mốc thuế -->
+      <div class="mega-col mega-col-lead">
+        <div class="mega-lead-title">TIỆN ÍCH</div>
+        <div class="mega-tax-box">
+          <div class="mega-tax-lbl">Doanh thu lũy kế năm nay</div>
+          <div class="mega-tax-val" id="megaRevenue">0đ</div>
+          <p class="mega-tax-note" id="megaTaxNote">Theo ngưỡng 1 tỷ/năm (NĐ 141/2026/NĐ-CP).</p>
+          <button type="button" class="mega-text-cta" data-mega-page="overview" data-mega-target="ovTaxBar">Xem thanh tiến độ →</button>
+        </div>
+      </div>
+
+      <!-- Cột 2: Dòng tiền & Thuế (có icon tròn tinh tế) -->
+      <div class="mega-col">
+        <div class="mega-col-title">Dòng tiền &amp; Thuế</div>
+        <ul class="mega-list mega-list-icons">
+          <li>
+            <button type="button" class="mega-link" data-mega-page="overview" data-mega-target="ovTaxBar">
+              <span class="mega-ico"><img src="assets/icons/ico-scale.png" alt="" /></span>
+              <span>Theo dõi mốc 1 tỷ/năm</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="mega-link" data-mega-page="forecast" data-mega-target="exportProfileBtn">
+              <span class="mega-ico"><img src="assets/icons/ico-folder-chart.png" alt="" /></span>
+              <span>Xuất Hồ sơ dòng tiền (PDF)</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="mega-link" data-mega-click="csvIn" data-mega-page="ledger">
+              <span class="mega-ico"><img src="assets/icons/ico-receipt.png" alt="" /></span>
+              <span>Nhập sổ từ Excel / CSV</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="mega-link" data-mega-click="csvOut">
+              <span class="mega-ico"><img src="assets/icons/ico-search-doc.png" alt="" /></span>
+              <span>Tải sổ về máy (Excel / CSV)</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="mega-link" data-mega-page="pricing">
+              <span class="mega-ico"><img src="assets/icons/ico-wallet-card.png" alt="" /></span>
+              <span>Bảng giá &amp; Gói dịch vụ</span>
+            </button>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Cột 3: Tùy chỉnh trải nghiệm -->
+      <div class="mega-col">
+        <div class="mega-col-title">Trải nghiệm</div>
+        <ul class="mega-list">
+          <li>
+            <button type="button" class="mega-link" data-mega-ui="simple">
+              <span>Chế độ Đơn giản (Chữ to)</span>
+              <span class="mega-active-dot" aria-hidden="true"></span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="mega-link" data-mega-ui="fast">
+              <span>Chế độ Nhanh (Tiêu chuẩn)</span>
+              <span class="mega-active-dot" aria-hidden="true"></span>
+            </button>
+          </li>
+          <li>
+            <span class="mega-link mega-link-muted">
+              <span>Tách ví Kinh doanh / Gia đình</span>
+              <span class="mega-soon">Sắp ra mắt</span>
+            </span>
+          </li>
+          <li>
+            <button type="button" class="mega-link" data-mega-page="ledger" data-mega-target="form-chi-tieu">
+              <span>Ghi thu chi nhanh</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="mega-link" data-mega-page="forecast">
+              <span>Xem dự báo 30 ngày</span>
+            </button>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Cột 4: Dữ liệu & Bảo mật -->
+      <div class="mega-col">
+        <div class="mega-col-title">Dữ liệu &amp; Bảo mật</div>
+        <ul class="mega-list">
+          <li>
+            <button type="button" class="mega-link" data-mega-click="csvOut">
+              <span>Tải bản sao dữ liệu</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="mega-link" data-mega-click="wipeBtn">
+              <span>Xóa toàn bộ sổ</span>
+            </button>
+          </li>
+          <li>
+            <a class="mega-link" href="https://zalo.me/0911142446" target="_blank" rel="noopener">
+              <span>Yêu cầu xóa tài khoản</span>
+            </a>
+          </li>
+        </ul>
+        <p class="mega-privacy-note">Không giữ tiền, không bán dữ liệu. Tuân thủ Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15.</p>
+      </div>
+
+      <!-- Cột 5: Hỗ trợ & Giới thiệu -->
+      <div class="mega-col">
+        <div class="mega-col-title">Hỗ trợ &amp; Giới thiệu</div>
+        <ul class="mega-list">
+          <li>
+            <a class="mega-link" href="https://zalo.me/0911142446" target="_blank" rel="noopener">
+              <span>Nhắn Zalo hỗ trợ</span>
+            </a>
+          </li>
+          <li>
+            <a class="mega-link" href="tel:0911142446">
+              <span>Gọi điện: 0911 142 446</span>
+            </a>
+          </li>
+          <li>
+            <button type="button" class="mega-link" data-mega-page="home">
+              <span>Hướng dẫn nhanh 1 phút</span>
+            </button>
+          </li>
+        </ul>
+        <p class="mega-privacy-note"><strong>Nhóm SV UEH Mekong:</strong> Ngô Lý Huỳnh Phát, Phạm Chí Trung, Nguyễn Minh Anh.<br />GVHD: Bùi Lệ Vi.</p>
+      </div>
+
+      <!-- Cột 6: Thẻ nổi bật bên phải (giống thẻ Promo của Pandora) -->
+      <div class="mega-col mega-col-promo">
+        <div class="mega-promo-card" data-mega-page="pricing" role="button" tabindex="0">
+          <div class="mega-promo-eyebrow">GÓI PRO &amp; STUDENT</div>
+          <div class="mega-promo-big">59K<span>/tháng</span></div>
+          <div class="mega-promo-sub">Ưu đãi sinh viên chỉ 29K · Dự báo 30 ngày &amp; Hồ sơ PDF</div>
+        </div>
+        <div class="mega-promo-foot">
+          <span>*Miễn phí gói Cơ bản trọn đời.</span>
+          <button type="button" class="mega-text-cta" data-mega-page="pricing">Xem bảng giá</button>
+        </div>
+      </div>
     </div>
   </div>
 </header>
@@ -6031,6 +6511,86 @@ goToPage(location.hash.slice(1));
       menu.close();
     }
   });
+
+  // === MEGA MENU FULL-WIDTH (PANDORA STYLE CHO DESKTOP) ===
+  const megaTrigger = byId("megaMenuTrigger");
+  const megaPanel = byId("megaMenuPanel");
+  const megaBackdrop = byId("megaBackdrop");
+
+  const syncMegaState = () => {
+    refreshTax();
+    const revEl = byId("megaRevenue");
+    const noteEl = byId("megaTaxNote");
+    if (revEl) revEl.textContent = byId("menuRevenue")?.textContent || "0đ";
+    if (noteEl) noteEl.textContent = byId("menuTaxNote")?.textContent || "";
+    const curMode = document.body.classList.contains("simple-mode") ? "simple" : "fast";
+    if (megaPanel) {
+      megaPanel.querySelectorAll("[data-mega-ui]").forEach((b) =>
+        b.setAttribute("aria-pressed", String(b.dataset.megaUi === curMode))
+      );
+    }
+  };
+
+  if (megaTrigger && megaPanel) {
+    let megaTimer = null;
+    const openMega = () => {
+      clearTimeout(megaTimer);
+      syncMegaState();
+      megaPanel.classList.add("is-open");
+      if (megaBackdrop) megaBackdrop.classList.add("is-open");
+      megaTrigger.classList.add("mega-open");
+      megaTrigger.setAttribute("aria-expanded", "true");
+    };
+    const closeMega = () => {
+      clearTimeout(megaTimer);
+      megaPanel.classList.remove("is-open");
+      if (megaBackdrop) megaBackdrop.classList.remove("is-open");
+      megaTrigger.classList.remove("mega-open");
+      megaTrigger.setAttribute("aria-expanded", "false");
+    };
+    const scheduleCloseMega = () => {
+      clearTimeout(megaTimer);
+      megaTimer = setTimeout(() => {
+        if (!megaPanel.matches(":hover") && !megaTrigger.matches(":hover")) {
+          closeMega();
+        }
+      }, 180);
+    };
+
+    megaTrigger.addEventListener("mouseenter", openMega);
+    megaTrigger.addEventListener("mouseleave", scheduleCloseMega);
+    megaTrigger.addEventListener("click", () => {
+      if (megaPanel.classList.contains("is-open")) closeMega();
+      else openMega();
+    });
+    megaPanel.addEventListener("mouseenter", () => clearTimeout(megaTimer));
+    megaPanel.addEventListener("mouseleave", scheduleCloseMega);
+    if (megaBackdrop) megaBackdrop.addEventListener("click", closeMega);
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && megaPanel.classList.contains("is-open")) closeMega();
+    });
+
+    megaPanel.addEventListener("click", (e) => {
+      const uiBtn = e.target.closest("[data-mega-ui]");
+      if (uiBtn) {
+        const mode = uiBtn.dataset.megaUi;
+        localStorage.setItem("mf_ui_mode", mode);
+        applyMode(mode);
+        syncMegaState();
+        return;
+      }
+      const actionEl = e.target.closest("[data-mega-page], [data-mega-click]");
+      if (!actionEl) return;
+      const { megaPage, megaTarget, megaClick } = actionEl.dataset;
+      closeMega();
+      if (megaPage && typeof goToPage === "function") goToPage(megaPage);
+      if (megaClick && byId(megaClick)) byId(megaClick).click();
+      if (megaTarget && byId(megaTarget)) {
+        setTimeout(() => byId(megaTarget).scrollIntoView({ behavior: "smooth", block: "center" }), 100);
+      }
+    });
+  }
 
   byId("menuClose").addEventListener("click", () => menu.close());
 
