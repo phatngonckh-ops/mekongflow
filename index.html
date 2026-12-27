@@ -3514,29 +3514,7 @@
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
     <style>
-    /* Menu chỉ còn chữ, không ô tròn */
-    .navbar .nav-pill-group { background: none; border: none; box-shadow: none; border-radius: 0; padding: 0; }
-    .navbar .nav-tab,
-    .navbar .nav-tab:hover,
-    .navbar .nav-tab.active { background: none; box-shadow: none; border-radius: 6px; }
-    .navbar .nav-tab.active { color: var(--cobalt); font-weight: 700; }
-    .navbar .nav-tab .tag-pro { background: none; box-shadow: none; color: var(--cobalt); padding: 0; }
-
-    /* Máy tính: đưa menu sang bên trái */
-    @media (min-width: 981px) {
-    body { padding-left: 220px; }
-    .navbar { position: fixed; top: 0; bottom: 0; left: 0; width: 220px; overflow-y: auto;
-    border-bottom: none; border-right: 1px solid var(--border); }
-    .navbar .nav-inner { flex-direction: column; align-items: stretch; justify-content: flex-start;
-    min-height: 100%; max-width: none; margin: 0; padding: 1.25rem 0.9rem; gap: 1.75rem; }
-    .navbar .nav-pill-group { flex-direction: column; gap: 0.25rem; }
-    .navbar .nav-tab { text-align: left; font-size: 0.98rem; padding: 0.65rem 0.5rem; }
-    .navbar .nav-right { flex-direction: column; align-items: stretch; margin-top: auto; }
-    .navbar .auth-pill-btn { justify-content: center; }
-    }
-    
-
-        /* Menu 3 gạch */
+    /* Menu 3 gạch */
         .menu-btn {
             position: absolute;
             top: 14px;
@@ -3662,144 +3640,66 @@
             padding: 0.15rem 0.55rem;
         }
         /* Chế độ chữ to: cỡ chữ gốc nằm ở thẻ html nên phải đổi ở đây */
-        /* Mục lục cố định bên trái: mượt mà, không icon thừa */
-        .sb-accordion {
-            display: none;
+        /* Dropdown mượt ngay dưới nút 3 gạch khi rê chuột tới */
+        .side-menu {
+            position: fixed;
+            top: 62px;
+            left: 12px;
+            right: auto;
+            bottom: auto;
+            width: min(330px, calc(100vw - 24px));
+            height: auto;
+            max-height: calc(100vh - 78px);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 0.75rem;
+            box-shadow: 0 18px 42px rgba(17, 24, 39, 0.14);
+            z-index: 9999;
+            opacity: 0;
+            transform: translateY(-8px);
+            transition: opacity 0.22s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
         }
-        @media (min-width: 981px) {
-            .menu-btn {
-                display: none !important;
-            }
-            .navbar .nav-inner {
-                gap: 1.1rem;
-                padding-left: 0.9rem !important;
-            }
-            .sb-accordion {
-                display: flex;
-                flex-direction: column;
-                gap: 0.15rem;
-                border-top: 1px solid var(--border);
-                padding-top: 0.85rem;
-                margin-top: 0.25rem;
-            }
-            .sb-group {
-                border-radius: 10px;
-                transition: background 0.22s ease;
-            }
-            .sb-group.is-open {
-                background: rgba(30, 69, 214, 0.04);
-            }
-            .sb-trigger {
-                width: 100%;
-                display: flex;
-                align-items: center;
-                justify-content: space-between;
-                gap: 0.4rem;
-                background: none;
-                border: none;
-                padding: 0.55rem 0.5rem;
-                font: inherit;
-                font-size: 0.88rem;
-                font-weight: 600;
-                color: var(--ink);
-                text-align: left;
-                cursor: pointer;
-                border-radius: 8px;
-                transition: color 0.2s ease, background 0.2s ease;
-            }
-            .sb-trigger:hover,
-            .sb-group.is-open .sb-trigger {
-                color: var(--cobalt);
-            }
-            .sb-chev {
-                width: 6px;
-                height: 6px;
-                border-right: 1.6px solid currentColor;
-                border-bottom: 1.6px solid currentColor;
-                transform: rotate(-45deg);
-                transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
-                flex-shrink: 0;
-                opacity: 0.65;
-                margin-right: 2px;
-            }
-            .sb-group.is-open .sb-chev {
-                transform: rotate(45deg);
-                opacity: 1;
-            }
-            .sb-panel {
-                display: grid;
-                grid-template-rows: 0fr;
-                opacity: 0;
-                transition: grid-template-rows 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
-            }
-            .sb-group.is-open .sb-panel {
-                grid-template-rows: 1fr;
-                opacity: 1;
-            }
-            .sb-panel-inner {
-                overflow: hidden;
-                padding: 0 0.5rem;
-            }
-            .sb-group.is-open .sb-panel-inner {
-                padding-bottom: 0.55rem;
-            }
-            .sb-sub {
-                padding: 0.45rem 0;
-                border-top: 1px dashed rgba(17, 24, 39, 0.08);
-            }
-            .sb-sub:first-child {
-                border-top: none;
-                padding-top: 0.15rem;
-            }
-            .sb-sub strong {
-                display: block;
-                font-size: 0.8rem;
-                font-weight: 700;
-                color: var(--ink);
-                line-height: 1.3;
-            }
-            .sb-sub p {
-                margin: 0.18rem 0 0.35rem;
-                font-size: 0.74rem;
-                line-height: 1.35;
-                color: var(--muted);
-            }
-            .sb-acts {
-                display: flex;
-                flex-wrap: wrap;
-                gap: 0.3rem;
-                margin-top: 0.25rem;
-            }
-            .sb-acts button,
-            .sb-acts a {
-                font: inherit;
-                font-size: 0.72rem;
-                font-weight: 600;
-                color: var(--cobalt);
-                background: var(--cobalt-soft);
-                border: none;
-                border-radius: 999px;
-                padding: 0.25rem 0.6rem;
-                cursor: pointer;
-                text-decoration: none;
-                transition: background 0.18s ease, color 0.18s ease, transform 0.15s ease;
-            }
-            .sb-acts button:hover,
-            .sb-acts a:hover {
-                background: var(--cobalt);
-                color: #fff;
-            }
-            .sb-acts button[aria-pressed="true"] {
-                background: var(--cobalt);
-                color: #fff;
-            }
+        .side-menu[open] {
+            opacity: 1;
+            transform: translateY(0);
         }
-        /* Xóa dấu tam giác mặc định trong mobile side-menu cho gọn */
+        .side-menu::backdrop {
+            background: transparent;
+        }
+        .side-menu details {
+            border-radius: 12px;
+            margin-bottom: 0.45rem;
+            transition: background 0.2s ease, border-color 0.2s ease;
+        }
+        .side-menu details[open] {
+            background: rgba(30, 69, 214, 0.03);
+            border-color: rgba(30, 69, 214, 0.22);
+        }
         .side-menu summary {
             list-style: none;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.65rem 0.8rem;
+            font-size: 0.9rem;
+            transition: color 0.18s ease;
         }
         .side-menu summary::-webkit-details-marker {
             display: none;
+        }
+        .side-menu summary::after {
+            content: "";
+            width: 6px;
+            height: 6px;
+            border-right: 1.6px solid currentColor;
+            border-bottom: 1.6px solid currentColor;
+            transform: rotate(-45deg);
+            transition: transform 0.22s ease;
+            opacity: 0.6;
+        }
+        .side-menu details[open] summary::after {
+            transform: rotate(45deg);
+            opacity: 1;
         }
         
         html:has(body.simple-mode) {
@@ -3832,97 +3732,6 @@
       <button class="nav-tab" data-page="stats">Thống kê</button>
       <button class="nav-tab" data-page="forecast">Dự báo <span class="tag-pro">PRO</span></button>
     </nav>
-
-    <!-- MỤC LỤC CỐ ĐỊNH BÊN TRÁI (TỰ THẢ MỤC CON KHI RÊ CHUỘT) -->
-    <div class="sb-accordion" id="sidebarAccordion" aria-label="Mục lục mở rộng">
-      <div class="sb-group">
-        <button type="button" class="sb-trigger">Tiện ích dòng tiền &amp; Thuế <span class="sb-chev" aria-hidden="true"></span></button>
-        <div class="sb-panel"><div class="sb-panel-inner">
-          <div class="sb-sub">
-            <strong>Theo dõi mốc 1 tỷ/năm</strong>
-            <p>Lũy kế năm nay: <b id="sbRevenue">0đ</b>. <span id="sbTaxNote"></span></p>
-            <div class="sb-acts"><button type="button" data-menu-page="overview" data-menu-target="ovTaxBar">Xem tiến độ</button></div>
-          </div>
-          <div class="sb-sub">
-            <strong>Xuất Hồ sơ dòng tiền (PDF)</strong>
-            <p>Báo cáo 6–12 tháng cho ngân hàng.</p>
-            <div class="sb-acts"><button type="button" data-menu-page="forecast" data-menu-target="exportProfileBtn">Mở xuất hồ sơ</button></div>
-          </div>
-          <div class="sb-sub">
-            <strong>Nhập / Xuất sổ (Excel/CSV)</strong>
-            <div class="sb-acts">
-              <button type="button" data-menu-click="csvIn" data-menu-page="ledger">Nhập CSV</button>
-              <button type="button" data-menu-click="csvOut">Tải sổ về</button>
-            </div>
-          </div>
-          <div class="sb-sub">
-            <strong>Bảng giá &amp; Gói dịch vụ</strong>
-            <p>Cơ bản 0đ · Student 29k · Pro 59k</p>
-            <div class="sb-acts"><button type="button" data-menu-page="pricing">Chọn gói</button></div>
-          </div>
-        </div></div>
-      </div>
-
-      <div class="sb-group">
-        <button type="button" class="sb-trigger">Tùy chỉnh trải nghiệm <span class="sb-chev" aria-hidden="true"></span></button>
-        <div class="sb-panel"><div class="sb-panel-inner">
-          <div class="sb-sub">
-            <strong>Chế độ giao diện</strong>
-            <div class="sb-acts">
-              <button type="button" data-ui-mode="simple">Chữ to</button>
-              <button type="button" data-ui-mode="fast">Nhanh</button>
-            </div>
-          </div>
-          <div class="sb-sub">
-            <strong>Tách ví Kinh doanh / Gia đình</strong>
-            <span class="side-soon">Sắp ra mắt</span>
-          </div>
-        </div></div>
-      </div>
-
-      <div class="sb-group">
-        <button type="button" class="sb-trigger">Dữ liệu &amp; Bảo mật <span class="sb-chev" aria-hidden="true"></span></button>
-        <div class="sb-panel"><div class="sb-panel-inner">
-          <div class="sb-sub">
-            <strong>Quyền riêng tư &amp; Cam kết</strong>
-            <p>Không giữ tiền, không bán dữ liệu, tuân thủ Luật 91/2025/QH15.</p>
-          </div>
-          <div class="sb-sub">
-            <strong>Quản lý dữ liệu cá nhân</strong>
-            <div class="sb-acts">
-              <button type="button" data-menu-click="csvOut">Tải sổ</button>
-              <button type="button" data-menu-click="wipeBtn">Xóa sổ</button>
-              <a href="https://zalo.me/0911142446" target="_blank" rel="noopener">Xóa tài khoản</a>
-            </div>
-          </div>
-        </div></div>
-      </div>
-
-      <div class="sb-group">
-        <button type="button" class="sb-trigger">Hỗ trợ &amp; Giới thiệu <span class="sb-chev" aria-hidden="true"></span></button>
-        <div class="sb-panel"><div class="sb-panel-inner">
-          <div class="sb-sub">
-            <strong>Hướng dẫn nhanh</strong>
-            <div class="sb-acts">
-              <button type="button" data-menu-page="ledger" data-menu-target="form-chi-tieu">Ghi thu chi</button>
-              <button type="button" data-menu-page="forecast">Xem dự báo</button>
-            </div>
-          </div>
-          <div class="sb-sub">
-            <strong>Liên hệ hỗ trợ</strong>
-            <p>0911142446 (Zalo / Hotline)</p>
-            <div class="sb-acts">
-              <a href="https://zalo.me/0911142446" target="_blank" rel="noopener">Mở Zalo</a>
-              <a href="tel:0911142446">Gọi điện</a>
-            </div>
-          </div>
-          <div class="sb-sub">
-            <strong>Về MekongFlow</strong>
-            <p>Nhóm SV UEH Mekong · GVHD: Bùi Lệ Vi.</p>
-          </div>
-        </div></div>
-      </div>
-    </div>
 
     <div class="nav-right">
       <button type="button" class="auth-pill-btn" id="authHeaderBtn">
@@ -5735,77 +5544,43 @@ goToPage(location.hash.slice(1));
       : "Còn " + formatVND(1e9 - total) + " nữa đến ngưỡng 1 tỷ.";
   };
 
-  byId("menuBtn").addEventListener("click", () => { refreshTax(); if (!menu.open) menu.showModal(); });
-
-  // Đồng bộ dữ liệu thuế & xử lý nút bấm cho mục lục cố định bên trái (desktop)
-  const sidebarAcc = document.getElementById("sidebarAccordion");
-  const syncSidebarTax = () => {
+  let dropCloseTimer = null;
+  const openDropMenu = () => {
+    clearTimeout(dropCloseTimer);
     refreshTax();
-    const rev = byId("menuRevenue")?.textContent || "0đ";
-    const note = byId("menuTaxNote")?.textContent || "";
-    const sbRev = byId("sbRevenue");
-    const sbNote = byId("sbTaxNote");
-    if (sbRev) sbRev.textContent = rev;
-    if (sbNote) sbNote.textContent = note;
+    if (!menu.open) menu.show();
   };
-  syncSidebarTax();
-
-  if (sidebarAcc) {
-    // Rê chuột vào nhóm mục lục nào thì thả mượt mục con của nhóm đó xuống
-    sidebarAcc.querySelectorAll(".sb-group").forEach((grp) => {
-      grp.addEventListener("mouseenter", () => {
-        syncSidebarTax();
-        grp.classList.add("is-open");
-      });
-      grp.addEventListener("mouseleave", () => {
-        grp.classList.remove("is-open");
-      });
-      const trigger = grp.querySelector(".sb-trigger");
-      if (trigger) {
-        trigger.addEventListener("click", () => {
-          syncSidebarTax();
-          grp.classList.toggle("is-open");
-        });
+  const scheduleDropClose = () => {
+    clearTimeout(dropCloseTimer);
+    dropCloseTimer = setTimeout(() => {
+      if (menu.open && !menu.matches(":hover") && !byId("menuBtn").matches(":hover")) {
+        menu.close();
       }
+    }, 220);
+  };
+
+  byId("menuBtn").addEventListener("mouseenter", openDropMenu);
+  byId("menuBtn").addEventListener("mouseleave", scheduleDropClose);
+  byId("menuBtn").addEventListener("click", () => {
+    if (menu.open) { menu.close(); } else { openDropMenu(); }
+  });
+  menu.addEventListener("mouseenter", () => clearTimeout(dropCloseTimer));
+  menu.addEventListener("mouseleave", scheduleDropClose);
+
+  // Rê chuột vào từng mục trong menu thả xuống sẽ tự mở mục con mượt mà
+  menu.querySelectorAll("details").forEach((det) => {
+    det.addEventListener("mouseenter", () => {
+      det.open = true;
     });
+  });
 
-    // Chuyển tiếp sự kiện click của các nút trong mục lục bên trái
-    sidebarAcc.addEventListener("click", (e) => {
-      const modeBtn = e.target.closest("[data-ui-mode]");
-      if (modeBtn) {
-        const mode = modeBtn.dataset.uiMode;
-        localStorage.setItem("mf_ui_mode", mode);
-        applyMode(mode);
-        sidebarAcc.querySelectorAll("[data-ui-mode]").forEach((b) =>
-          b.setAttribute("aria-pressed", String(b.dataset.uiMode === mode))
-        );
-        return;
-      }
-      const btn = e.target.closest("[data-menu-page], [data-menu-click]");
-      if (!btn) return;
-      if (btn.dataset.menuPage && typeof switchPage === "function") {
-        switchPage(btn.dataset.menuPage);
-      }
-      if (btn.dataset.menuTarget) {
-        setTimeout(() => {
-          const el = byId(btn.dataset.menuTarget);
-          if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
-        }, 120);
-      }
-      if (btn.dataset.menuClick) {
-        setTimeout(() => {
-          const el = byId(btn.dataset.menuClick);
-          if (el) el.click();
-        }, 120);
-      }
-    });
+  // Bấm ra ngoài thì đóng menu thả xuống
+  document.addEventListener("click", (e) => {
+    if (menu.open && !menu.contains(e.target) && !byId("menuBtn").contains(e.target)) {
+      menu.close();
+    }
+  });
 
-    // Đồng bộ trạng thái nút chế độ giao diện lúc mới tải trang
-    const initMode = localStorage.getItem("mf_ui_mode") === "simple" ? "simple" : "fast";
-    sidebarAcc.querySelectorAll("[data-ui-mode]").forEach((b) =>
-      b.setAttribute("aria-pressed", String(b.dataset.uiMode === initMode))
-    );
-  }
   byId("menuClose").addEventListener("click", () => menu.close());
 
   menu.addEventListener("click", (e) => {
