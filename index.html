@@ -3640,6 +3640,152 @@
             padding: 0.15rem 0.55rem;
         }
         /* Chế độ chữ to: cỡ chữ gốc nằm ở thẻ html nên phải đổi ở đây */
+        /* Dropdown nhỏ gọn, thả từ từ từng mục nối tiếp nhau */
+        @keyframes mfDropIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px) scale(0.98);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+        @keyframes mfCascade {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .side-menu {
+            position: fixed;
+            top: 58px;
+            left: 12px;
+            right: auto;
+            bottom: auto;
+            width: min(225px, calc(100vw - 24px));
+            height: auto;
+            max-height: min(390px, calc(100vh - 76px));
+            border: 1px solid rgba(17, 24, 39, 0.08);
+            border-radius: 13px;
+            padding: 0.42rem;
+            background: rgba(255, 255, 255, 0.97);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 14px 32px rgba(17, 24, 39, 0.12);
+            z-index: 9999;
+            scrollbar-width: thin;
+            scrollbar-color: rgba(17, 24, 39, 0.16) transparent;
+        }
+        .side-menu::-webkit-scrollbar {
+            width: 4px;
+        }
+        .side-menu::-webkit-scrollbar-thumb {
+            background: rgba(17, 24, 39, 0.16);
+            border-radius: 999px;
+        }
+        .side-menu[open] {
+            animation: mfDropIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .side-menu::backdrop {
+            background: transparent;
+        }
+        .side-head {
+            margin-bottom: 0.3rem;
+            padding: 0.05rem 0.25rem;
+            font-size: 0.8rem;
+        }
+        .side-head .close-x {
+            outline: none;
+            width: 24px;
+            height: 24px;
+            font-size: 0.8rem;
+            border-radius: 7px;
+        }
+        .side-menu details {
+            border-radius: 9px;
+            margin-bottom: 0.25rem;
+            border-color: rgba(17, 24, 39, 0.08);
+            transition: background 0.25s ease, border-color 0.25s ease;
+        }
+        .side-menu details:last-child {
+            margin-bottom: 0;
+        }
+        /* Thả từ từ từng nhóm mục chính khi mở Menu */
+        .side-menu[open] details {
+            opacity: 0;
+            animation: mfCascade 0.36s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .side-menu[open] details:nth-of-type(1) { animation-delay: 0.05s; }
+        .side-menu[open] details:nth-of-type(2) { animation-delay: 0.13s; }
+        .side-menu[open] details:nth-of-type(3) { animation-delay: 0.21s; }
+        .side-menu[open] details:nth-of-type(4) { animation-delay: 0.29s; }
+
+        .side-menu details[open] {
+            background: rgba(30, 69, 214, 0.03);
+            border-color: rgba(30, 69, 214, 0.2);
+        }
+        /* Thả từ từ từng mục con nối tiếp nhau khi rê chuột mở nhóm */
+        .side-menu details[open] .side-item {
+            opacity: 0;
+            animation: mfCascade 0.36s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .side-menu details[open] .side-item:nth-of-type(1) { animation-delay: 0.04s; }
+        .side-menu details[open] .side-item:nth-of-type(2) { animation-delay: 0.14s; }
+        .side-menu details[open] .side-item:nth-of-type(3) { animation-delay: 0.24s; }
+        .side-menu details[open] .side-item:nth-of-type(4) { animation-delay: 0.34s; }
+
+        .side-menu summary {
+            list-style: none;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.42rem 0.55rem;
+            font-size: 0.77rem;
+            font-weight: 600;
+            transition: color 0.22s ease;
+        }
+        .side-menu summary::-webkit-details-marker {
+            display: none;
+        }
+        .side-menu summary::after {
+            content: "";
+            width: 4.5px;
+            height: 4.5px;
+            border-right: 1.4px solid currentColor;
+            border-bottom: 1.4px solid currentColor;
+            transform: rotate(-45deg);
+            transition: transform 0.28s ease;
+            opacity: 0.55;
+        }
+        .side-menu details[open] summary::after {
+            transform: rotate(45deg);
+            opacity: 1;
+        }
+        .side-item {
+            padding: 0.4rem 0.55rem;
+        }
+        .side-item strong {
+            font-size: 0.74rem;
+            line-height: 1.28;
+        }
+        .side-item p, .side-item ol {
+            font-size: 0.69rem;
+            line-height: 1.35;
+            margin: 0.12rem 0 0.3rem;
+        }
+        .side-actions {
+            gap: 0.25rem;
+        }
+        .side-actions button, .side-actions a {
+            font-size: 0.68rem;
+            padding: 0.22rem 0.5rem;
+        }
+
+        /* Chế độ chữ to: cỡ chữ gốc nằm ở thẻ html nên phải đổi ở đây */
         /* Dropdown gọn gàng, thả nhẹ nhàng trôi chậm ngay dưới nút 3 gạch */
         @keyframes mfDropIn {
             from {
