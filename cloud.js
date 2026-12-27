@@ -297,6 +297,86 @@ const SUPABASE_KEY = "sb_publishable__Ta7B75Wx1MQ7bk6y4fIAw_zmF6pwpd";
     loadPlan().catch(console.error);
   });
 
+  // ===== ĐÁNH GIÁ KHÁCH HÀNG (chỉ hiện đánh giá đã duyệt) =====
+  const starText = (n) => "★".repeat(n) + "☆".repeat(5 - n);
+  let reviewRating = 0;
+  const paintStars = () => document.querySelectorAll("#reviewStars button").forEach((b) => {
+    b.classList.toggle("on", Number(b.dataset.star) <= reviewRating);
+    b.setAttribute("aria-pressed", String(Number(b.dataset.star) === reviewRating));
+  });
+  document.querySelectorAll("#reviewStars button").forEach((b) =>
+    b.addEventListener("click", () => { reviewRating = Number(b.dataset.star); paintStars(); }));
+
+  async function renderReviews() {
+    if (!sb) return;
+    const rows = check(await sb.from("reviews").select("name,rating,comment,created_at")
+      .eq("status", "approved").order("created_at", { ascending: false }).limit(50));
+    document.getElementById("reviewList").innerHTML = rows.map((r) => `
+      <li class="review-item">
+        <div><strong>${esc(r.name)}</strong><small>${esc(new Date(r.created_at).toLocaleDateString("vi-VN"))}</small></div>
+        <div class="review-stars" aria-label="${Number(r.rating)} trên 5 sao">${starText(Number(r.rating))}</div>
+        <p>${esc(r.comment)}</p>
+      </li>`).join("");
+    document.getElementById("reviewEmptyMsg").classList.toggle("hidden", rows.length > 0);
+    const summary = document.getElementById("reviewSummary");
+    const avg = rows.reduce((s, r) => s + Number(r.rating), 0) / (rows.length || 1);
+    summary.textContent = "★ " + avg.toFixed(1).replace(".", ",") + " / 5 từ " + rows.length + " đánh giá gần nhất";
+    summary.classList.toggle("hidden", rows.length === 0);
+  }
+
+  document.getElementById("reviewForm")?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const name = document.getElementById("reviewName").value.trim();
+    const comment = document.getElementById("reviewComment").value.trim();
+    if (!sb) return showToast("Chưa cấu hình được kết nối cloud.");
+    if (!name || !comment) return showToast("Vui lòng nhập tên và bình luận.");
+    if (!reviewRating) return showToast("Vui lòng chọn số sao.");
+    const btn = document.getElementById("reviewSubmitBtn");
+    btn.disabled = true;
+    const { error } = await sb.from("reviews").insert({ name, rating: reviewRating, comment });
+    btn.disabled = false;
+    if (error) return showToast("Gửi đánh giá chưa thành công, vui lòng thử lại.");
+    e.target.reset();
+    reviewRating = 0;
+    paintStars();
+    showToast("✓ Cảm ơn bạn! Đánh giá đang chờ duyệt.");
+  });
+
+  async function renderAdminReviews() {
+    const listEl = document.getElementById("adminReviewList");
+    const rows = check(await sb.from("reviews").select("*").order("status", { ascending: false }).order("created_at", { ascending: false }).limit(200));
+    listEl.innerHTML = "";
+    document.getElementById("adminReviewEmptyMsg").classList.toggle("hidden", rows.length > 0);
+    rows.forEach((r) => {
+      const isApp = r.status === "approved";
+      const li = document.createElement("li");
+      li.className = "admin-req-item";
+      li.innerHTML = `
+        <div style="min-width:0; overflow-wrap:anywhere;">
+          <strong>${esc(r.name)}</strong> <span class="review-stars">${starText(Number(r.rating))}</span>
+          <small>${esc(r.comment)}</small>
+        </div>
+        <div style="display:flex; align-items:center; gap:0.4rem;">
+          <span class="status-chip ${isApp ? "status-approved" : "status-pending"}">${isApp ? "Đã duyệt" : "Chờ duyệt"}</span>
+          <button type="button" data-act="toggle" class="${isApp ? "act-btn" : "btn-cobalt"}">${isApp ? "Ẩn" : "Duyệt"}</button>
+          <button type="button" data-act="del" class="act-btn act-del">Xóa</button>
+        </div>`;
+      li.querySelector('[data-act="toggle"]').addEventListener("click", () =>
+        moderate(sb.from("reviews").update({ status: isApp ? "pending" : "approved" }).eq("id", r.id)));
+      li.querySelector('[data-act="del"]').addEventListener("click", () => {
+        if (confirm("Xóa hẳn đánh giá của " + r.name + "?")) moderate(sb.from("reviews").delete().eq("id", r.id));
+      });
+      listEl.appendChild(li);
+    });
+  }
+
+  async function moderate(query) {
+    const { error } = await query;
+    if (error) return showToast("Không thực hiện được, vui lòng thử lại.");
+    renderAdminReviews().catch(console.error);
+    renderReviews().catch(console.error);
+  }
+
   // ===== BẢNG ADMIN (quyền thật được kiểm tra ở database) =====
   async function renderAdminList() {
     const listEl = document.getElementById("adminReqList");
@@ -348,6 +428,7 @@ const SUPABASE_KEY = "sb_publishable__Ta7B75Wx1MQ7bk6y4fIAw_zmF6pwpd";
     if (!user || !isAdmin(user.email)) return showToast("Chỉ tài khoản Admin mới có quyền duyệt PRO!");
     adminModal.classList.remove("hidden");
     renderAdminList().catch(() => showToast("Không tải được danh sách."));
+    renderAdminReviews().catch(() => showToast("Không tải được đánh giá."));
   };
   document.getElementById("adminHeaderBtn")?.addEventListener("click", openAdminPanel);
   document.getElementById("profileAdminBtn")?.addEventListener("click", () => { authModal.classList.add("hidden"); openAdminPanel(); });
@@ -374,6 +455,7 @@ const SUPABASE_KEY = "sb_publishable__Ta7B75Wx1MQ7bk6y4fIAw_zmF6pwpd";
   // Xóa dữ liệu đăng nhập giả của bản cũ
   ["mf_current_user_v4", "mf_pro_requests_v4", "mf_pro_approved_v4"].forEach((k) => localStorage.removeItem(k));
   syncAuthUI();
+  renderReviews().catch(console.error);
   // setTimeout: tránh gọi Supabase ngay bên trong callback đăng nhập (dễ bị treo)
   sb?.auth.onAuthStateChange((_event, session) => setTimeout(() => onSession(session), 0));
 })();
