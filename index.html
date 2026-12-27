@@ -5083,6 +5083,13 @@ html[data-theme="dark"] body .toast { background: #1e293b !important; color: #f8
   .mf-tax b { font-size: 1.35rem; }
   .mf-tax small, .mf-tax span, .mf-note { font-size: .8rem; color: var(--muted); }
   .mf-note { margin: 16px 4px; line-height: 1.5; }
+
+  /* Nút 3 gạch ở giao diện tối */
+  html[data-theme="dark"] body .menu-btn { background: #162033 !important; border-color: #374151 !important; }
+  html[data-theme="dark"] body .menu-btn span { background: #e5e7eb !important; }
+  /* Đường nối 4 widget */
+  html[data-theme="dark"] body .circuit-path:not(.active) { stroke: rgba(147, 197, 253, .55); }
+  @media (max-width: 780px) { .circuit-path:not(.active) { stroke-width: 2.4; } html:not([data-theme="dark"]) .circuit-path:not(.active) { stroke: rgba(30, 69, 214, .4); } }
 </style>
 </head>
 <body>
@@ -7519,6 +7526,37 @@ goToPage(location.hash.slice(1));
   if (navBtn) navBtn.addEventListener('click', toggleTheme);
   const megaBtn = document.getElementById('megaThemeToggle');
   if (megaBtn) megaBtn.addEventListener('click', toggleTheme);
+})();
+</script>
+<script>
+// Điện thoại: vẽ đường nối theo đúng vị trí thật của bàn tay và 4 widget
+(() => {
+  const stage = document.getElementById("hero3dStage");
+  const svg = stage?.querySelector(".touch-circuits");
+  if (!svg || !window.ResizeObserver) return;
+  const paths = [...svg.querySelectorAll(".circuit-path")];
+  const motions = [...svg.querySelectorAll("animateMotion")];
+  const original = paths.map((p) => p.getAttribute("d"));
+  const hand = document.getElementById("hand3dRig");
+  const center = (el) => [el.offsetLeft + el.offsetWidth / 2, el.offsetTop + el.offsetHeight / 2];
+  const draw = () => {
+    const w = stage.clientWidth, h = stage.clientHeight;
+    if (!w || !h) return; // trang đang ẩn
+    const mobile = window.matchMedia("(max-width: 780px)").matches;
+    svg.setAttribute("viewBox", mobile ? `0 0 ${w} ${h}` : "0 0 840 440");
+    paths.forEach((p, i) => {
+      let d = original[i];
+      const orb = stage.querySelector(`[data-beam="${p.id}"]`);
+      if (mobile && orb) {
+        const [x1, y1] = center(hand), [x2, y2] = center(orb);
+        d = `M ${x1} ${y1} C ${x1 + (x2 - x1) * 0.55} ${y1}, ${x2} ${y1 + (y2 - y1) * 0.45}, ${x2} ${y2}`;
+      }
+      p.setAttribute("d", d);
+      motions[i]?.setAttribute("path", d);
+    });
+  };
+  new ResizeObserver(draw).observe(stage);
+  window.addEventListener("load", draw);
 })();
 </script>
 </body>
