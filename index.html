@@ -3869,6 +3869,39 @@
             }
         }
 
+        /* Giữ mục Tiện ích luôn hiển thị ổn định dù đã đăng nhập hay chưa */
+        @media (min-width: 981px) {
+            .navbar .nav-inner {
+                flex-wrap: nowrap !important;
+                gap: 0.75rem !important;
+            }
+            .navbar .nav-pill-group {
+                display: inline-flex !important;
+                flex-wrap: nowrap !important;
+                white-space: nowrap !important;
+            }
+            #megaMenuTrigger {
+                display: inline-flex !important;
+                align-items: center;
+                flex-shrink: 0 !important;
+                white-space: nowrap !important;
+            }
+            .navbar .nav-right {
+                flex-shrink: 0 !important;
+                display: inline-flex !important;
+                align-items: center;
+                gap: 0.45rem !important;
+            }
+            #authHeaderLabel {
+                display: inline-block;
+                max-width: 118px;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+                vertical-align: middle;
+            }
+        }
+
         /* Ẩn nút Tiện ích trên mobile (đã gom vào Hamburger Menu) */
         @media (max-width: 980px) {
             .nav-mega-trigger,
@@ -4129,6 +4162,345 @@
         }
         .mega-text-cta:hover {
             color: var(--cobalt);
+        }
+
+        /* === 3D CHATBOT TRỢ LÝ MEKONGFLOW === */
+        @keyframes mfBotBob {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-7px) rotate(-1.5deg); }
+        }
+        @keyframes mfBotShadow {
+            0%, 100% { transform: scaleX(1); opacity: 0.28; }
+            50% { transform: scaleX(0.82); opacity: 0.16; }
+        }
+        @keyframes mfBotBlink {
+            0%, 92%, 100% { transform: scaleY(1); }
+            96% { transform: scaleY(0.12); }
+        }
+        @keyframes mfBotSpark {
+            0%, 100% { transform: scale(0.85) rotate(0deg); opacity: 0.75; }
+            50% { transform: scale(1.18) rotate(18deg); opacity: 1; }
+        }
+        @keyframes mfChatPop {
+            from { opacity: 0; transform: translateY(16px) scale(0.95); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .mf-bot-launcher {
+            position: fixed;
+            right: 22px;
+            bottom: 22px;
+            z-index: 9500;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 0.45rem;
+        }
+        .mf-bot-tip {
+            background: #ffffff;
+            color: #111827;
+            border: 1px solid rgba(30, 69, 214, 0.14);
+            border-radius: 14px 14px 4px 14px;
+            padding: 0.48rem 0.8rem;
+            font-size: 0.78rem;
+            font-weight: 600;
+            box-shadow: 0 10px 26px rgba(17, 24, 39, 0.12);
+            white-space: nowrap;
+            cursor: pointer;
+            transition: opacity 0.25s ease, transform 0.25s ease;
+        }
+        .mf-bot-tip.is-hidden {
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(6px);
+        }
+
+        .mf-bot-btn {
+            position: relative;
+            width: 74px;
+            height: 78px;
+            padding: 0;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            perspective: 600px;
+            outline: none;
+        }
+        .mf-bot-btn:hover .mf-bot-3d {
+            transform: translateY(-5px) rotateY(-10deg) rotateX(6deg) scale(1.06);
+        }
+        .mf-bot-3d {
+            position: relative;
+            width: 64px;
+            height: 66px;
+            transform-style: preserve-3d;
+            animation: mfBotBob 2.8s ease-in-out infinite;
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+            filter: drop-shadow(0 10px 16px rgba(30, 69, 214, 0.22));
+        }
+        .mf-bot-3d svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+            overflow: visible;
+        }
+        .mf-bot-floor {
+            width: 42px;
+            height: 8px;
+            margin-top: -2px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(30, 69, 214, 0.36) 0%, transparent 72%);
+            animation: mfBotShadow 2.8s ease-in-out infinite;
+        }
+        .mf-bot-badge {
+            position: absolute;
+            top: 2px;
+            right: 2px;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: #22c55e;
+            border: 2.5px solid #ffffff;
+            box-shadow: 0 2px 6px rgba(34, 197, 94, 0.5);
+        }
+        .mf-bot-eyes {
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: mfBotBlink 4.2s ease-in-out infinite;
+        }
+        .mf-bot-spark {
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: mfBotSpark 1.8s ease-in-out infinite;
+        }
+
+        /* Khung chat trợ lý MekongFlow */
+        .mf-chat-window {
+            position: fixed;
+            right: 22px;
+            bottom: 108px;
+            width: min(375px, calc(100vw - 24px));
+            height: min(530px, calc(100vh - 132px));
+            background: #ffffff;
+            border: 1px solid rgba(17, 24, 39, 0.1);
+            border-radius: 20px;
+            box-shadow: 0 24px 60px rgba(17, 24, 39, 0.18);
+            z-index: 9510;
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        .mf-chat-window.is-open {
+            display: flex;
+            animation: mfChatPop 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .mf-chat-head {
+            background: linear-gradient(135deg, #1e45d6 0%, #3b82f6 100%);
+            color: #ffffff;
+            padding: 0.75rem 0.95rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.65rem;
+        }
+        .mf-chat-head-left {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+        }
+        .mf-chat-avatar {
+            width: 42px;
+            height: 44px;
+            flex-shrink: 0;
+            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.18));
+        }
+        .mf-chat-title {
+            font-size: 0.92rem;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+        .mf-chat-sub {
+            font-size: 0.72rem;
+            opacity: 0.9;
+            display: flex;
+            align-items: center;
+            gap: 0.32rem;
+            margin-top: 2px;
+        }
+        .mf-chat-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #4ade80;
+            display: inline-block;
+        }
+        .mf-chat-close {
+            width: 30px;
+            height: 30px;
+            border-radius: 9px;
+            border: none;
+            background: rgba(255, 255, 255, 0.18);
+            color: #ffffff;
+            font-size: 0.95rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.18s ease;
+        }
+        .mf-chat-close:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .mf-chat-body {
+            flex: 1;
+            overflow-y: auto;
+            padding: 0.85rem;
+            background: #f8fafc;
+            display: flex;
+            flex-direction: column;
+            gap: 0.65rem;
+            scrollbar-width: thin;
+        }
+        .mf-msg {
+            max-width: 86%;
+            padding: 0.62rem 0.82rem;
+            border-radius: 15px;
+            font-size: 0.82rem;
+            line-height: 1.48;
+            word-wrap: break-word;
+        }
+        .mf-msg-bot {
+            align-self: flex-start;
+            background: #ffffff;
+            color: #1f2937;
+            border: 1px solid rgba(17, 24, 39, 0.08);
+            border-bottom-left-radius: 4px;
+            box-shadow: 0 3px 10px rgba(17, 24, 39, 0.04);
+        }
+        .mf-msg-user {
+            align-self: flex-end;
+            background: var(--cobalt);
+            color: #ffffff;
+            border-bottom-right-radius: 4px;
+        }
+        .mf-msg-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.35rem;
+            margin-top: 0.5rem;
+        }
+        .mf-msg-actions button,
+        .mf-msg-actions a {
+            font: inherit;
+            font-size: 0.74rem;
+            font-weight: 600;
+            color: var(--cobalt);
+            background: var(--cobalt-soft);
+            border: none;
+            border-radius: 999px;
+            padding: 0.28rem 0.65rem;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background 0.18s ease, color 0.18s ease;
+        }
+        .mf-msg-actions button:hover,
+        .mf-msg-actions a:hover {
+            background: var(--cobalt);
+            color: #ffffff;
+        }
+
+        .mf-chat-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.35rem;
+            padding: 0.55rem 0.75rem;
+            background: #ffffff;
+            border-top: 1px solid #eef0f4;
+        }
+        .mf-chip {
+            font: inherit;
+            font-size: 0.73rem;
+            font-weight: 600;
+            color: #374151;
+            background: #f3f4f6;
+            border: 1px solid #e5e7eb;
+            border-radius: 999px;
+            padding: 0.28rem 0.65rem;
+            cursor: pointer;
+            transition: all 0.18s ease;
+        }
+        .mf-chip:hover {
+            background: var(--cobalt-soft);
+            border-color: rgba(30, 69, 214, 0.28);
+            color: var(--cobalt);
+        }
+
+        .mf-chat-form {
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.6rem 0.75rem;
+            background: #ffffff;
+            border-top: 1px solid #eef0f4;
+        }
+        .mf-chat-input {
+            flex: 1;
+            border: 1px solid #d1d5db;
+            border-radius: 999px;
+            padding: 0.5rem 0.85rem;
+            font: inherit;
+            font-size: 0.82rem;
+            outline: none;
+            transition: border-color 0.18s ease;
+        }
+        .mf-chat-input:focus {
+            border-color: var(--cobalt);
+        }
+        .mf-chat-send {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: none;
+            background: var(--cobalt);
+            color: #ffffff;
+            font-size: 0.9rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: transform 0.16s ease, background 0.18s ease;
+        }
+        .mf-chat-send:hover {
+            background: #1738b3;
+            transform: scale(1.06);
+        }
+
+        @media (max-width: 600px) {
+            .mf-bot-launcher {
+                right: 14px;
+                bottom: 14px;
+            }
+            .mf-bot-btn {
+                width: 66px;
+                height: 70px;
+            }
+            .mf-bot-3d {
+                width: 58px;
+                height: 60px;
+            }
+            .mf-chat-window {
+                right: 12px;
+                bottom: 92px;
+                width: calc(100vw - 24px);
+                height: min(470px, calc(100vh - 115px));
+            }
         }
 
         /* Chế độ chữ to: cỡ chữ gốc nằm ở thẻ html nên phải đổi ở đây */
@@ -5749,7 +6121,7 @@ function goToPage(pageName) {
   if (location.hash !== "#" + pageName) history.pushState(null, "", "#" + pageName);
   document.querySelectorAll(".page-view").forEach((s) => s.classList.remove("active"));
   document.getElementById("page-" + pageName).classList.add("active");
-  document.querySelectorAll(".nav-tab").forEach((b) => {
+  document.querySelectorAll(".nav-tab[data-page]").forEach((b) => {
     b.classList.toggle("active", b.dataset.page === pageName);
   });
   window.scrollTo({ top: 0, behavior: "smooth" });
@@ -5757,7 +6129,7 @@ function goToPage(pageName) {
   if (pageName === "forecast") renderForecastChart();
 }
 
-document.querySelectorAll(".nav-tab").forEach((btn) => {
+document.querySelectorAll(".nav-tab[data-page]").forEach((btn) => {
   btn.addEventListener("click", () => goToPage(btn.dataset.page));
 });
 document.querySelectorAll("[data-go]").forEach((el) => {
@@ -6613,6 +6985,319 @@ goToPage(location.hash.slice(1));
     if (menuPage) goToPage(menuPage);
     if (menuClick) byId(menuClick).click();
     if (menuTarget) byId(menuTarget).scrollIntoView({ behavior: "smooth", block: "center" });
+  });
+})();
+</script>
+
+<!-- CHATBOT 3D TRỢ LÝ MEKONGFLOW -->
+<div class="mf-bot-launcher" id="mfBotLauncher">
+  <div class="mf-bot-tip" id="mfBotTip">Hỏi trợ lý MekongFlow</div>
+  <button type="button" class="mf-bot-btn" id="mfBotToggle" aria-label="Mở trợ lý Chatbot 3D MekongFlow" aria-expanded="false">
+    <span class="mf-bot-3d" id="mfBotFloatingAvatar"></span>
+    <span class="mf-bot-floor" aria-hidden="true"></span>
+    <span class="mf-bot-badge" aria-hidden="true"></span>
+  </button>
+</div>
+
+<section class="mf-chat-window" id="mfChatWindow" aria-label="Trợ lý giải đáp MekongFlow">
+  <div class="mf-chat-head">
+    <div class="mf-chat-head-left">
+      <div class="mf-chat-avatar" id="mfBotHeaderAvatar"></div>
+      <div>
+        <div class="mf-chat-title">Trợ lý MekongFlow</div>
+        <div class="mf-chat-sub"><span class="mf-chat-dot"></span> Luôn sẵn sàng giải đáp</div>
+      </div>
+    </div>
+    <button type="button" class="mf-chat-close" id="mfChatClose" aria-label="Đóng hộp chat">✕</button>
+  </div>
+
+  <div class="mf-chat-body" id="mfChatBody"></div>
+
+  <div class="mf-chat-chips" id="mfChatChips">
+    <button type="button" class="mf-chip" data-q="MekongFlow là gì?">MekongFlow là gì?</button>
+    <button type="button" class="mf-chip" data-q="Gói Free và Pro khác gì nhau?">Bảng giá Free / Pro</button>
+    <button type="button" class="mf-chip" data-q="Mốc thuế 1 tỷ năm 2026 là sao?">Mốc thuế 1 tỷ/năm</button>
+    <button type="button" class="mf-chip" data-q="Cách ghi thu chi và xuất PDF?">Cách dùng &amp; Xuất PDF</button>
+    <button type="button" class="mf-chip" data-q="Dữ liệu có bảo mật không?">Bảo mật dữ liệu</button>
+  </div>
+
+  <form class="mf-chat-form" id="mfChatForm">
+    <input type="text" class="mf-chat-input" id="mfChatInput" placeholder="Nhập thắc mắc về sản phẩm..." autocomplete="off" />
+    <button type="submit" class="mf-chat-send" aria-label="Gửi câu hỏi">➤</button>
+  </form>
+</section>
+
+<script>
+// === CHATBOT 3D TRỢ LÝ MEKONGFLOW ===
+(() => {
+  const launcher = document.getElementById("mfBotLauncher");
+  const toggleBtn = document.getElementById("mfBotToggle");
+  const tipEl = document.getElementById("mfBotTip");
+  const win = document.getElementById("mfChatWindow");
+  const closeBtn = document.getElementById("mfChatClose");
+  const bodyEl = document.getElementById("mfChatBody");
+  const formEl = document.getElementById("mfChatForm");
+  const inputEl = document.getElementById("mfChatInput");
+  const chipsEl = document.getElementById("mfChatChips");
+  const floatAv = document.getElementById("mfBotFloatingAvatar");
+  const headAv = document.getElementById("mfBotHeaderAvatar");
+  if (!launcher || !win) return;
+
+  // Vẽ robot 3D theo đúng mẫu nhân vật (thân trắng bo tròn 3D, màn hình xanh đậm, mắt pixel phát sáng, 3 chấm trạng thái & chân nhỏ)
+  const renderBotSVG = (mood = "happy", uid = "f") => {
+    let face = "";
+    let extra = "";
+    if (mood === "cool") {
+      face = `
+        <g fill="#0f172a">
+          <rect x="13" y="25" width="38" height="4" rx="1"/>
+          <rect x="17" y="29" width="13" height="8" rx="1.5"/>
+          <rect x="34" y="29" width="13" height="8" rx="1.5"/>
+          <rect x="19" y="30" width="3" height="3" fill="#fff"/>
+          <rect x="22" y="33" width="3" height="2" fill="#fff"/>
+          <rect x="36" y="30" width="3" height="3" fill="#fff"/>
+        </g>
+        <path d="M29 41h6v2h-6z" fill="#60a5fa"/>`;
+    } else if (mood === "excited") {
+      face = `
+        <g class="mf-bot-eyes" fill="#60a5fa">
+          <circle cx="24" cy="31" r="3.4"/>
+          <circle cx="40" cy="31" r="3.4"/>
+        </g>
+        <path d="M26 38h2v2h8v-2h2v3h-2v2h-8v-2h-2z" fill="#60a5fa"/>`;
+      extra = `<g class="mf-bot-spark" fill="#facc15"><rect x="55" y="4" width="4" height="10" rx="1"/><rect x="52" y="7" width="10" height="4" rx="1"/></g>`;
+    } else if (mood === "thinking") {
+      face = `
+        <g fill="#60a5fa">
+          <circle cx="24" cy="30" r="3.2"/>
+          <circle cx="40" cy="30" r="3.2"/>
+          <rect x="25" y="38" width="14" height="3.2" rx="1.2"/>
+        </g>`;
+    } else if (mood === "grin") {
+      face = `
+        <g class="mf-bot-eyes" fill="#60a5fa">
+          <path d="M20 32a4 4 0 0 1 8 0" stroke="#60a5fa" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+          <path d="M36 32a4 4 0 0 1 8 0" stroke="#60a5fa" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+        </g>
+        <rect x="25" y="37" width="14" height="5" rx="2" fill="#38bdf8"/>`;
+      extra = `<g class="mf-bot-spark" fill="#fde047"><rect x="56" y="36" width="3" height="9" rx="1"/><rect x="53" y="39" width="9" height="3" rx="1"/></g>`;
+    } else {
+      face = `
+        <g class="mf-bot-eyes" fill="#60a5fa">
+          <circle cx="24" cy="31" r="3.4"/>
+          <circle cx="40" cy="31" r="3.4"/>
+        </g>
+        <path d="M27 38h2v2h6v-2h2v2.5h-2v1.8h-6v-1.8h-2z" fill="#60a5fa"/>`;
+    }
+
+    return `<svg viewBox="0 0 64 68" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <linearGradient id="botBody_${uid}" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#ffffff"/>
+          <stop offset="68%" stop-color="#eef2ff"/>
+          <stop offset="100%" stop-color="#cfd8f3"/>
+        </linearGradient>
+        <linearGradient id="botScreen_${uid}" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#1e293b"/>
+          <stop offset="100%" stop-color="#283452"/>
+        </linearGradient>
+      </defs>
+      <!-- Hai chân nhỏ 3D -->
+      <rect x="19" y="54" width="9" height="10" rx="4.5" fill="#b4bfd9"/>
+      <rect x="36" y="54" width="9" height="10" rx="4.5" fill="#9aa7c7"/>
+      <!-- Tai hai bên tạo chiều sâu 3D -->
+      <rect x="4" y="25" width="7" height="16" rx="3.5" fill="#cbd5e1"/>
+      <rect x="53" y="25" width="7" height="16" rx="3.5" fill="#b4bfd9"/>
+      <!-- Thân robot trắng 3D -->
+      <rect x="8" y="12" width="48" height="45" rx="16" fill="url(#botBody_${uid})" stroke="#dbe3f7" stroke-width="1.5"/>
+      <!-- Ánh sáng bóng 3D phía trên -->
+      <path d="M18 15h28a9 9 0 0 1 8 5c-4-2-10-3-22-3s-18 1-22 3a9 9 0 0 1 8-5z" fill="#ffffff" opacity="0.85"/>
+      <!-- Màn hình khuôn mặt xanh đậm -->
+      <rect x="14" y="18" width="36" height="28" rx="9.5" fill="url(#botScreen_${uid})"/>
+      ${face}
+      <!-- 3 chấm trạng thái đặc trưng phía dưới -->
+      <circle cx="19" cy="51.5" r="2" fill="#4ade80"/>
+      <circle cx="25" cy="51.5" r="2" fill="#94a3b8"/>
+      <circle cx="31" cy="51.5" r="2" fill="#cbd5e1"/>
+      ${extra}
+    </svg>`;
+  };
+
+  const setMood = (mood) => {
+    if (floatAv) floatAv.innerHTML = renderBotSVG(mood, "f");
+    if (headAv) headAv.innerHTML = renderBotSVG(mood, "h");
+  };
+  setMood("happy");
+
+  // Đổi biểu cảm vui khi rê chuột vào robot nổi
+  toggleBtn.addEventListener("mouseenter", () => setMood("excited"));
+  toggleBtn.addEventListener("mouseleave", () => {
+    if (!win.classList.contains("is-open")) setMood("happy");
+  });
+
+  const stripVN = (s) => (s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/đ/g, "d");
+
+  const getAnswer = (raw) => {
+    const q = stripVN(raw);
+    if (/(gia|phi|bao nhieu|pro|free|student|sinh vien|goi|nang cap|59|29)/.test(q)) {
+      return {
+        mood: "cool",
+        text: "MekongFlow có 3 gói rất nhẹ túi cho hộ kinh doanh & sinh viên:<br>• <b>Gói Cơ bản (0đ trọn đời):</b> Ghi thu/chi, biểu đồ, nhập/xuất Excel-CSV, lưu đám mây.<br>• <b>Gói Student (29.000đ/tháng):</b> Đầy đủ tính năng Pro ưu đãi cho sinh viên.<br>• <b>Gói Pro (59.000đ/tháng hoặc 590k/năm):</b> Thêm dự báo thiếu hụt 30 ngày, theo dõi mốc thuế 1 tỷ & xuất Hồ sơ dòng tiền PDF.",
+        actions: [{ label: "Xem bảng giá chi tiết", page: "pricing" }]
+      };
+    }
+    if (/(thue|1 ty|mot ty|nghi dinh|141|ke khai|hoa don)/.test(q)) {
+      return {
+        mood: "excited",
+        text: "Từ 01/01/2026 bãi bỏ thuế khoán, hộ kinh doanh tự kê khai theo doanh thu thực tế (Nghị định 141/2026/NĐ-CP). Hộ vượt ngưỡng <b>1 tỷ đồng/năm</b> cần dùng hóa đơn điện tử.<br>MekongFlow tự động cộng dồn doanh thu năm và cảnh báo sớm khi tiến sát mốc 1 tỷ để chủ hộ chuẩn bị kịp thời.",
+        actions: [{ label: "Xem thanh tiến độ 1 tỷ", page: "overview", target: "ovTaxBar" }]
+      };
+    }
+    if (/(du bao|30 ngay|pdf|ho so|vay|ngan hang|thieu hut)/.test(q)) {
+      return {
+        mood: "cool",
+        text: "Tính năng <b>Dự báo 30 ngày (4 tuần)</b> tính toán xu hướng dòng tiền ròng để cảnh báo sớm nguy cơ thiếu vốn nhập hàng. Ngoài ra, bạn có thể <b>Xuất Hồ sơ dòng tiền (6–12 tháng)</b> dạng PDF rõ ràng để chủ động làm việc với ngân hàng.",
+        actions: [{ label: "Mở trang Dự báo", page: "forecast" }]
+      };
+    }
+    if (/(cach dung|huong dan|ghi|thu chi|excel|csv|nhap|xuat|tai so)/.test(q)) {
+      return {
+        mood: "grin",
+        text: "Bạn chỉ cần 3 bước đơn giản:<br>1. Vào <b>Sổ thu/chi</b> → nhập ngày, mô tả, số tiền.<br>2. Chọn <b>Thu</b> hoặc <b>Chi</b>, danh mục rồi bấm <b>Thêm +</b>.<br>3. Xem biểu đồ ở <b>Thống kê</b> hoặc tải file <b>Excel/CSV</b> sao lưu bất kỳ lúc nào.",
+        actions: [
+          { label: "Mở Sổ thu/chi", page: "ledger", target: "form-chi-tieu" },
+          { label: "Tải sổ về máy", click: "csvOut" }
+        ]
+      };
+    }
+    if (/(bao mat|an toan|rieng tu|luat|du lieu|xoa|mat tien|cho vay)/.test(q)) {
+      return {
+        mood: "happy",
+        text: "MekongFlow <b>không giữ tiền</b> của khách hàng, <b>không tự cho vay</b> và cam kết <b>không bán dữ liệu</b> (tuân thủ Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15). Bạn có toàn quyền xuất bản sao Excel/CSV hoặc xóa toàn bộ sổ bất cứ lúc nào.",
+        actions: [{ label: "Tải bản sao dữ liệu", click: "csvOut" }]
+      };
+    }
+    if (/(lien he|zalo|hotline|so dien thoai|sdt|ho tro|nhom|ai lam|tac gia|ueh)/.test(q)) {
+      return {
+        mood: "excited",
+        text: "MekongFlow là dự án của nhóm sinh viên <b>UEH Mekong</b> (Ngô Lý Huỳnh Phát, Phạm Chí Trung, Nguyễn Minh Anh; GVHD: Cô Bùi Lệ Vi).<br>Cần hỗ trợ cài đặt hoặc giải đáp trực tiếp, bạn nhắn Zalo hoặc gọi <b>0911 142 446</b> nhé!",
+        actions: [
+          { label: "Nhắn Zalo ngay", href: "https://zalo.me/0911142446" },
+          { label: "Gọi 0911 142 446", href: "tel:0911142446" }
+        ]
+      };
+    }
+    if (/(dang nhap|tai khoan|google|cloud|dong bo)/.test(q)) {
+      return {
+        mood: "happy",
+        text: "Bạn có thể dùng thử ngay <b>không cần đăng nhập</b> (dữ liệu lưu trên máy). Khi đăng nhập bằng tài khoản <b>Google</b>, sổ thu/chi sẽ tự động đồng bộ lên đám mây để xem trên cả điện thoại lẫn máy tính.",
+        actions: [{ label: "Mở Đăng nhập", click: "authHeaderBtn" }]
+      };
+    }
+    if (/(la gi|gioi thieu|mekongflow|cong dung|tinh nang|chu to|don gian)/.test(q)) {
+      return {
+        mood: "grin",
+        text: "<b>MekongFlow</b> là trợ lý dòng tiền thông minh thiết kế riêng cho hộ kinh doanh ĐBSCL: giúp ghi chép thu/chi gọn nhẹ, biết ngay hôm nay lời bao nhiêu, cảnh báo thiếu hụt tiền mặt trước 30 ngày và theo dõi mốc thuế 1 tỷ/năm. Có cả <b>chế độ chữ to</b> cho chủ hộ lớn tuổi!",
+        actions: [
+          { label: "Dùng thử Sổ thu/chi", page: "ledger" },
+          { label: "Xem Tổng quan", page: "overview" }
+        ]
+      };
+    }
+    return {
+      mood: "happy",
+      text: "Cảm ơn bạn đã hỏi! Mình có thể giải đáp nhanh về <b>tính năng MekongFlow</b>, <b>bảng giá Free/Student/Pro</b>, <b>mốc thuế 1 tỷ/năm</b>, <b>cách ghi thu chi &amp; xuất PDF</b> hoặc <b>bảo mật dữ liệu</b>. Bạn chọn nhanh một chủ đề bên dưới hoặc nhắn Zalo hỗ trợ trực tiếp nhé!",
+      actions: [{ label: "Nhắn Zalo hỗ trợ", href: "https://zalo.me/0911142446" }]
+    };
+  };
+
+  const appendMsg = (htmlText, who = "bot", actions = []) => {
+    const div = document.createElement("div");
+    div.className = "mf-msg " + (who === "user" ? "mf-msg-user" : "mf-msg-bot");
+    div.innerHTML = htmlText;
+    if (actions && actions.length) {
+      const actWrap = document.createElement("div");
+      actWrap.className = "mf-msg-actions";
+      actions.forEach((a) => {
+        if (a.href) {
+          const link = document.createElement("a");
+          link.href = a.href;
+          link.target = a.href.startsWith("http") ? "_blank" : "_self";
+          link.rel = "noopener";
+          link.textContent = a.label;
+          actWrap.appendChild(link);
+        } else {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.textContent = a.label;
+          btn.addEventListener("click", () => {
+            if (a.page && typeof goToPage === "function") goToPage(a.page);
+            if (a.click && document.getElementById(a.click)) document.getElementById(a.click).click();
+            if (a.target && document.getElementById(a.target)) {
+              setTimeout(() => document.getElementById(a.target).scrollIntoView({ behavior: "smooth", block: "center" }), 120);
+            }
+            if (window.innerWidth <= 600) closeChat();
+          });
+          actWrap.appendChild(btn);
+        }
+      });
+      div.appendChild(actWrap);
+    }
+    bodyEl.appendChild(div);
+    bodyEl.scrollTop = bodyEl.scrollHeight;
+  };
+
+  let greeted = false;
+  const openChat = () => {
+    win.classList.add("is-open");
+    toggleBtn.setAttribute("aria-expanded", "true");
+    if (tipEl) tipEl.classList.add("is-hidden");
+    setMood("excited");
+    if (!greeted) {
+      greeted = true;
+      appendMsg(
+        "Xin chào! Mình là <b>Trợ lý 3D MekongFlow</b>. Bạn đang thắc mắc về tính năng, bảng giá Free/Pro hay mốc thuế 1 tỷ/năm? Chọn câu hỏi nhanh bên dưới hoặc gõ cho mình nhé!",
+        "bot"
+      );
+    }
+    setTimeout(() => inputEl.focus(), 180);
+  };
+
+  const closeChat = () => {
+    win.classList.remove("is-open");
+    toggleBtn.setAttribute("aria-expanded", "false");
+    setMood("happy");
+  };
+
+  toggleBtn.addEventListener("click", () => {
+    if (win.classList.contains("is-open")) closeChat();
+    else openChat();
+  });
+  if (tipEl) tipEl.addEventListener("click", openChat);
+  closeBtn.addEventListener("click", closeChat);
+
+  const handleQuestion = (qText) => {
+    const clean = (qText || "").trim();
+    if (!clean) return;
+    appendMsg(clean.replace(/</g, "&lt;"), "user");
+    setMood("thinking");
+    setTimeout(() => {
+      const res = getAnswer(clean);
+      setMood(res.mood || "grin");
+      appendMsg(res.text, "bot", res.actions || []);
+    }, 320);
+  };
+
+  formEl.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const val = inputEl.value;
+    inputEl.value = "";
+    handleQuestion(val);
+  });
+
+  chipsEl.addEventListener("click", (e) => {
+    const chip = e.target.closest("[data-q]");
+    if (chip) handleQuestion(chip.dataset.q);
   });
 })();
 </script>
