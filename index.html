@@ -2218,11 +2218,34 @@ body {
 .review-stars { color: #f59e0b; letter-spacing: 0.08em; }
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+/* Menu 3 gạch */
+.menu-btn { position: absolute; top: 14px; left: 12px; width: 40px; height: 40px; border-radius: 12px; border: 1px solid var(--border); background: #fff; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; }
+.menu-btn span { width: 18px; height: 2px; border-radius: 2px; background: var(--ink); }
+@media (max-width: 1300px) { .navbar .nav-inner { padding-left: 64px; } }
+.side-menu { position: fixed; inset: 0 auto 0 0; width: min(360px, 88vw); height: 100%; max-height: 100%; border: none; margin: 0; padding: 1rem; background: #fff; color: var(--ink); overflow-y: auto; box-shadow: 12px 0 32px rgba(17,24,39,0.18); }
+.side-menu::backdrop { background: rgba(17,24,39,0.5); }
+.side-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem; }
+.side-menu details { border: 1px solid var(--border); border-radius: 14px; margin-bottom: 0.6rem; }
+.side-menu summary { cursor: pointer; padding: 0.8rem 0.9rem; font-weight: 700; }
+.side-menu details[open] summary { color: var(--cobalt); }
+.side-item { border-top: 1px solid var(--border); padding: 0.75rem 0.9rem; }
+.side-item strong { display: block; }
+.side-item p, .side-item ol { color: var(--muted); font-size: 0.88rem; margin: 0.2rem 0 0.5rem; }
+.side-item ol { padding-left: 1.1rem; }
+.side-actions { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.side-actions button, .side-actions a { font: inherit; font-size: 0.84rem; font-weight: 600; color: var(--cobalt); background: var(--cobalt-soft); border: none; border-radius: 999px; padding: 0.4rem 0.8rem; cursor: pointer; text-decoration: none; }
+.side-actions button[aria-pressed="true"] { background: var(--cobalt); color: #fff; }
+.side-soon { display: inline-block; font-size: 0.72rem; font-weight: 700; background: #fef3c7; color: #92400e; border-radius: 999px; padding: 0.15rem 0.55rem; }
+/* Chế độ chữ to: cỡ chữ gốc nằm ở thẻ html nên phải đổi ở đây */
+html:has(body.simple-mode) { font-size: 18px; }
+</style>
 </head>
 <body>
 
 <!-- HEADER -->
 <header class="navbar">
+  <button type="button" class="menu-btn" id="menuBtn" aria-label="Mở menu" aria-haspopup="dialog" aria-controls="sideMenu"><span></span><span></span><span></span></button>
   <div class="container nav-inner">
     <div class="logo" data-go="home">
       <span class="logo-mark">
@@ -2259,6 +2282,102 @@ body {
     </div>
   </div>
 </header>
+
+<!-- MENU 3 GẠCH -->
+<dialog class="side-menu" id="sideMenu" aria-label="Menu MekongFlow">
+  <div class="side-head">
+    <strong>Menu</strong>
+    <button type="button" class="close-x" id="menuClose" aria-label="Đóng menu">✕</button>
+  </div>
+
+  <details name="side">
+    <summary>💰 Tiện ích dòng tiền &amp; Thuế</summary>
+    <div class="side-item">
+      <strong>Theo dõi mốc 1 tỷ/năm</strong>
+      <p>Doanh thu lũy kế năm nay: <b id="menuRevenue">0đ</b>. <span id="menuTaxNote"></span> (Ngưỡng theo Nghị định 141/2026/NĐ-CP.)</p>
+      <div class="side-actions"><button type="button" data-menu-page="overview" data-menu-target="ovTaxBar">Xem thanh tiến độ</button></div>
+    </div>
+    <div class="side-item">
+      <strong>Xuất Hồ sơ dòng tiền (PDF)</strong>
+      <p>Lối tắt đến phần xuất báo cáo 6–12 tháng cho ngân hàng (gói Pro/Student).</p>
+      <div class="side-actions"><button type="button" data-menu-page="forecast" data-menu-target="exportProfileBtn">Mở phần xuất hồ sơ</button></div>
+    </div>
+    <div class="side-item">
+      <strong>Nhập / Xuất sổ (Excel/CSV)</strong>
+      <p>Sao lưu hoặc đưa dữ liệu cũ vào app.</p>
+      <div class="side-actions">
+        <button type="button" data-menu-click="csvIn" data-menu-page="ledger">Nhập từ CSV</button>
+        <button type="button" data-menu-click="csvOut">Tải sổ về</button>
+      </div>
+    </div>
+    <div class="side-item">
+      <strong>Bảng giá &amp; Gói dịch vụ</strong>
+      <p>Cơ bản 0đ / Student 29k / Pro 59k mỗi tháng.</p>
+      <div class="side-actions"><button type="button" data-menu-page="pricing">Chọn gói</button></div>
+    </div>
+  </details>
+
+  <details name="side">
+    <summary>⚙️ Tùy chỉnh trải nghiệm</summary>
+    <div class="side-item">
+      <strong>Chế độ giao diện</strong>
+      <p>Đơn giản (chữ to) cho chủ hộ trung niên, Nhanh cho người trẻ.</p>
+      <div class="side-actions">
+        <button type="button" data-ui-mode="simple">Đơn giản (chữ to)</button>
+        <button type="button" data-ui-mode="fast">Nhanh</button>
+      </div>
+    </div>
+    <div class="side-item">
+      <strong>Tách ví (Kinh doanh / Gia đình)</strong>
+      <span class="side-soon">Sắp ra mắt</span>
+    </div>
+  </details>
+
+  <details name="side">
+    <summary>🔒 Dữ liệu &amp; Bảo mật</summary>
+    <div class="side-item">
+      <strong>Quyền riêng tư &amp; Cam kết</strong>
+      <p>MekongFlow không giữ tiền kinh doanh của bạn, không bán dữ liệu, và cam kết tuân thủ Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15.</p>
+    </div>
+    <div class="side-item">
+      <strong>Quản lý dữ liệu cá nhân</strong>
+      <p>Tải sổ thu chi về máy hoặc xóa toàn bộ sổ (nếu đang đăng nhập, sổ trên cloud cũng bị xóa). Muốn xóa cả tài khoản, hãy nhắn Zalo hỗ trợ.</p>
+      <div class="side-actions">
+        <button type="button" data-menu-click="csvOut">Tải sổ về máy</button>
+        <button type="button" data-menu-click="wipeBtn">Xóa toàn bộ sổ</button>
+        <a href="https://zalo.me/0911142446" target="_blank" rel="noopener">Yêu cầu xóa tài khoản</a>
+      </div>
+    </div>
+  </details>
+
+  <details name="side">
+    <summary>🤝 Hỗ trợ &amp; Giới thiệu</summary>
+    <div class="side-item">
+      <strong>Hướng dẫn nhanh trong 1 phút</strong>
+      <ol>
+        <li>Mở Sổ thu/chi, nhập ngày, mô tả, số tiền.</li>
+        <li>Chọn Thu hoặc Chi, danh mục rồi bấm Thêm.</li>
+        <li>Mở Dự báo để xem số dư 30 ngày tới (gói Pro/Student).</li>
+      </ol>
+      <div class="side-actions">
+        <button type="button" data-menu-page="ledger" data-menu-target="form-chi-tieu">Ghi thu chi</button>
+        <button type="button" data-menu-page="forecast">Xem dự báo</button>
+      </div>
+    </div>
+    <div class="side-item">
+      <strong>Liên hệ hỗ trợ</strong>
+      <p>Phát Huỳnh Ngô Lý – 0911142446</p>
+      <div class="side-actions">
+        <a href="https://zalo.me/0911142446" target="_blank" rel="noopener">Mở Zalo</a>
+        <a href="tel:0911142446">Gọi điện</a>
+      </div>
+    </div>
+    <div class="side-item">
+      <strong>Về MekongFlow</strong>
+      <p>Dự án của nhóm sinh viên UEH Mekong: Ngô Lý Huỳnh Phát, Phạm Chí Trung, Nguyễn Minh Anh.<br>Giảng viên hướng dẫn: Bùi Lệ Vi.</p>
+    </div>
+  </details>
+</dialog>
 
 <main>
   <!-- ========== 1. TRANG CHỦ ========== -->
@@ -3937,5 +4056,52 @@ goToPage(location.hash.slice(1));
 })();
 </script>
 
+<script>
+// Menu 3 gạch: liên kết tới các tính năng đã có
+(() => {
+  const menu = document.getElementById("sideMenu");
+  const byId = (id) => document.getElementById(id);
+
+  const applyMode = (mode) => {
+    document.body.classList.toggle("simple-mode", mode === "simple");
+    menu.querySelectorAll("[data-ui-mode]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.uiMode === mode)));
+  };
+  applyMode(localStorage.getItem("mf_ui_mode") === "simple" ? "simple" : "fast");
+
+  const refreshTax = () => {
+    const year = today().slice(0, 4);
+    const total = Number(localStorage.getItem("mf_prior") || 0) +
+      danhSach.filter((i) => i.type === "thu" && i.date.startsWith(year)).reduce((a, i) => a + i.amount, 0);
+    byId("menuRevenue").textContent = formatVND(total);
+    byId("menuTaxNote").textContent = total > 1e9 ? "⚠️ Đã vượt ngưỡng 1 tỷ."
+      : total >= 8e8 ? "⚠️ Sắp chạm ngưỡng 1 tỷ."
+      : "Còn " + formatVND(1e9 - total) + " nữa đến ngưỡng 1 tỷ.";
+  };
+
+  byId("menuBtn").addEventListener("click", () => { refreshTax(); menu.showModal(); });
+  byId("menuClose").addEventListener("click", () => menu.close());
+
+  menu.addEventListener("click", (e) => {
+    if (e.target === menu) { // bấm ra vùng tối bên ngoài
+      const r = menu.getBoundingClientRect();
+      if (e.clientX > r.right) menu.close();
+      return;
+    }
+    const b = e.target.closest("button");
+    if (!b) return;
+    if (b.dataset.uiMode) {
+      localStorage.setItem("mf_ui_mode", b.dataset.uiMode);
+      applyMode(b.dataset.uiMode);
+      return;
+    }
+    const { menuPage, menuTarget, menuClick } = b.dataset;
+    if (!menuPage && !menuClick) return;
+    menu.close();
+    if (menuPage) goToPage(menuPage);
+    if (menuClick) byId(menuClick).click();
+    if (menuTarget) byId(menuTarget).scrollIntoView({ behavior: "smooth", block: "center" });
+  });
+})();
+</script>
 </body>
 </html>
