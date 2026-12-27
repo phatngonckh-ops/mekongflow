@@ -1,7 +1,7 @@
 // Đăng nhập Google, đồng bộ sổ thu chi và duyệt PRO qua Supabase
 // Điền 2 giá trị lấy từ Supabase > Project Settings (khóa publishable được phép để công khai, KHÔNG dán khóa secret / service_role)
-const SUPABASE_URL = "https://xqdvtuycyolpujokumye.supabase.co";
-const SUPABASE_KEY = "sb_publishable__Ta7B75Wx1MQ7bk6y4fIAw_zmF6pwpd";
+const SUPABASE_URL = "https://eiehuuyvalomhqvbhgsg.supabase.co";
+const SUPABASE_KEY = "sb_publishable_Z259HvuSXwVQuhroQ8MZ9w_f8iV081n";
 
 (() => {
   const ADMIN_EMAILS = ["ngolyhuynhphat1909a@gmail.com", "phatngo.nckh@gmail.com"];
