@@ -2456,7 +2456,7 @@ body {
         </div>
         <div class="clean-card clean-card-cobalt clickable tilt-3d" data-go="pricing">
           <img src="assets/3d-target.png" class="card-3d-badge" alt="Dự báo dòng tiền 3D" />
-          <span class="mini-label label-white">Gói PRO • 99.000đ/tháng</span>
+          <span class="mini-label label-white">Gói PRO • 59.000đ/tháng • Student 29.000đ</span>
           <h3>Quản trị & Dự báo dòng tiền AI</h3>
           <p>Mở khóa dự báo thiếu hụt 30 ngày, theo dõi sát mốc doanh thu 1 tỷ và xuất Hồ sơ dòng tiền ngân hàng.</p>
           <span class="card-link link-white">Xem bảng so sánh →</span>
@@ -2877,7 +2877,7 @@ body {
             <p class="eyebrow">MekongFlow Pro</p>
             <h2 class="serif-title serif-sm">Mở khóa dự báo dòng tiền AI</h2>
             <p class="muted" style="margin:0.75rem 0 1.25rem;">
-              Bạn đang dùng tốt bản <strong>FREE</strong> để ghi sổ. Nâng cấp lên <strong>PRO (99.000đ/tháng)</strong> để thấy trước tuần thiếu hụt tiền mặt, theo dõi mốc thuế 1 tỷ và xuất Hồ sơ dòng tiền gửi ngân hàng.
+              Bạn đang dùng tốt bản <strong>FREE</strong> để ghi sổ. Nâng cấp lên <strong>PRO (59.000đ/tháng, sinh viên 29.000đ/tháng)</strong> để thấy trước tuần thiếu hụt tiền mặt, theo dõi mốc thuế 1 tỷ và xuất Hồ sơ dòng tiền gửi ngân hàng.
             </p>
             <button class="btn-cobalt btn-lg" data-go="pricing">Xem gói Pro & Nâng cấp →</button>
           </div>
@@ -2932,9 +2932,21 @@ body {
           <button id="chooseFreeBtn" class="btn-outline full-btn">Dùng gói Free</button>
         </div>
 
+        <div class="clean-card price-card tilt-3d">
+          <span class="mini-label">Dành cho sinh viên • Gói Student</span>
+          <div class="price-big">29.000đ <span>/ tháng</span></div>
+          <ul>
+            <li>Đầy đủ tính năng gói PRO</li>
+            <li>Dự báo & cảnh báo thiếu hụt 30 ngày</li>
+            <li>Xuất Hồ sơ dòng tiền 6–12 tháng</li>
+            <li>Cần xác minh thẻ sinh viên qua Zalo</li>
+          </ul>
+          <button id="openStudentModalBtn" class="btn-cobalt full-btn">Đăng ký gói Student →</button>
+        </div>
+
         <div class="clean-card clean-card-cobalt price-card tilt-3d">
           <span class="mini-label label-white">Khuyên dùng • Gói PRO</span>
-          <div class="price-big">99.000đ <span>/ tháng</span></div>
+          <div class="price-big">59.000đ <span>/ tháng</span></div>
           <ul>
             <li>Tất cả tính năng gói Cơ bản</li>
             <li>Dự báo & cảnh báo thiếu hụt 30 ngày</li>
@@ -2945,23 +2957,13 @@ body {
           <button id="openPayModalBtn" class="btn-white full-btn">Đăng ký nâng cấp Pro →</button>
         </div>
 
-        <div class="clean-card price-card tilt-3d">
-          <span class="mini-label">Tùy chọn triển khai</span>
-          <div class="price-big">300.000đ <span>/ lần</span></div>
-          <ul>
-            <li>Cầm tay chỉ việc tại chợ, cửa hàng</li>
-            <li>Nhập số dư đầu kỳ, công nợ cũ</li>
-            <li>Thiết lập danh mục hàng hóa</li>
-            <li>Đồng hành hỗ trợ 2 tuần đầu</li>
-          </ul>
-        </div>
       </div>
       <!-- Công khai thông tin chuyển khoản PRO & Mã QR Zalo -->
       <div class="public-qr-grid">
         <div class="qr-showcase-card">
           <img src="assets/qr-vpbank.jpg" alt="QR VPBank NGO LY HUYNH PHAT" class="qr-thumb-img zoomable-qr" title="Bấm để phóng to mã QR VPBank" />
           <div>
-            <span class="mini-label">Thanh toán nâng cấp PRO • 99.000đ/tháng</span>
+            <span class="mini-label">Thanh toán nâng cấp • PRO 59.000đ • Student 29.000đ /tháng</span>
             <h3 style="margin-bottom:0.35rem;">Chuyển khoản VPBank</h3>
             <p class="muted" style="font-size:0.84rem;">Chủ TK: <strong>NGO LY HUYNH PHAT</strong><br>STK: <strong>0911142446</strong> (VPBank)</p>
             <div class="transfer-syntax-box">
@@ -3031,7 +3033,7 @@ body {
 <div id="payModal" class="modal hidden">
   <div class="clean-card modal-box-lg">
     <div class="card-head">
-      <h3>Nâng cấp MekongFlow PRO (99.000đ/tháng)</h3>
+      <h3>Nâng cấp MekongFlow <span id="payPlanName">PRO</span> (<span class="pay-price">59.000đ</span>/tháng)</h3>
       <button id="closePayBtn" class="close-x">✕</button>
     </div>
     <p class="muted">Quét mã QR VPBank bên dưới và ghi đúng nội dung chuyển khoản để Admin duyệt tài khoản Gmail của bạn lên PRO.</p>
@@ -3039,7 +3041,8 @@ body {
     <img src="assets/qr-vpbank.jpg" alt="QR VPBank NGO LY HUYNH PHAT 0911142446" class="pay-qr-real zoomable-qr" />
 
     <div class="bank-meta-row">
-      <p><strong>Ngân hàng:</strong> VPBank &nbsp;|&nbsp; <strong>Số tiền:</strong> 99.000đ</p>
+      <p><strong>Ngân hàng:</strong> VPBank &nbsp;|&nbsp; <strong>Số tiền:</strong> <span class="pay-price">59.000đ</span></p>
+      <p id="studentProofNote" class="hidden"><strong>Gói Student:</strong> gửi thêm ảnh thẻ sinh viên qua Zalo <strong>0911142446</strong> để được duyệt.</p>
       <p><strong>Chủ tài khoản:</strong> NGO LY HUYNH PHAT</p>
       <p><strong>Số tài khoản:</strong> 0911142446</p>
     </div>
