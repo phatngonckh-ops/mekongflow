@@ -111,13 +111,24 @@ const SUPABASE_KEY = "sb_publishable__Ta7B75Wx1MQ7bk6y4fIAw_zmF6pwpd";
     if (typeof showToast === "function") showToast("✓ " + msg);
   };
 
+  // Gói đang chọn để thanh toán; Student được mở cùng tính năng với PRO
+  const PLANS = { pro: { name: "PRO", price: "59.000đ" }, student: { name: "Student", price: "29.000đ" } };
+  let payPlan = "pro";
+  const syncPayPlan = () => {
+    const { name, price } = PLANS[payPlan];
+    const who = user ? user.email : "[Gmail của bạn]";
+    document.getElementById("pricingSyntaxCode").textContent = who + " - Nâng cấp lên PRO";
+    document.getElementById("modalTransferSyntax").textContent = who + " - Nâng cấp lên " + name;
+    document.getElementById("payPlanName").textContent = name;
+    document.querySelectorAll(".pay-price").forEach((el) => { el.textContent = price; });
+    document.getElementById("studentProofNote").classList.toggle("hidden", payPlan !== "student");
+  };
+
   const syncAuthUI = () => {
     const label = document.getElementById("authHeaderLabel");
     const badge = document.getElementById("authHeaderBadge");
     const admin = !!user && isAdmin(user.email);
-    const syntax = (user ? user.email : "[Gmail của bạn]") + " - Nâng cấp lên PRO";
-    document.getElementById("pricingSyntaxCode").textContent = syntax;
-    document.getElementById("modalTransferSyntax").textContent = syntax;
+    syncPayPlan();
     if (label) label.textContent = user ? user.email.split("@")[0].slice(0, 14) : "Đăng nhập";
     if (badge) {
       badge.classList.remove("is-pro", "is-admin");
@@ -181,15 +192,18 @@ const SUPABASE_KEY = "sb_publishable__Ta7B75Wx1MQ7bk6y4fIAw_zmF6pwpd";
     showToast("Đã đăng xuất tài khoản");
   });
 
-  const openProUpgrade = () => {
+  const openProUpgrade = (plan = "pro") => {
     if (!user) {
       showToast("Vui lòng đăng nhập Google trước khi đăng ký gói PRO!");
       authModal.classList.remove("hidden");
       return;
     }
+    payPlan = plan;
+    syncPayPlan();
     payModal.classList.remove("hidden");
   };
-  document.getElementById("openPayModalBtn")?.addEventListener("click", openProUpgrade);
+  document.getElementById("openPayModalBtn")?.addEventListener("click", () => openProUpgrade("pro"));
+  document.getElementById("openStudentModalBtn")?.addEventListener("click", () => openProUpgrade("student"));
   document.getElementById("profileUpgradeBtn")?.addEventListener("click", () => { authModal.classList.add("hidden"); openProUpgrade(); });
   document.getElementById("copyPricingSyntaxBtn")?.addEventListener("click", () =>
     copyText(document.getElementById("pricingSyntaxCode").textContent, "Đã sao chép nội dung chuyển khoản!"));
@@ -268,7 +282,7 @@ const SUPABASE_KEY = "sb_publishable__Ta7B75Wx1MQ7bk6y4fIAw_zmF6pwpd";
   });
 
   document.getElementById("confirmPayBtn")?.addEventListener("click", async () => {
-    if (!user) return openProUpgrade();
+    if (!user) return openProUpgrade(payPlan);
     if (pro) { payModal.classList.add("hidden"); return showToast("Tài khoản của bạn đã ở gói PRO!"); }
     if (!pendingReceiptData) {
       showToast("Vui lòng tải lên ảnh hóa đơn chuyển khoản trước khi gửi yêu cầu!");
@@ -276,7 +290,7 @@ const SUPABASE_KEY = "sb_publishable__Ta7B75Wx1MQ7bk6y4fIAw_zmF6pwpd";
     }
     const { error } = await sb.from("pro_requests").upsert({
       email: user.email, name: user.name, receipt: pendingReceiptData,
-      receipt_name: pendingReceiptName, created_at: new Date().toISOString()
+      receipt_name: `[${PLANS[payPlan].name}] ${pendingReceiptName}`, created_at: new Date().toISOString()
     });
     if (error) return showToast("Gửi yêu cầu chưa thành công, vui lòng thử lại.");
     showToast("✓ Đã gửi hóa đơn & yêu cầu duyệt PRO!");
@@ -286,7 +300,7 @@ const SUPABASE_KEY = "sb_publishable__Ta7B75Wx1MQ7bk6y4fIAw_zmF6pwpd";
   // ===== BẢNG ADMIN (quyền thật được kiểm tra ở database) =====
   async function renderAdminList() {
     const listEl = document.getElementById("adminReqList");
-    const reqs = check(await sb.from("pro_requests").select("email,name,created_at").order("created_at", { ascending: false }));
+    const reqs = check(await sb.from("pro_requests").select("email,name,created_at,receipt_name").order("created_at", { ascending: false }));
     const members = check(await sb.from("pro_members").select("email"));
     const approved = new Set(members.map((m) => m.email));
     const map = new Map(reqs.map((r) => [r.email, r]));
@@ -301,7 +315,7 @@ const SUPABASE_KEY = "sb_publishable__Ta7B75Wx1MQ7bk6y4fIAw_zmF6pwpd";
       li.innerHTML = `
         <div>
           <strong>${esc(item.email)}</strong>
-          <small>${item.created_at ? esc(new Date(item.created_at).toLocaleString("vi-VN")) : "Duyệt trực tiếp"}</small>
+          <small>${item.created_at ? esc(new Date(item.created_at).toLocaleString("vi-VN")) : "Duyệt trực tiếp"}${item.receipt_name?.startsWith("[Student]") ? " • Gói Student" : ""}</small>
         </div>
         <div style="display:flex; align-items:center; gap:0.4rem;">
           <span class="status-chip ${isApp ? "status-approved" : "status-pending"}">${isApp ? "Đã lên PRO" : "Chờ duyệt"}</span>
