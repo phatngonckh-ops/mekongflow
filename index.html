@@ -3894,11 +3894,15 @@
             }
             #authHeaderLabel {
                 display: inline-block;
-                max-width: 118px;
+                max-width: 96px;
                 overflow: hidden;
                 text-overflow: ellipsis;
                 white-space: nowrap;
                 vertical-align: middle;
+            }
+            .navbar .nav-tab {
+                padding: 0.65rem 0.62rem !important;
+                font-size: 0.88rem !important;
             }
         }
 
@@ -7129,10 +7133,20 @@ goToPage(location.hash.slice(1));
   };
   setMood("happy");
 
+  // Tự động thay đổi cảm xúc sinh động mỗi 3.5 giây khi robot đang nghỉ
+  const idleMoods = ["happy", "excited", "cool", "grin", "thinking"];
+  let idleIdx = 0;
+  setInterval(() => {
+    if (!win.classList.contains("is-open") && !toggleBtn.matches(":hover")) {
+      idleIdx = (idleIdx + 1) % idleMoods.length;
+      setMood(idleMoods[idleIdx]);
+    }
+  }, 3500);
+
   // Đổi biểu cảm vui khi rê chuột vào robot nổi
   toggleBtn.addEventListener("mouseenter", () => setMood("excited"));
   toggleBtn.addEventListener("mouseleave", () => {
-    if (!win.classList.contains("is-open")) setMood("happy");
+    if (!win.classList.contains("is-open")) setMood(idleMoods[idleIdx]);
   });
 
   const stripVN = (s) => (s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/đ/g, "d");
