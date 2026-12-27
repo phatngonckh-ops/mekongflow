@@ -2199,7 +2199,25 @@ body {
   display: none !important;
 }
 </style>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+/* Đánh giá khách hàng */
+.reviews-wrap { padding-top: 2rem; padding-bottom: 3rem; }
+.reviews-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 1.25rem; margin-top: 1.25rem; align-items: start; }
+@media (max-width: 800px) { .reviews-grid { grid-template-columns: minmax(0, 1fr); } }
+.review-form { display: flex; flex-direction: column; gap: 0.45rem; }
+.review-form label { font-weight: 700; font-size: 0.86rem; margin-top: 0.35rem; }
+.review-form input, .review-form textarea { width: 100%; padding: 0.6rem 0.75rem; border: 1px solid var(--border); border-radius: 10px; font: inherit; resize: vertical; }
+.star-pick { display: flex; gap: 0.15rem; }
+.star-pick button { background: none; border: none; cursor: pointer; font-size: 1.9rem; line-height: 1; color: #d1d5db; }
+.star-pick button.on { color: #f59e0b; }
+.review-note { font-size: 0.8rem; text-align: center; }
+.review-summary { font-weight: 700; margin-bottom: 0.6rem; }
+.review-list { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; max-height: 460px; overflow-y: auto; }
+.review-item { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 0.8rem 1rem; overflow-wrap: anywhere; }
+.review-item small { color: var(--muted); margin-left: 0.4rem; }
+.review-stars { color: #f59e0b; letter-spacing: 0.08em; }
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
 
@@ -2460,6 +2478,38 @@ body {
           <h3>Quản trị & Dự báo dòng tiền AI</h3>
           <p>Mở khóa dự báo thiếu hụt 30 ngày, theo dõi sát mốc doanh thu 1 tỷ và xuất Hồ sơ dòng tiền ngân hàng.</p>
           <span class="card-link link-white">Xem bảng so sánh →</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Đánh giá của khách hàng -->
+    <div class="container reviews-wrap">
+      <h2 class="serif-title serif-md">Khách hàng <em>nói gì?</em></h2>
+      <div class="reviews-grid">
+        <form id="reviewForm" class="clean-card review-form">
+          <label for="reviewName">Tên của bạn</label>
+          <input id="reviewName" type="text" maxlength="60" required placeholder="VD: Cô Ba tạp hóa" />
+
+          <label>Số sao</label>
+          <div id="reviewStars" class="star-pick" role="group" aria-label="Chọn số sao">
+            <button type="button" data-star="1" aria-label="1 sao">★</button>
+            <button type="button" data-star="2" aria-label="2 sao">★</button>
+            <button type="button" data-star="3" aria-label="3 sao">★</button>
+            <button type="button" data-star="4" aria-label="4 sao">★</button>
+            <button type="button" data-star="5" aria-label="5 sao">★</button>
+          </div>
+
+          <label for="reviewComment">Bình luận</label>
+          <textarea id="reviewComment" rows="4" maxlength="500" required placeholder="Bạn thấy MekongFlow thế nào?"></textarea>
+
+          <button type="submit" id="reviewSubmitBtn" class="btn-cobalt full-btn">Gửi đánh giá</button>
+          <p class="muted review-note">Đánh giá sẽ hiện lên sau khi được Admin duyệt.</p>
+        </form>
+
+        <div>
+          <p id="reviewSummary" class="review-summary hidden"></p>
+          <ul id="reviewList" class="review-list"></ul>
+          <p id="reviewEmptyMsg" class="muted">Chưa có đánh giá nào. Hãy là người đầu tiên!</p>
         </div>
       </div>
     </div>
@@ -3131,6 +3181,10 @@ body {
     <h4 style="margin-top:0.85rem; font-size:0.9rem;">Danh sách yêu cầu & tài khoản</h4>
     <ul id="adminReqList" class="admin-req-list"></ul>
     <p id="adminEmptyMsg" class="muted hidden" style="text-align:center; padding:0.75rem 0;">Chưa có yêu cầu duyệt PRO nào.</p>
+
+    <h4 style="margin-top:0.85rem; font-size:0.9rem;">Kiểm duyệt đánh giá</h4>
+    <ul id="adminReviewList" class="admin-req-list"></ul>
+    <p id="adminReviewEmptyMsg" class="muted hidden" style="text-align:center; padding:0.75rem 0;">Chưa có đánh giá nào.</p>
   </div>
 </div>
 
