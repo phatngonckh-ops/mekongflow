@@ -5842,11 +5842,9 @@ goToPage(location.hash.slice(1));
   menu.addEventListener("mouseenter", () => clearTimeout(dropCloseTimer));
   menu.addEventListener("mouseleave", scheduleDropClose);
 
-  // Rê chuột vào từng mục trong menu thả xuống sẽ tự mở mục con mượt mà
-  menu.querySelectorAll("details").forEach((det) => {
-    det.addEventListener("mouseenter", () => {
-      det.open = true;
-    });
+  // Khi đóng menu thì thu gọn lại 4 mục để lần sau thả xuống luôn gọn gàng
+  menu.addEventListener("close", () => {
+    menu.querySelectorAll("details").forEach((det) => { det.open = false; });
   });
 
   // Bấm ra ngoài thì đóng menu thả xuống
