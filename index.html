@@ -3639,6 +3639,150 @@
             border-radius: 999px;
             padding: 0.15rem 0.55rem;
         }
+        /* === DESIGNER FIXES: 1 MENU TRÊN MOBILE, PHÂN CẤP 1-2, HERO 3D & WALLET 3D === */
+        .side-primary-nav {
+            display: none;
+            flex-direction: column;
+            gap: 0.25rem;
+            margin-bottom: 0.45rem;
+            padding-bottom: 0.45rem;
+            border-bottom: 1px solid rgba(17, 24, 39, 0.08);
+        }
+        .side-nav-link {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.48rem 0.65rem;
+            border: none;
+            border-radius: 9px;
+            background: var(--cobalt-soft);
+            color: var(--cobalt);
+            font: inherit;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-align: left;
+            cursor: pointer;
+            transition: background 0.18s ease, color 0.18s ease;
+        }
+        .side-nav-link:hover,
+        .side-nav-link.is-active {
+            background: var(--cobalt);
+            color: #fff;
+        }
+        .side-pro-tag {
+            font-size: 0.65rem;
+            font-weight: 800;
+            padding: 0.1rem 0.4rem;
+            border-radius: 999px;
+            background: rgba(30, 69, 214, 0.14);
+            color: var(--cobalt);
+        }
+        .side-nav-link:hover .side-pro-tag,
+        .side-nav-link.is-active .side-pro-tag {
+            background: rgba(255, 255, 255, 0.22);
+            color: #fff;
+        }
+        /* Phân cấp rõ ràng Cấp 1 (tiêu đề nhóm) và Cấp 2 (mục con thụt lề nhẹ) */
+        .side-menu details[open] > summary {
+            background: var(--cobalt);
+            color: #fff;
+            border-radius: 8px 8px 0 0;
+        }
+        .side-menu details[open] .side-item {
+            border-left: 2.5px solid rgba(30, 69, 214, 0.28);
+            margin-left: 0.35rem;
+            padding-left: 0.55rem;
+        }
+
+        /* Mobile (<= 980px): Chỉ giữ 1 Hamburger Menu, ẩn thanh tab thứ 2, căn giữa tuyệt đối */
+        @media (max-width: 980px) {
+            .navbar .nav-pill-group {
+                display: none !important;
+            }
+            .navbar .nav-inner {
+                padding: 0.65rem 1rem !important;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                gap: 0.45rem;
+            }
+            .navbar .logo {
+                margin: 0 auto;
+            }
+            .navbar .nav-right {
+                width: 100%;
+                justify-content: center;
+                gap: 0.45rem;
+            }
+            .menu-btn {
+                top: 10px;
+                left: 12px;
+                z-index: 120;
+            }
+            .side-primary-nav {
+                display: flex;
+            }
+        }
+
+        /* Fix Hero 3D không bị thẻ vệ tinh chèn lên bàn tay trên điện thoại */
+        @media (max-width: 780px) {
+            .hero-3d-stage {
+                height: 390px !important;
+                margin-top: 0.75rem;
+                overflow: visible;
+            }
+            .hand-3d-rig {
+                width: 150px !important;
+                height: 150px !important;
+            }
+            .hand-3d-img {
+                width: 146px !important;
+            }
+            .touch-orb {
+                padding: 0.35rem 0.48rem !important;
+                border-radius: 16px !important;
+            }
+            .touch-orb img {
+                width: 40px !important;
+                height: 40px !important;
+            }
+            .orb-pill {
+                font-size: 0.62rem !important;
+                padding: 0.14rem 0.44rem !important;
+            }
+            .orb-tl { left: 0 !important; top: 0 !important; }
+            .orb-tr { right: 0 !important; top: 0 !important; }
+            .orb-bl { left: 0 !important; bottom: 0 !important; }
+            .orb-br { right: 0 !important; bottom: 0 !important; }
+
+            /* Fix Widget Ví 3D + Thẻ VISA trên điện thoại không bị cắt đầu hay tràn lề */
+            .wallet-showcase-grid {
+                gap: 1rem;
+            }
+            .wallet-3d-stage {
+                height: 330px !important;
+                padding-top: 44px;
+                overflow: visible !important;
+            }
+            .wallet-scene-rig {
+                transform: scale(0.76);
+                transform-origin: center center;
+            }
+            .wallet-side-ico {
+                display: none !important;
+            }
+        }
+        @media (max-width: 420px) {
+            .wallet-scene-rig {
+                transform: scale(0.68);
+            }
+            .wallet-3d-stage {
+                height: 300px !important;
+                padding-top: 36px;
+            }
+        }
+
         /* Chế độ chữ to: cỡ chữ gốc nằm ở thẻ html nên phải đổi ở đây */
         /* Dropdown nhỏ gọn, thả từ từ từng mục nối tiếp nhau */
         @keyframes mfDropIn {
@@ -4029,6 +4173,15 @@
   <div class="side-head">
     <strong>Menu</strong>
     <button type="button" class="close-x" id="menuClose" aria-label="Đóng menu">✕</button>
+  </div>
+
+  <!-- Điều hướng chính (Cấp 1 - chỉ hiện trong hamburger menu trên điện thoại) -->
+  <div class="side-primary-nav" aria-label="Điều hướng chính">
+    <button type="button" class="side-nav-link" data-menu-page="home">Trang chủ</button>
+    <button type="button" class="side-nav-link" data-menu-page="overview">Tổng quan</button>
+    <button type="button" class="side-nav-link" data-menu-page="ledger">Sổ thu/chi</button>
+    <button type="button" class="side-nav-link" data-menu-page="stats">Thống kê</button>
+    <button type="button" class="side-nav-link" data-menu-page="forecast">Dự báo <span class="side-pro-tag">PRO</span></button>
   </div>
 
   <details name="side">
@@ -5820,9 +5973,17 @@ goToPage(location.hash.slice(1));
   };
 
   let dropCloseTimer = null;
+  const syncActiveNavInMenu = () => {
+    const activeTab = document.querySelector(".nav-tab.active");
+    const curPage = activeTab ? activeTab.dataset.page : "home";
+    menu.querySelectorAll(".side-nav-link").forEach((btn) => {
+      btn.classList.toggle("is-active", btn.dataset.menuPage === curPage);
+    });
+  };
   const openDropMenu = () => {
     clearTimeout(dropCloseTimer);
     refreshTax();
+    syncActiveNavInMenu();
     if (!menu.open) menu.show();
   };
   const scheduleDropClose = () => {
