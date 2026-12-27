@@ -3510,29 +3510,88 @@
             color: #f59e0b;
             letter-spacing: 0.08em;
         }
+
+        /* Menu chỉ còn chữ, không ô tròn */
+        .navbar .nav-pill-group {
+            background: none;
+            border: none;
+            box-shadow: none;
+            border-radius: 0;
+            padding: 0;
+        }
+
+        .navbar .nav-tab,
+        .navbar .nav-tab:hover,
+        .navbar .nav-tab.active {
+            background: none;
+            box-shadow: none;
+            border-radius: 6px;
+        }
+
+            .navbar .nav-tab.active {
+                color: var(--cobalt);
+                font-weight: 700;
+            }
+
+            .navbar .nav-tab .tag-pro {
+                background: none;
+                box-shadow: none;
+                color: var(--cobalt);
+                padding: 0;
+            }
+
+        /* Máy tính: đưa menu sang bên trái */
+        @media (min-width: 981px) {
+            body {
+                padding-left: 220px;
+            }
+
+            .navbar {
+                position: fixed;
+                top: 0;
+                bottom: 0;
+                left: 0;
+                width: 220px;
+                overflow-y: auto;
+                border-bottom: none;
+                border-right: 1px solid var(--border);
+            }
+
+                .navbar .nav-inner {
+                    flex-direction: column;
+                    align-items: stretch;
+                    justify-content: flex-start;
+                    min-height: 100%;
+                    max-width: none;
+                    margin: 0;
+                    padding: 1.25rem 0.9rem;
+                    gap: 1.75rem;
+                }
+
+                .navbar .nav-pill-group {
+                    flex-direction: column;
+                    gap: 0.25rem;
+                }
+
+                .navbar .nav-tab {
+                    text-align: left;
+                    font-size: 0.98rem;
+                    padding: 0.65rem 0.5rem;
+                }
+
+                .navbar .nav-right {
+                    flex-direction: column;
+                    align-items: stretch;
+                    margin-top: auto;
+                }
+
+                .navbar .auth-pill-btn {
+                    justify-content: center;
+                }
+        }
     </style>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-    /* Menu chỉ còn chữ, không ô tròn */
-    .navbar .nav-pill-group { background: none; border: none; box-shadow: none; border-radius: 0; padding: 0; }
-    .navbar .nav-tab,
-    .navbar .nav-tab:hover,
-    .navbar .nav-tab.active { background: none; box-shadow: none; border-radius: 6px; }
-    .navbar .nav-tab.active { color: var(--cobalt); font-weight: 700; }
-    .navbar .nav-tab .tag-pro { background: none; box-shadow: none; color: var(--cobalt); padding: 0; }
-
-    /* Máy tính: đưa menu sang bên trái */
-    @media (min-width: 981px) {
-    body { padding-left: 220px; }
-    .navbar { position: fixed; top: 0; bottom: 0; left: 0; width: 220px; overflow-y: auto;
-    border-bottom: none; border-right: 1px solid var(--border); }
-    .navbar .nav-inner { flex-direction: column; align-items: stretch; justify-content: flex-start;
-    min-height: 100%; max-width: none; margin: 0; padding: 1.25rem 0.9rem; gap: 1.75rem; }
-    .navbar .nav-pill-group { flex-direction: column; gap: 0.25rem; }
-    .navbar .nav-tab { text-align: left; font-size: 0.98rem; padding: 0.65rem 0.5rem; }
-    .navbar .nav-right { flex-direction: column; align-items: stretch; margin-top: auto; }
-    .navbar .auth-pill-btn { justify-content: center; }
-    }
     <style>
         /* Menu 3 gạch */
         .menu-btn {
