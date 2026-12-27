@@ -3639,7 +3639,22 @@
             border-radius: 999px;
             padding: 0.15rem 0.55rem;
         }
-        /* === DESIGNER FIXES: 1 MENU TRÊN MOBILE, PHÂN CẤP 1-2, HERO 3D & WALLET 3D === */
+        /* === DESIGNER FIXES V6: 1 MENU MOBILE, PHÂN CẤP 1-2, HERO 3D & KHUNG 4 THẺ VISA RỘNG THOÁNG === */
+        /* Mở rộng khung chứa 4 thẻ VISA trên cả máy tính lẫn điện thoại để không bị sát/cắt mép trên */
+        .sub-3d-banner:has(.wallet-showcase-grid) {
+            padding-top: 3.25rem !important;
+            padding-bottom: 2.25rem !important;
+            overflow: visible !important;
+        }
+        .wallet-3d-stage {
+            height: 420px !important;
+            padding-top: 46px !important;
+            overflow: visible !important;
+        }
+        .wallet-3d-stage.is-open .visa-carousel-anchor {
+            transform: translate3d(0, 6px, 28px) scale(1) !important;
+        }
+
         .side-primary-nav {
             display: none;
             flex-direction: column;
@@ -3695,79 +3710,81 @@
             padding-left: 0.55rem;
         }
 
-        /* Mobile (<= 980px): Chỉ giữ 1 Hamburger Menu, ẩn thanh tab thứ 2, căn giữa tuyệt đối */
+        /* Lỗi 1: Mobile (<= 980px) chỉ giữ 1 Hamburger Menu, ẩn thanh tab thứ 2, căn giữa tuyệt đối */
         @media (max-width: 980px) {
             .navbar .nav-pill-group {
                 display: none !important;
             }
             .navbar .nav-inner {
-                padding: 0.65rem 1rem !important;
-                flex-direction: column;
-                align-items: center;
-                justify-content: center;
-                gap: 0.45rem;
+                padding: 0.7rem 1rem !important;
+                flex-direction: column !important;
+                align-items: center !important;
+                justify-content: center !important;
+                gap: 0.5rem !important;
             }
             .navbar .logo {
-                margin: 0 auto;
+                margin: 0 auto !important;
             }
             .navbar .nav-right {
-                width: 100%;
-                justify-content: center;
-                gap: 0.45rem;
+                width: 100% !important;
+                justify-content: center !important;
+                gap: 0.5rem !important;
             }
             .menu-btn {
-                top: 10px;
-                left: 12px;
-                z-index: 120;
+                top: 12px !important;
+                left: 12px !important;
+                z-index: 120 !important;
             }
             .side-primary-nav {
-                display: flex;
+                display: flex !important;
             }
         }
 
-        /* Fix Hero 3D không bị thẻ vệ tinh chèn lên bàn tay trên điện thoại */
+        /* Lỗi 2 & 3: Hero 3D không bị chèn + Widget Ví 3D & 4 thẻ VISA rộng thoáng trên điện thoại */
         @media (max-width: 780px) {
             .hero-3d-stage {
-                height: 390px !important;
-                margin-top: 0.75rem;
-                overflow: visible;
+                height: 410px !important;
+                margin-top: 1rem !important;
+                padding: 14px 0 !important;
+                overflow: visible !important;
             }
             .hand-3d-rig {
-                width: 150px !important;
-                height: 150px !important;
+                width: 145px !important;
+                height: 145px !important;
             }
             .hand-3d-img {
-                width: 146px !important;
+                width: 142px !important;
             }
             .touch-orb {
                 padding: 0.35rem 0.48rem !important;
                 border-radius: 16px !important;
             }
             .touch-orb img {
-                width: 40px !important;
-                height: 40px !important;
+                width: 38px !important;
+                height: 38px !important;
             }
             .orb-pill {
                 font-size: 0.62rem !important;
                 padding: 0.14rem 0.44rem !important;
             }
-            .orb-tl { left: 0 !important; top: 0 !important; }
-            .orb-tr { right: 0 !important; top: 0 !important; }
-            .orb-bl { left: 0 !important; bottom: 0 !important; }
-            .orb-br { right: 0 !important; bottom: 0 !important; }
+            .orb-tl { left: 2% !important; top: 12px !important; }
+            .orb-tr { right: 2% !important; top: 12px !important; }
+            .orb-bl { left: 2% !important; bottom: 12px !important; }
+            .orb-br { right: 2% !important; bottom: 12px !important; }
 
-            /* Fix Widget Ví 3D + Thẻ VISA trên điện thoại không bị cắt đầu hay tràn lề */
+            .sub-3d-banner:has(.wallet-showcase-grid) {
+                padding: 2.2rem 1.15rem 1.6rem !important;
+            }
             .wallet-showcase-grid {
-                gap: 1rem;
+                gap: 1.25rem !important;
             }
             .wallet-3d-stage {
-                height: 330px !important;
-                padding-top: 44px;
-                overflow: visible !important;
+                height: 360px !important;
+                padding-top: 56px !important;
             }
             .wallet-scene-rig {
-                transform: scale(0.76);
-                transform-origin: center center;
+                transform: scale(0.74) translateY(10px) !important;
+                transform-origin: center center !important;
             }
             .wallet-side-ico {
                 display: none !important;
@@ -3775,11 +3792,11 @@
         }
         @media (max-width: 420px) {
             .wallet-scene-rig {
-                transform: scale(0.68);
+                transform: scale(0.66) translateY(12px) !important;
             }
             .wallet-3d-stage {
-                height: 300px !important;
-                padding-top: 36px;
+                height: 330px !important;
+                padding-top: 48px !important;
             }
         }
 
