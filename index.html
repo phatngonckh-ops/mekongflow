@@ -3513,6 +3513,7 @@
     </style>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
+    <style>
     /* Menu chỉ còn chữ, không ô tròn */
     .navbar .nav-pill-group { background: none; border: none; box-shadow: none; border-radius: 0; padding: 0; }
     .navbar .nav-tab,
@@ -3533,7 +3534,8 @@
     .navbar .nav-right { flex-direction: column; align-items: stretch; margin-top: auto; }
     .navbar .auth-pill-btn { justify-content: center; }
     }
-    <style>
+    
+
         /* Menu 3 gạch */
         .menu-btn {
             position: absolute;
@@ -5502,7 +5504,34 @@ goToPage(location.hash.slice(1));
       : "Còn " + formatVND(1e9 - total) + " nữa đến ngưỡng 1 tỷ.";
   };
 
-  byId("menuBtn").addEventListener("click", () => { refreshTax(); menu.showModal(); });
+  byId("menuBtn").addEventListener("click", () => { refreshTax(); if (!menu.open) menu.showModal(); });
+
+  // Đưa trỏ chuột vào nút 3 gạch sẽ tự mở menu, đưa chuột vào từng mục sẽ tự xổ mục lục con
+  let menuCloseTimer = null;
+  const openMenuHover = () => {
+    clearTimeout(menuCloseTimer);
+    refreshTax();
+    if (!menu.open) menu.showModal();
+  };
+  const scheduleCloseMenu = () => {
+    clearTimeout(menuCloseTimer);
+    menuCloseTimer = setTimeout(() => {
+      if (menu.open && !menu.matches(":hover") && !byId("menuBtn").matches(":hover")) {
+        menu.close();
+      }
+    }, 220);
+  };
+  byId("menuBtn").addEventListener("mouseenter", openMenuHover);
+  byId("menuBtn").addEventListener("mouseleave", scheduleCloseMenu);
+  menu.addEventListener("mouseenter", () => clearTimeout(menuCloseTimer));
+  menu.addEventListener("mouseleave", scheduleCloseMenu);
+
+  // Tự động mở mục lục con khi rê chuột vào từng nhóm trong menu
+  menu.querySelectorAll("details").forEach((det) => {
+    det.addEventListener("mouseenter", () => {
+      det.open = true;
+    });
+  });
   byId("menuClose").addEventListener("click", () => menu.close());
 
   menu.addEventListener("click", (e) => {
