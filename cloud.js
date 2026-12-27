@@ -1,0 +1,365 @@
+// Đăng nhập Google, đồng bộ sổ thu chi và duyệt PRO qua Supabase
+// Điền 2 giá trị lấy từ Supabase > Project Settings (khóa publishable được phép để công khai, KHÔNG dán khóa secret / service_role)
+const SUPABASE_URL = "https://xqdvtuycyolpujokumye.supabase.co";
+const SUPABASE_KEY = "sb_publishable__Ta7B75Wx1MQ7bk6y4fIAw_zmF6pwpd";
+
+(() => {
+  const ADMIN_EMAILS = ["ngolyhuynhphat1909a@gmail.com", "phatngo.nckh@gmail.com"];
+  const sb = SUPABASE_URL && SUPABASE_KEY && window.supabase
+    ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { flowType: "pkce" } })
+    : null;
+  const OWNER_KEY = "mf_ledger_owner";
+  const normEmail = (e) => String(e || "").trim().toLowerCase();
+  const isAdmin = (email) => ADMIN_EMAILS.includes(normEmail(email));
+  let user = null;   // { id, email, name }
+  let pro = false;
+  let ready = false; // true sau khi đã tải sổ từ cloud
+  let queue = Promise.resolve();
+
+  const check = ({ data, error }) => { if (error) throw error; return data; };
+  const snapKey = () => "mf_synced_" + user.id;
+  const readSnap = () => JSON.parse(localStorage.getItem(snapKey()) || "{}");
+  const toRow = (i) => ({ user_id: user.id, id: i.id, date: i.date, description: i.desc, type: i.type, cat: i.cat, amount: i.amount });
+  const fromRow = (r) => ({ id: Number(r.id), date: r.date, desc: r.description, type: r.type, cat: r.cat, amount: Number(r.amount) });
+  const asMap = (list) => Object.fromEntries(list.map((i) => [i.id, JSON.stringify(toRow(i))]));
+  const cacheLedger = () => localStorage.setItem(STORAGE_KEY, JSON.stringify(danhSach));
+  const redraw = () => { renderAll(); renderForecastChart(); };
+
+  // Gửi lên cloud đúng những khoản đã thêm / sửa / xóa kể từ lần đồng bộ trước
+  async function push() {
+    const before = readSnap(), now = asMap(danhSach);
+    const upserts = Object.keys(now).filter((k) => now[k] !== before[k]).map((k) => JSON.parse(now[k]));
+    const deletes = Object.keys(before).filter((k) => !(k in now));
+    for (let i = 0; i < upserts.length; i += 500)
+      check(await sb.from("transactions").upsert(upserts.slice(i, i + 500)));
+    for (let i = 0; i < deletes.length; i += 200)
+      check(await sb.from("transactions").delete().eq("user_id", user.id).in("id", deletes.slice(i, i + 200)));
+    localStorage.setItem(snapKey(), JSON.stringify(now));
+  }
+
+  async function pull() {
+    const rows = [];
+    for (let from = 0; ; from += 1000) {
+      const page = check(await sb.from("transactions").select("*").eq("user_id", user.id).order("id").range(from, from + 999));
+      rows.push(...page);
+      if (page.length < 1000) break;
+    }
+    return rows.map(fromRow);
+  }
+
+  window.mfSync = () => {
+    if (!user || !ready) return queue;
+    queue = queue.then(push).catch(() => showToast("Chưa lưu được lên cloud, sẽ thử lại khi có mạng."));
+    return queue;
+  };
+  window.mfSavePrior = async () => {
+    if (!user) return;
+    const { error } = await sb.from("user_settings").upsert({ user_id: user.id, prior_revenue: Number(localStorage.getItem("mf_prior") || 0) });
+    if (error) showToast("Chưa lưu được doanh thu trước đó lên cloud.");
+  };
+  window.addEventListener("online", () => window.mfSync());
+
+  async function loadLedger() {
+    const owner = localStorage.getItem(OWNER_KEY);
+    let toUpload = [];
+    if (owner === user.id) {
+      await push(); // đẩy các thay đổi làm lúc mất mạng
+    } else if (!owner) {
+      // Sổ ghi trên máy trước khi đăng nhập (bỏ qua 4 dòng mẫu)
+      const samples = new Set(defaultData.map((i) => JSON.stringify(i)));
+      const mine = danhSach.filter((i) => !samples.has(JSON.stringify(i)));
+      if (mine.length && confirm("Máy này có " + mine.length + " khoản chưa lên cloud. Đưa vào tài khoản " + user.email + "?")) toUpload = mine;
+    }
+    if (toUpload.length) check(await sb.from("transactions").upsert(toUpload.map(toRow)));
+    danhSach = await pull();
+    cacheLedger();
+    localStorage.setItem(snapKey(), JSON.stringify(asMap(danhSach)));
+    localStorage.setItem(OWNER_KEY, user.id);
+
+    const st = check(await sb.from("user_settings").select("prior_revenue").eq("user_id", user.id).maybeSingle());
+    if (st) localStorage.setItem("mf_prior", st.prior_revenue);
+    else if (!owner && localStorage.getItem("mf_prior")) await window.mfSavePrior();
+    ready = true;
+    redraw();
+  }
+
+  // Xóa sổ của tài khoản khỏi máy này (dùng khi đăng xuất hoặc đổi tài khoản)
+  function clearLocal() {
+    const owner = localStorage.getItem(OWNER_KEY);
+    if (!owner) return;
+    [STORAGE_KEY, OWNER_KEY, "mf_prior", "mf_synced_" + owner].forEach((k) => localStorage.removeItem(k));
+    danhSach = defaultData.slice();
+    redraw();
+  }
+
+  const authModal = document.getElementById("authModal");
+  const adminModal = document.getElementById("adminModal");
+  const payModal = document.getElementById("payModal");
+  const qrZoomModal = document.getElementById("qrZoomModal");
+
+  const copyText = async (txt, msg = "Đã sao chép!") => {
+    try {
+      await navigator.clipboard.writeText(txt);
+    } catch {
+      const ta = document.createElement("textarea");
+      ta.value = txt;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      ta.remove();
+    }
+    if (typeof showToast === "function") showToast("✓ " + msg);
+  };
+
+  const syncAuthUI = () => {
+    const label = document.getElementById("authHeaderLabel");
+    const badge = document.getElementById("authHeaderBadge");
+    const admin = !!user && isAdmin(user.email);
+    const syntax = (user ? user.email : "[Gmail của bạn]") + " - Nâng cấp lên PRO";
+    document.getElementById("pricingSyntaxCode").textContent = syntax;
+    document.getElementById("modalTransferSyntax").textContent = syntax;
+    if (label) label.textContent = user ? user.email.split("@")[0].slice(0, 14) : "Đăng nhập";
+    if (badge) {
+      badge.classList.remove("is-pro", "is-admin");
+      badge.classList.toggle("hidden", !user);
+      badge.textContent = admin ? "ADMIN" : pro ? "PRO" : "FREE";
+      if (admin) badge.classList.add("is-admin"); else if (pro) badge.classList.add("is-pro");
+    }
+    document.getElementById("adminHeaderBtn")?.classList.toggle("hidden", !admin);
+    document.getElementById("profileAdminBtn")?.classList.toggle("hidden", !admin);
+    document.getElementById("authLoggedOutView")?.classList.toggle("hidden", !!user);
+    document.getElementById("authLoggedInView")?.classList.toggle("hidden", !user);
+    if (user) {
+      document.getElementById("profileEmailText").textContent = user.email;
+      document.getElementById("profileNameText").textContent = user.name || "Hộ kinh doanh MekongFlow";
+      document.getElementById("profilePlanText").textContent = admin ? "ADMIN (Toàn quyền PRO)" : pro ? "Gói PRO (Đã duyệt)" : "Gói FREE";
+    }
+    setPlan(pro);
+  };
+
+  async function loadPlan() {
+    pro = isAdmin(user.email)
+      || !!check(await sb.from("pro_members").select("email").eq("email", user.email).maybeSingle());
+    syncAuthUI();
+    const note = document.getElementById("payPendingNote");
+    const req = pro ? null : check(await sb.from("pro_requests").select("email").eq("email", user.email).maybeSingle());
+    note.textContent = "⏳ Yêu cầu của " + user.email + " đang chờ Admin duyệt.";
+    note.classList.toggle("hidden", !req);
+  }
+
+  async function onSession(session) {
+    const u = session?.user;
+    if (u && user?.id === u.id) return;
+    ready = false;
+    if (!u) { user = null; pro = false; clearLocal(); syncAuthUI(); return; }
+    if (localStorage.getItem(OWNER_KEY) && localStorage.getItem(OWNER_KEY) !== u.id) clearLocal();
+    user = { id: u.id, email: normEmail(u.email), name: u.user_metadata?.full_name || "" };
+    pro = isAdmin(user.email) || localStorage.getItem("mf_pro") === "1";
+    syncAuthUI();
+    try { await loadLedger(); await loadPlan(); }
+    catch (e) { console.error(e); showToast("Không tải được dữ liệu cloud. Kiểm tra mạng rồi tải lại trang."); }
+  }
+
+  document.getElementById("authHeaderBtn")?.addEventListener("click", () => { syncAuthUI(); authModal.classList.remove("hidden"); });
+  document.getElementById("closeAuthBtn")?.addEventListener("click", () => authModal.classList.add("hidden"));
+
+  document.getElementById("googleSignInBtn")?.addEventListener("click", async () => {
+    if (!sb) return showToast("Chưa cấu hình được kết nối cloud.");
+    const { error } = await sb.auth.signInWithOAuth({
+      provider: "google",
+      options: { redirectTo: location.origin + location.pathname, queryParams: { prompt: "select_account" } }
+    });
+    if (error) showToast("Không đăng nhập được Google, vui lòng thử lại.");
+  });
+
+  document.getElementById("logoutBtn")?.addEventListener("click", async () => {
+    await window.mfSync();
+    const unsaved = ready && JSON.stringify(asMap(danhSach)) !== JSON.stringify(readSnap());
+    if (unsaved && !confirm("Còn thay đổi chưa lưu lên cloud. Đăng xuất sẽ mất các thay đổi đó. Vẫn đăng xuất?")) return;
+    await sb.auth.signOut({ scope: "local" });
+    authModal.classList.add("hidden");
+    showToast("Đã đăng xuất tài khoản");
+  });
+
+  const openProUpgrade = () => {
+    if (!user) {
+      showToast("Vui lòng đăng nhập Google trước khi đăng ký gói PRO!");
+      authModal.classList.remove("hidden");
+      return;
+    }
+    payModal.classList.remove("hidden");
+  };
+  document.getElementById("openPayModalBtn")?.addEventListener("click", openProUpgrade);
+  document.getElementById("profileUpgradeBtn")?.addEventListener("click", () => { authModal.classList.add("hidden"); openProUpgrade(); });
+  document.getElementById("copyPricingSyntaxBtn")?.addEventListener("click", () =>
+    copyText(document.getElementById("pricingSyntaxCode").textContent, "Đã sao chép nội dung chuyển khoản!"));
+  document.getElementById("copyModalSyntaxBtn")?.addEventListener("click", () =>
+    copyText(document.getElementById("modalTransferSyntax").textContent, "Đã sao chép nội dung chuyển khoản!"));
+
+  // Xử lý tải lên & nén ảnh hóa đơn chuyển khoản
+  let pendingReceiptData = "";
+  let pendingReceiptName = "";
+  const receiptDropZone = document.getElementById("receiptDropZone");
+  const receiptFileInput = document.getElementById("receiptFileInput");
+  const receiptPreviewWrap = document.getElementById("receiptPreviewWrap");
+  const receiptPreviewImg = document.getElementById("receiptPreviewImg");
+  const receiptFileNameEl = document.getElementById("receiptFileName");
+
+  const clearReceiptUI = () => {
+    pendingReceiptData = "";
+    pendingReceiptName = "";
+    if (receiptFileInput) receiptFileInput.value = "";
+    receiptPreviewWrap?.classList.add("hidden");
+  };
+
+  const handleReceiptFile = (file) => {
+    if (!file || !file.type.startsWith("image/")) {
+      return showToast("Vui lòng chọn đúng tệp hình ảnh (JPG, PNG, WebP)!");
+    }
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      const img = new Image();
+      img.onload = () => {
+        const maxW = 900;
+        const scale = img.width > maxW ? maxW / img.width : 1;
+        const canvas = document.createElement("canvas");
+        canvas.width = Math.round(img.width * scale);
+        canvas.height = Math.round(img.height * scale);
+        canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+        pendingReceiptData = canvas.toDataURL("image/jpeg", 0.72);
+        pendingReceiptName = file.name || "hoa-don-chuyen-khoan.jpg";
+        if (receiptPreviewImg) receiptPreviewImg.src = pendingReceiptData;
+        if (receiptFileNameEl) receiptFileNameEl.textContent = pendingReceiptName;
+        receiptPreviewWrap?.classList.remove("hidden");
+        showToast("✓ Đã tải ảnh hóa đơn chuyển khoản!");
+      };
+      img.src = ev.target.result;
+    };
+    reader.readAsDataURL(file);
+  };
+
+  receiptDropZone?.addEventListener("click", (e) => {
+    if (e.target.closest("#removeReceiptBtn") || e.target.closest("#receiptPreviewImg")) return;
+    receiptFileInput?.click();
+  });
+  receiptDropZone?.addEventListener("dragover", (e) => {
+    e.preventDefault();
+    receiptDropZone.classList.add("is-dragover");
+  });
+  receiptDropZone?.addEventListener("dragleave", () => receiptDropZone.classList.remove("is-dragover"));
+  receiptDropZone?.addEventListener("drop", (e) => {
+    e.preventDefault();
+    receiptDropZone.classList.remove("is-dragover");
+    if (e.dataTransfer?.files?.[0]) handleReceiptFile(e.dataTransfer.files[0]);
+  });
+  receiptFileInput?.addEventListener("change", (e) => {
+    if (e.target.files?.[0]) handleReceiptFile(e.target.files[0]);
+  });
+  document.getElementById("removeReceiptBtn")?.addEventListener("click", (e) => {
+    e.stopPropagation();
+    clearReceiptUI();
+  });
+  receiptPreviewImg?.addEventListener("click", (e) => {
+    e.stopPropagation();
+    if (!pendingReceiptData) return;
+    document.getElementById("qrZoomImg").src = pendingReceiptData;
+    document.getElementById("qrZoomTitle").textContent = "Hóa đơn chuyển khoản";
+    qrZoomModal.classList.remove("hidden");
+  });
+
+  document.getElementById("confirmPayBtn")?.addEventListener("click", async () => {
+    if (!user) return openProUpgrade();
+    if (pro) { payModal.classList.add("hidden"); return showToast("Tài khoản của bạn đã ở gói PRO!"); }
+    if (!pendingReceiptData) {
+      showToast("Vui lòng tải lên ảnh hóa đơn chuyển khoản trước khi gửi yêu cầu!");
+      return receiptFileInput?.click();
+    }
+    const { error } = await sb.from("pro_requests").upsert({
+      email: user.email, name: user.name, receipt: pendingReceiptData,
+      receipt_name: pendingReceiptName, created_at: new Date().toISOString()
+    });
+    if (error) return showToast("Gửi yêu cầu chưa thành công, vui lòng thử lại.");
+    showToast("✓ Đã gửi hóa đơn & yêu cầu duyệt PRO!");
+    loadPlan().catch(console.error);
+  });
+
+  // ===== BẢNG ADMIN (quyền thật được kiểm tra ở database) =====
+  async function renderAdminList() {
+    const listEl = document.getElementById("adminReqList");
+    const reqs = check(await sb.from("pro_requests").select("email,name,created_at").order("created_at", { ascending: false }));
+    const members = check(await sb.from("pro_members").select("email"));
+    const approved = new Set(members.map((m) => m.email));
+    const map = new Map(reqs.map((r) => [r.email, r]));
+    approved.forEach((e) => { if (!map.has(e)) map.set(e, { email: e }); });
+
+    listEl.innerHTML = "";
+    document.getElementById("adminEmptyMsg").classList.toggle("hidden", map.size > 0);
+    map.forEach((item) => {
+      const isApp = approved.has(item.email);
+      const li = document.createElement("li");
+      li.className = "admin-req-item";
+      li.innerHTML = `
+        <div>
+          <strong>${esc(item.email)}</strong>
+          <small>${item.created_at ? esc(new Date(item.created_at).toLocaleString("vi-VN")) : "Duyệt trực tiếp"}</small>
+        </div>
+        <div style="display:flex; align-items:center; gap:0.4rem;">
+          <span class="status-chip ${isApp ? "status-approved" : "status-pending"}">${isApp ? "Đã lên PRO" : "Chờ duyệt"}</span>
+          <button type="button" data-act="toggle" class="${isApp ? "act-btn act-del" : "btn-cobalt"}">${isApp ? "Thu hồi" : "Duyệt PRO"}</button>
+          ${item.created_at ? `<button type="button" class="act-btn" data-act="receipt">🧾 Xem hóa đơn</button>` : ""}
+        </div>`;
+      li.querySelector('[data-act="toggle"]').addEventListener("click", () => setMember(item.email, !isApp));
+      li.querySelector('[data-act="receipt"]')?.addEventListener("click", () => showReceipt(item.email));
+      listEl.appendChild(li);
+    });
+  }
+
+  async function setMember(email, approve) {
+    const t = sb.from("pro_members");
+    const { error } = approve ? await t.upsert({ email }) : await t.delete().eq("email", email);
+    if (error) return showToast("Không thực hiện được, vui lòng thử lại.");
+    showToast((approve ? "✓ Đã duyệt PRO cho " : "Đã thu hồi PRO của ") + email);
+    renderAdminList().catch(console.error);
+  }
+
+  async function showReceipt(email) {
+    const { data } = await sb.from("pro_requests").select("receipt").eq("email", email).maybeSingle();
+    if (!data?.receipt?.startsWith("data:image/")) return showToast("Không tìm thấy ảnh hóa đơn!");
+    document.getElementById("qrZoomImg").src = data.receipt;
+    document.getElementById("qrZoomTitle").textContent = "Hóa đơn của " + email;
+    qrZoomModal.classList.remove("hidden");
+  }
+
+  const openAdminPanel = () => {
+    if (!user || !isAdmin(user.email)) return showToast("Chỉ tài khoản Admin mới có quyền duyệt PRO!");
+    adminModal.classList.remove("hidden");
+    renderAdminList().catch(() => showToast("Không tải được danh sách."));
+  };
+  document.getElementById("adminHeaderBtn")?.addEventListener("click", openAdminPanel);
+  document.getElementById("profileAdminBtn")?.addEventListener("click", () => { authModal.classList.add("hidden"); openAdminPanel(); });
+  document.getElementById("closeAdminBtn")?.addEventListener("click", () => adminModal.classList.add("hidden"));
+  document.getElementById("adminApproveDirectBtn")?.addEventListener("click", () => {
+    const input = document.getElementById("adminApproveEmailInput");
+    const email = normEmail(input.value);
+    if (!email.includes("@")) return showToast("Nhập đúng địa chỉ Gmail của khách!");
+    input.value = "";
+    setMember(email, true);
+  });
+
+  // Phóng to mã QR Zalo / VPBank khi bấm vào
+  document.querySelectorAll(".zoomable-qr").forEach((img) => {
+    img.addEventListener("click", () => {
+      document.getElementById("qrZoomImg").src = img.src;
+      document.getElementById("qrZoomTitle").textContent = img.alt || "Quét mã QR";
+      qrZoomModal.classList.remove("hidden");
+    });
+  });
+  document.getElementById("closeQrZoomBtn")?.addEventListener("click", () => qrZoomModal.classList.add("hidden"));
+  qrZoomModal?.addEventListener("click", (e) => { if (e.target === qrZoomModal) qrZoomModal.classList.add("hidden"); });
+
+  // Xóa dữ liệu đăng nhập giả của bản cũ
+  ["mf_current_user_v4", "mf_pro_requests_v4", "mf_pro_approved_v4"].forEach((k) => localStorage.removeItem(k));
+  syncAuthUI();
+  // setTimeout: tránh gọi Supabase ngay bên trong callback đăng nhập (dễ bị treo)
+  sb?.auth.onAuthStateChange((_event, session) => setTimeout(() => onSession(session), 0));
+})();
