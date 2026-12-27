@@ -168,7 +168,7 @@ const SUPABASE_KEY = "sb_publishable_Z259HvuSXwVQuhroQ8MZ9w_f8iV081n";
     pro = isAdmin(user.email) || localStorage.getItem("mf_pro") === "1";
     syncAuthUI();
     try { await loadLedger(); await loadPlan(); }
-    catch (e) { console.error(e); showToast("Không tải được dữ liệu cloud. Kiểm tra mạng rồi tải lại trang."); }
+    catch (e) { console.error(e); showToast("Lỗi cloud: " + (e?.message || e?.code || "Kiểm tra mạng rồi tải lại trang.")); }
   }
 
   document.getElementById("authHeaderBtn")?.addEventListener("click", () => { syncAuthUI(); authModal.classList.remove("hidden"); });

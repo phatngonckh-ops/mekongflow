@@ -4,7 +4,7 @@ self.addEventListener("fetch", (e) => {
   if (new URL(e.request.url).hostname.endsWith(".supabase.co")) return; // không cache dữ liệu người dùng
   e.respondWith(fetch(e.request).then((r) => {
     const copy = r.clone();
-    caches.open("mf-v15-theme").then((c) => c.put(e.request, copy));
+    caches.open("mf-v16-darkfix").then((c) => c.put(e.request, copy));
     return r;
   }).catch(() => caches.match(e.request)));
 });

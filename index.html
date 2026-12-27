@@ -4849,6 +4849,145 @@
             font-size: 18px;
         }
     </style>
+
+<style id="mf-dark-theme-style">
+  /* ========== TIỆN ÍCH GIAO DIỆN SÁNG / TỐI (DARK MODE) ========== */
+  .theme-toggle-btn {
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      width: 36px !important;
+      min-width: 36px !important;
+      height: 36px !important;
+      border-radius: 999px !important;
+      border: 1px solid var(--border) !important;
+      background: var(--surface) !important;
+      color: var(--ink) !important;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+      flex-shrink: 0 !important;
+      padding: 0 !important;
+      margin: 0 !important;
+  }
+  .theme-toggle-btn:hover {
+      background: var(--cobalt-soft) !important;
+      border-color: var(--cobalt) !important;
+      color: var(--cobalt) !important;
+      transform: translateY(-1px);
+  }
+  .theme-toggle-btn svg {
+      width: 18px !important;
+      height: 18px !important;
+      display: block;
+      flex-shrink: 0;
+  }
+  .theme-toggle-btn .icon-sun { display: none !important; }
+  .theme-toggle-btn .icon-moon { display: block !important; }
+  html[data-theme="dark"] .theme-toggle-btn .icon-sun { display: block !important; }
+  html[data-theme="dark"] .theme-toggle-btn .icon-moon { display: none !important; }
+
+  html[data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --ink: #f3f4f6;
+      --muted: #9ca3af;
+      --border: #1f2937;
+      --cobalt: #4f7cff;
+      --cobalt-dark: #3b66f5;
+      --cobalt-soft: rgba(79, 124, 255, 0.16);
+      color-scheme: dark;
+  }
+  html[data-theme="dark"] body {
+      background: #0b1120 !important;
+      color: #f3f4f6 !important;
+  }
+  html[data-theme="dark"] .navbar {
+      background: rgba(11, 17, 32, 0.92) !important;
+      border-bottom-color: #1f2937 !important;
+  }
+  html[data-theme="dark"] .nav-pill-group {
+      background: #162033 !important;
+      border-color: #1f2937 !important;
+  }
+  html[data-theme="dark"] .nav-tab {
+      color: #d1d5db !important;
+  }
+  html[data-theme="dark"] .nav-tab:hover {
+      color: #ffffff !important;
+      background: rgba(255, 255, 255, 0.08) !important;
+  }
+  html[data-theme="dark"] .nav-tab.active {
+      background: #4f7cff !important;
+      color: #ffffff !important;
+  }
+  html[data-theme="dark"] .mega-menu-panel,
+  html[data-theme="dark"] .card,
+  html[data-theme="dark"] .kpi-card,
+  html[data-theme="dark"] .panel,
+  html[data-theme="dark"] .stat-card,
+  html[data-theme="dark"] .pricing-card,
+  html[data-theme="dark"] .review-card,
+  html[data-theme="dark"] .feature-card,
+  html[data-theme="dark"] .side-menu,
+  html[data-theme="dark"] dialog,
+  html[data-theme="dark"] .modal-box,
+  html[data-theme="dark"] .mf-bot-panel,
+  html[data-theme="dark"] .footer-zalo-box {
+      background: #111827 !important;
+      color: #f3f4f6 !important;
+      border-color: #1f2937 !important;
+  }
+  html[data-theme="dark"] .hero-editorial,
+  html[data-theme="dark"] .section-tint,
+  html[data-theme="dark"] footer,
+  html[data-theme="dark"] .site-footer {
+      background: #0f172a !important;
+      color: #f3f4f6 !important;
+      border-color: #1f2937 !important;
+  }
+  html[data-theme="dark"] h1,
+  html[data-theme="dark"] h2,
+  html[data-theme="dark"] h3,
+  html[data-theme="dark"] h4,
+  html[data-theme="dark"] p,
+  html[data-theme="dark"] .mega-col-title,
+  html[data-theme="dark"] .mega-link {
+      color: #f3f4f6 !important;
+  }
+  html[data-theme="dark"] .muted,
+  html[data-theme="dark"] .mega-tax-note,
+  html[data-theme="dark"] .mega-privacy-note {
+      color: #9ca3af !important;
+  }
+  html[data-theme="dark"] .mega-link:hover {
+      background: rgba(255, 255, 255, 0.08) !important;
+  }
+  html[data-theme="dark"] input,
+  html[data-theme="dark"] select,
+  html[data-theme="dark"] textarea {
+      background: #0b1120 !important;
+      color: #f3f4f6 !important;
+      border-color: #374151 !important;
+  }
+  html[data-theme="dark"] table,
+  html[data-theme="dark"] th,
+  html[data-theme="dark"] td {
+      border-color: #1f2937 !important;
+      color: #f3f4f6 !important;
+  }
+  html[data-theme="dark"] thead th {
+      background: #162033 !important;
+  }
+  html[data-theme="dark"] .theme-toggle-btn {
+      background: #162033 !important;
+      border-color: #374151 !important;
+      color: #fbbf24 !important;
+  }
+  html[data-theme="dark"] .theme-toggle-btn:hover {
+      background: #1e293b !important;
+      border-color: #fbbf24 !important;
+  }
+</style>
 </head>
 <body>
 
@@ -5027,7 +5166,7 @@
           </li>
           <li>
             <button type="button" class="mega-link" id="megaThemeToggle">
-              <span id="megaThemeLabel">Chế độ tối (Dark Mode)</span>
+              <span id="megaThemeLabel">Chuyển sang giao diện Tối</span>
             </button>
           </li>
         </ul>
@@ -6196,135 +6335,7 @@ document.getElementById("exportProfileBtn").addEventListener("click", () => {
   const rows = Object.keys(m).sort().slice(-12).map((k) => `<tr><td>${esc(k)}</td><td>${formatVND(m[k].thu)}</td><td>${formatVND(m[k].chi)}</td><td>${formatVND(m[k].thu - m[k].chi)}</td></tr>`).join("");
   const w = window.open("", "_blank");
   if (!w) return showToast("Hãy cho phép cửa sổ bật lên để xuất hồ sơ");
-  w.document.write(`<meta charset="utf-8"><title>Hồ sơ dòng tiền</title><style>body{font-family:sans-serif;padding:24px}table{border-collapse:collapse;width:100%}td,th{border:1px solid #999;padding:6px;text-align:right}
-        /* ========== TIỆN ÍCH GIAO DIỆN SÁNG / TỐI (DARK MODE) ========== */
-        .theme-toggle-btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 36px;
-            height: 36px;
-            border-radius: 999px;
-            border: 1px solid var(--border);
-            background: var(--surface);
-            color: var(--ink);
-            cursor: pointer;
-            transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
-            flex-shrink: 0;
-            padding: 0;
-        }
-        .theme-toggle-btn:hover {
-            background: var(--cobalt-soft);
-            border-color: var(--cobalt);
-            color: var(--cobalt);
-            transform: translateY(-1px);
-        }
-        .theme-toggle-btn svg {
-            width: 18px;
-            height: 18px;
-            display: block;
-        }
-        .theme-toggle-btn .icon-sun { display: none; }
-        .theme-toggle-btn .icon-moon { display: block; }
-        html[data-theme="dark"] .theme-toggle-btn .icon-sun { display: block; }
-        html[data-theme="dark"] .theme-toggle-btn .icon-moon { display: none; }
-
-        html[data-theme="dark"] {
-            --bg: #0b1120;
-            --surface: #111827;
-            --ink: #f3f4f6;
-            --muted: #9ca3af;
-            --border: #1f2937;
-            --cobalt: #4f7cff;
-            --cobalt-dark: #3b66f5;
-            --cobalt-soft: rgba(79, 124, 255, 0.16);
-            color-scheme: dark;
-        }
-        html[data-theme="dark"] body {
-            background: var(--bg) !important;
-            color: var(--ink) !important;
-        }
-        html[data-theme="dark"] .navbar {
-            background: rgba(11, 17, 32, 0.88) !important;
-            border-bottom-color: var(--border) !important;
-        }
-        html[data-theme="dark"] .nav-pill-group {
-            background: #162033 !important;
-            border-color: var(--border) !important;
-        }
-        html[data-theme="dark"] .nav-tab {
-            color: #d1d5db !important;
-        }
-        html[data-theme="dark"] .nav-tab:hover {
-            color: #ffffff !important;
-            background: rgba(255, 255, 255, 0.06) !important;
-        }
-        html[data-theme="dark"] .nav-tab.active {
-            background: var(--cobalt) !important;
-            color: #ffffff !important;
-        }
-        html[data-theme="dark"] .mega-menu-panel,
-        html[data-theme="dark"] .card,
-        html[data-theme="dark"] .kpi-card,
-        html[data-theme="dark"] .panel,
-        html[data-theme="dark"] .stat-card,
-        html[data-theme="dark"] .pricing-card,
-        html[data-theme="dark"] .review-card,
-        html[data-theme="dark"] .feature-card,
-        html[data-theme="dark"] .side-menu,
-        html[data-theme="dark"] dialog,
-        html[data-theme="dark"] .modal-box,
-        html[data-theme="dark"] .mf-bot-panel {
-            background: var(--surface) !important;
-            color: var(--ink) !important;
-            border-color: var(--border) !important;
-        }
-        html[data-theme="dark"] .hero-editorial,
-        html[data-theme="dark"] .section-tint,
-        html[data-theme="dark"] footer,
-        html[data-theme="dark"] .site-footer {
-            background: #0f172a !important;
-            color: var(--ink) !important;
-            border-color: var(--border) !important;
-        }
-        html[data-theme="dark"] h1,
-        html[data-theme="dark"] h2,
-        html[data-theme="dark"] h3,
-        html[data-theme="dark"] h4,
-        html[data-theme="dark"] .mega-col-title,
-        html[data-theme="dark"] .mega-link {
-            color: var(--ink) !important;
-        }
-        html[data-theme="dark"] .mega-link:hover {
-            background: rgba(255, 255, 255, 0.06) !important;
-        }
-        html[data-theme="dark"] input,
-        html[data-theme="dark"] select,
-        html[data-theme="dark"] textarea {
-            background: #0b1120 !important;
-            color: var(--ink) !important;
-            border-color: #374151 !important;
-        }
-        html[data-theme="dark"] table,
-        html[data-theme="dark"] th,
-        html[data-theme="dark"] td {
-            border-color: var(--border) !important;
-            color: var(--ink) !important;
-        }
-        html[data-theme="dark"] thead th {
-            background: #162033 !important;
-        }
-        html[data-theme="dark"] .theme-toggle-btn {
-            background: #162033;
-            border-color: #374151;
-            color: #fbbf24;
-        }
-        html[data-theme="dark"] .theme-toggle-btn:hover {
-            background: #1e293b;
-            border-color: #fbbf24;
-        }
-
-    </style><h2>Hồ sơ dòng tiền MekongFlow</h2><p>Lập ngày ${today()}. Số liệu do chủ hộ tự ghi.</p><table><tr><th>Tháng</th><th>Thu</th><th>Chi</th><th>Chênh lệch</th></tr>${rows}</table>`);
+  w.document.write(`<meta charset="utf-8"><title>Hồ sơ dòng tiền</title><style>body{font-family:sans-serif;padding:24px}table{border-collapse:collapse;width:100%}td,th{border:1px solid #999;padding:6px;text-align:right}</style><h2>Hồ sơ dòng tiền MekongFlow</h2><p>Lập ngày ${today()}. Số liệu do chủ hộ tự ghi.</p><table><tr><th>Tháng</th><th>Thu</th><th>Chi</th><th>Chênh lệch</th></tr>${rows}</table>`);
   w.document.close();
   w.print();
 });
@@ -7467,7 +7478,8 @@ goToPage(location.hash.slice(1));
   }
   const saved = localStorage.getItem(STORAGE_KEY) || 'light';
   applyTheme(saved);
-  function toggleTheme() {
+  function toggleTheme(e) {
+    if (e) e.stopPropagation();
     const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
     localStorage.setItem(STORAGE_KEY, next);
     applyTheme(next);
