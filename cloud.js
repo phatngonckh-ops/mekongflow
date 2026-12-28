@@ -144,7 +144,7 @@ const SUPABASE_KEY = "sb_publishable_Z259HvuSXwVQuhroQ8MZ9w_f8iV081n";
         stopPayPolling();
         payModal?.classList.add("hidden");
         syncAuthUI();
-        if (typeof showToast === "function") showToast("🎉 Thanh toán đã được duyệt! Tài khoản PRO đã tự động mở khóa!");
+        if (typeof showToast === "function") showToast("Thanh toán đã được duyệt! Tài khoản PRO đã tự động mở khóa!");
         return true;
       }
       if (!silent && typeof showToast === "function") showToast("Chưa thấy xác nhận mới. Hệ thống vẫn đang tự kiểm tra mỗi 5 giây.");
@@ -182,11 +182,11 @@ const SUPABASE_KEY = "sb_publishable_Z259HvuSXwVQuhroQ8MZ9w_f8iV081n";
       if (useDynamicQr) {
         const dynamicUrl = `https://img.vietqr.io/image/VPB-0911142446-compact2.png?amount=${amount}&addInfo=${encodeURIComponent(orderCode)}&accountName=NGO%20LY%20HUYNH%20PHAT`;
         qrImg.src = dynamicUrl;
-        if (qrBadge) qrBadge.textContent = `⚡ VietQR động: Tự điền ${price} + "${orderCode}"`;
+        if (qrBadge) qrBadge.textContent = `VietQR động: Tự điền ${price} + "${orderCode}"`;
         if (qrToggleBtn) qrToggleBtn.textContent = "Đổi sang QR gốc tĩnh";
       } else {
         qrImg.src = "assets/qr-vpbank.jpg";
-        if (qrBadge) qrBadge.textContent = "📷 Đang hiển thị mã QR gốc VPBank (tự nhập tiền)";
+        if (qrBadge) qrBadge.textContent = "Đang hiển thị mã QR gốc VPBank (tự nhập tiền)";
         if (qrToggleBtn) qrToggleBtn.textContent = "Bật lại VietQR động";
       }
     }
@@ -238,7 +238,7 @@ const SUPABASE_KEY = "sb_publishable_Z259HvuSXwVQuhroQ8MZ9w_f8iV081n";
     syncAuthUI();
     const note = document.getElementById("payPendingNote");
     const req = pro ? null : check(await sb.from("pro_requests").select("email").eq("email", user.email).maybeSingle());
-    note.textContent = "⏳ Yêu cầu của " + user.email + " đang chờ Admin duyệt.";
+    note.textContent = "Yêu cầu của " + user.email + " đang chờ Admin duyệt.";
     note.classList.toggle("hidden", !req);
   }
 
@@ -485,7 +485,7 @@ const SUPABASE_KEY = "sb_publishable_Z259HvuSXwVQuhroQ8MZ9w_f8iV081n";
         <div style="display:flex; align-items:center; gap:0.4rem;">
           <span class="status-chip ${isApp ? "status-approved" : "status-pending"}">${isApp ? "Đã lên PRO" : "Chờ duyệt"}</span>
           <button type="button" data-act="toggle" class="${isApp ? "act-btn act-del" : "btn-cobalt"}">${isApp ? "Thu hồi" : "Duyệt PRO"}</button>
-          ${item.created_at ? `<button type="button" class="act-btn" data-act="receipt">🧾 Xem hóa đơn</button>` : ""}
+          ${item.created_at ? `<button type="button" class="act-btn" data-act="receipt">Xem hóa đơn</button>` : ""}
         </div>`;
       li.querySelector('[data-act="toggle"]').addEventListener("click", () => setMember(item.email, !isApp));
       li.querySelector('[data-act="receipt"]')?.addEventListener("click", () => showReceipt(item.email));
