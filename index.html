@@ -5703,7 +5703,7 @@ html[data-theme="dark"] body .toast { background: #1e293b !important; color: #f8
   .logo-text-3d .mf-dot-12333 {
     position: absolute;
     left: 0;
-    bottom: 6px;
+    top: 0;
     width: 14px;
     height: 14px;
     border-radius: 50%;
@@ -9851,12 +9851,15 @@ goToPage(location.hash.slice(1));
       const wordW = wordBox.width;
       const startX = Math.max(0, wordLeft - 2);
       const restX = wordLeft + wordW + 5;
+      // Canh ngang chính giữa thân chữ "mekongflow" (dựa theo chữ "w")
+      const wRect = letters[letters.length - 1].getBoundingClientRect();
+      const dotY = (wRect.top - box.top) + wRect.height * 0.54 - 7;
 
       if (!animEnabled) {
         clipWrap.style.clipPath = "none";
         clipWrap.style.transform = "translate3d(0,0,0)";
         clipWrap.style.opacity = "1";
-        dot.style.transform = `translate3d(${restX.toFixed(1)}px, 0px, 0) scale(1)`;
+        dot.style.transform = `translate3d(${restX.toFixed(1)}px, ${dotY.toFixed(1)}px, 0) scale(1)`;
         requestAnimationFrame(tick);
         return;
       }
@@ -9869,7 +9872,7 @@ goToPage(location.hash.slice(1));
         clipWrap.style.transform = "translate3d(0,0,0)";
         clipWrap.style.opacity = "1";
         const pulse = 1 + Math.sin(elapsed * 0.0045) * 0.08;
-        dot.style.transform = `translate3d(${restX.toFixed(1)}px, 0px, 0) scale(${pulse.toFixed(3)})`;
+        dot.style.transform = `translate3d(${restX.toFixed(1)}px, ${dotY.toFixed(1)}px, 0) scale(${pulse.toFixed(3)})`;
         if (elapsed >= OPEN_HOLD_MS) {
           phase = "retract";
           t0 = now;
@@ -9879,18 +9882,16 @@ goToPage(location.hash.slice(1));
         const p = Math.min(1, elapsed / RETRACT_MS);
         const e = easeInOutCubic(p);
         const curX = restX - (restX - startX) * e;
-        // Clip from the right edge right up to the dot center
         const visibleW = Math.max(0, (curX + 6) - wordLeft);
         const rightInset = Math.max(0, wordW - visibleW);
         clipWrap.style.clipPath = `inset(-14px ${rightInset.toFixed(1)}px -14px -6px)`;
-        // Subtle suction pull to the left as letters disappear
         const pullShift = -e * 10;
         clipWrap.style.transform = `translate3d(${pullShift.toFixed(1)}px, 0, 0)`;
         clipWrap.style.opacity = p > 0.92 ? String(Math.max(0, (1 - p) / 0.08)) : "1";
 
         const sx = 1 + Math.sin(p * Math.PI) * 0.26;
         const sy = 1 - Math.sin(p * Math.PI) * 0.16;
-        dot.style.transform = `translate3d(${curX.toFixed(1)}px, 0px, 0) scale(${sx.toFixed(3)}, ${sy.toFixed(3)})`;
+        dot.style.transform = `translate3d(${curX.toFixed(1)}px, ${dotY.toFixed(1)}px, 0) scale(${sx.toFixed(3)}, ${sy.toFixed(3)})`;
 
         if (p >= 1) {
           phase = "closed";
@@ -9901,7 +9902,7 @@ goToPage(location.hash.slice(1));
         clipWrap.style.clipPath = `inset(-14px ${(wordW + 8).toFixed(1)}px -14px -6px)`;
         clipWrap.style.opacity = "0";
         const squash = 1 + Math.sin((elapsed / CLOSED_MS) * Math.PI) * 0.16;
-        dot.style.transform = `translate3d(${startX.toFixed(1)}px, 0px, 0) scale(${squash.toFixed(3)}, ${(2 - squash).toFixed(3)})`;
+        dot.style.transform = `translate3d(${startX.toFixed(1)}px, ${dotY.toFixed(1)}px, 0) scale(${squash.toFixed(3)}, ${(2 - squash).toFixed(3)})`;
         if (elapsed >= CLOSED_MS) {
           phase = "pull";
           t0 = now;
@@ -9914,14 +9915,13 @@ goToPage(location.hash.slice(1));
         const clampedReveal = Math.max(0, Math.min(wordW + 6, (curX + 6) - wordLeft));
         const rightInset = Math.max(0, wordW - clampedReveal);
         clipWrap.style.clipPath = `inset(-14px ${rightInset.toFixed(1)}px -14px -6px)`;
-        // Elastic drag-out feel as the word emerges
         const emergeShift = -(1 - Math.min(1, p * 1.15)) * 12;
         clipWrap.style.transform = `translate3d(${emergeShift.toFixed(1)}px, 0, 0)`;
         clipWrap.style.opacity = "1";
 
         const sx = p < 0.85 ? 1 + Math.sin(p * Math.PI) * 0.28 : 1;
         const sy = p < 0.85 ? 1 - Math.sin(p * Math.PI) * 0.16 : 1;
-        dot.style.transform = `translate3d(${curX.toFixed(1)}px, 0px, 0) scale(${sx.toFixed(3)}, ${sy.toFixed(3)})`;
+        dot.style.transform = `translate3d(${curX.toFixed(1)}px, ${dotY.toFixed(1)}px, 0) scale(${sx.toFixed(3)}, ${sy.toFixed(3)})`;
 
         if (p >= 1) {
           phase = "open";
