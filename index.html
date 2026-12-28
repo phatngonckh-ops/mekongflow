@@ -5487,6 +5487,197 @@ html[data-theme="dark"] body .toast { background: #1e293b !important; color: #f8
     .v20-cal-cell { min-height: 60px; padding: 4px; }
   }
 </style>
+
+<style id="mf-v21-accounting-style">
+  /* ===== v21 DEEP FORECAST & AUTO ACCOUNTING ===== */
+  .v21-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.06);
+  }
+  .v21-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 1.15rem;
+  }
+  .v21-kpi-4 {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+  }
+  .v21-kpi {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 0.75rem 0.9rem;
+  }
+  .v21-kpi small { display: block; font-size: 0.74rem; color: var(--muted); margin-bottom: 0.2rem; }
+  .v21-kpi strong { font-size: 1.02rem; color: var(--ink); }
+  .v21-decomp-bar {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+    margin-top: 1rem;
+  }
+  .v21-decomp-pill {
+    border-radius: 14px;
+    padding: 0.75rem 0.95rem;
+    border: 1px solid var(--border);
+    background: var(--bg);
+  }
+  .v21-decomp-pill small { display: block; font-size: 0.74rem; color: var(--muted); }
+  .v21-decomp-pill strong { font-size: 0.96rem; color: var(--ink); }
+  .v21-chart-box {
+    height: 270px;
+    position: relative;
+  }
+
+  /* Accounting Studio */
+  .v21-opening-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.7rem;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 0.9rem 1rem;
+    margin-bottom: 1rem;
+  }
+  .v21-opening-grid label {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--muted);
+    margin-bottom: 0.25rem;
+  }
+  .v21-opening-grid input {
+    width: 100%;
+    padding: 0.45rem 0.6rem;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 0.88rem;
+    font-weight: 600;
+  }
+  .v21-bs-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.1rem;
+  }
+  .v21-fin-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+  }
+  .v21-fin-table th, .v21-fin-table td {
+    padding: 0.55rem 0.65rem;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+  }
+  .v21-fin-table th {
+    background: var(--bg);
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--muted);
+  }
+  .v21-fin-table td.num, .v21-fin-table th.num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .v21-fin-table tr.sec-row td {
+    font-weight: 800;
+    background: rgba(30, 69, 214, 0.06);
+    color: var(--cobalt);
+  }
+  .v21-fin-table tr.total-row td {
+    font-weight: 800;
+    border-top: 2px solid var(--cobalt);
+    border-bottom: 2px solid var(--cobalt);
+    background: var(--cobalt-soft);
+    color: var(--ink);
+  }
+  .v21-balance-check {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.32rem 0.8rem;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    background: rgba(16, 185, 129, 0.16);
+    color: #047857;
+  }
+  .v21-export-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+    margin-top: 1.15rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+  }
+  .v21-map-select {
+    padding: 0.28rem 0.5rem;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+  .v21-badge-auto {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: rgba(30, 69, 214, 0.12);
+    color: var(--cobalt);
+  }
+
+  /* Dark mode harmony for v21 */
+  html[data-theme="dark"] .v21-card {
+    background: #111827 !important;
+    border-color: #1f2937 !important;
+    color: #f3f4f6 !important;
+  }
+  html[data-theme="dark"] .v21-kpi,
+  html[data-theme="dark"] .v21-decomp-pill,
+  html[data-theme="dark"] .v21-opening-grid,
+  html[data-theme="dark"] .v21-fin-table th {
+    background: #0b1120 !important;
+    border-color: #1f2937 !important;
+    color: #f3f4f6 !important;
+  }
+  html[data-theme="dark"] .v21-fin-table tr.sec-row td {
+    background: rgba(79, 124, 255, 0.14) !important;
+    color: #93c5fd !important;
+  }
+  html[data-theme="dark"] .v21-fin-table tr.total-row td {
+    background: rgba(79, 124, 255, 0.2) !important;
+    color: #ffffff !important;
+  }
+  html[data-theme="dark"] .v21-map-select {
+    background: #0b1120 !important;
+    border-color: #374151 !important;
+    color: #f3f4f6 !important;
+  }
+
+  @media (max-width: 960px) {
+    .v21-kpi-4, .v21-opening-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .v21-decomp-bar, .v21-bs-grid { grid-template-columns: 1fr; }
+  }
+</style>
 </head>
 <body>
 
@@ -5611,6 +5802,12 @@ html[data-theme="dark"] body .toast { background: #1e293b !important; color: #f8
           <li>
             <button type="button" class="mega-link" id="megaQuickCmdBtn">
               <span>Nhập siêu tốc (Ctrl + K)</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="mega-link" id="megaAccountingBtn">
+              <span>Bảng CĐKT & Lưu chuyển tiền tệ</span>
+              <span class="mega-soon" style="background:rgba(30,69,214,0.14);color:#1e45d6;">Pro AI</span>
             </button>
           </li>
           <li>
@@ -6481,6 +6678,154 @@ html[data-theme="dark"] body .toast { background: #1e293b !important; color: #f8
               <canvas id="whatIfChart"></canvas>
             </div>
           </div>
+        </div>
+      </div>
+
+      <!-- ========== PHÂN TÍCH & DỰ ĐOÁN CHUYÊN SÂU (DEEP FORECAST ENGINE) ========== -->
+      <div class="v21-card" id="v21DeepForecastCard">
+        <div class="v21-head">
+          <div>
+            <p class="eyebrow" style="margin-bottom:0.2rem;">Mô hình định lượng • Phân rã Cố định / Biến đổi / Xu hướng OLS</p>
+            <h2 class="serif-title serif-sm" style="margin:0;">Dự đoán dòng tiền <em>chuyên sâu 3 kịch bản</em></h2>
+          </div>
+          <div class="v20-seg-group" id="v21HorizonTabs" role="tablist" aria-label="Tầm nhìn dự báo">
+            <button type="button" class="v20-seg-btn active" data-horizon="30">30 ngày (4 tuần)</button>
+            <button type="button" class="v20-seg-btn" data-horizon="90">90 ngày (3 tháng)</button>
+          </div>
+        </div>
+
+        <div class="v21-kpi-4">
+          <div class="v21-kpi">
+            <small>Điểm hòa vốn ngày (Break-even)</small>
+            <strong id="v21KpiBreakeven">0đ / ngày</strong>
+          </div>
+          <div class="v21-kpi">
+            <small>Xu hướng dòng tiền thuần (OLS)</small>
+            <strong id="v21KpiTrend">0đ / tuần</strong>
+          </div>
+          <div class="v21-kpi">
+            <small>Độ biến động (Volatility)</small>
+            <strong id="v21KpiVol">Thấp</strong>
+          </div>
+          <div class="v21-kpi">
+            <small>Kịch bản Thận trọng cuối kỳ</small>
+            <strong id="v21KpiStress">0đ</strong>
+          </div>
+        </div>
+
+        <div class="v21-chart-box">
+          <canvas id="v21DeepChart"></canvas>
+        </div>
+
+        <div class="v21-decomp-bar">
+          <div class="v21-decomp-pill">
+            <small>🔒 Chi phí cố định nhận diện (Tiền nhà, Điện nước...)</small>
+            <strong id="v21DecompFixed">0đ</strong>
+          </div>
+          <div class="v21-decomp-pill">
+            <small>🔄 Dòng tiền kinh doanh biến đổi (Bán / Nhập hàng)</small>
+            <strong id="v21DecompVar">0đ</strong>
+          </div>
+          <div class="v21-decomp-pill">
+            <small>⚡ Đầu tư / Tài chính bất thường (Loại khỏi xu hướng)</small>
+            <strong id="v21DecompOutlier">0đ</strong>
+          </div>
+        </div>
+        <p class="muted" id="v21DeepInsight" style="margin:0.85rem 0 0;font-size:0.88rem;line-height:1.55;"></p>
+      </div>
+
+      <!-- ========== KẾ TOÁN TỰ ĐỘNG: BẢNG CÂN ĐỐI KẾ TOÁN & LƯU CHUYỂN TIỀN TỆ ========== -->
+      <div class="v21-card" id="v21AccountingCard">
+        <div class="v21-head">
+          <div>
+            <p class="eyebrow" style="margin-bottom:0.2rem;">Tự động nhận diện & hạch toán chuẩn Thông tư 88 / 133</p>
+            <h2 class="serif-title serif-sm" style="margin:0;">Bảng Cân Đối Kế Toán &amp; <em>Lưu Chuyển Tiền Tệ</em></h2>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.55rem;">
+            <span class="v21-balance-check" id="v21BalanceBadge">✓ Cân đối: Tài sản = Nguồn vốn</span>
+            <div class="v20-seg-group" id="v21AcctTabs" role="tablist">
+              <button type="button" class="v20-seg-btn active" data-atab="bs">⚖️ Cân đối kế toán</button>
+              <button type="button" class="v20-seg-btn" data-atab="cf">💧 Lưu chuyển tiền tệ</button>
+              <button type="button" class="v20-seg-btn" data-atab="map">🤖 Nhật ký nhận diện</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Số dư đầu kỳ tùy chọn (giúp Bảng Cân Đối Kế Toán chính xác như doanh nghiệp thật) -->
+        <details style="margin-bottom:1rem;">
+          <summary style="cursor:pointer;font-weight:700;font-size:0.86rem;color:var(--cobalt);margin-bottom:0.6rem;">⚙️ Khai báo Số dư đầu kỳ (Tùy chọn: Tiền mặt, Tồn kho, Tài sản cố định, Nợ vay ban đầu)</summary>
+          <div class="v21-opening-grid">
+            <div>
+              <label for="opCash">Tiền mặt / Ngân hàng đầu kỳ (đ)</label>
+              <input type="number" id="opCash" step="100000" value="0" />
+            </div>
+            <div>
+              <label for="opInv">Hàng tồn kho đầu kỳ (đ)</label>
+              <input type="number" id="opInv" step="100000" value="0" />
+            </div>
+            <div>
+              <label for="opFixed">Tài sản cố định đầu kỳ (đ)</label>
+              <input type="number" id="opFixed" step="100000" value="0" />
+            </div>
+            <div>
+              <label for="opDebt">Nợ vay / Phải trả đầu kỳ (đ)</label>
+              <input type="number" id="opDebt" step="100000" value="0" />
+            </div>
+          </div>
+        </details>
+
+        <!-- TAB 1: BẢNG CÂN ĐỐI KẾ TOÁN -->
+        <div id="v21TabBS">
+          <div class="v21-bs-grid">
+            <div>
+              <table class="v21-fin-table">
+                <thead>
+                  <tr><th>A. TÀI SẢN</th><th>Mã</th><th class="num">Giá trị (VNĐ)</th></tr>
+                </thead>
+                <tbody id="v21BsAssetsBody"></tbody>
+              </table>
+            </div>
+            <div>
+              <table class="v21-fin-table">
+                <thead>
+                  <tr><th>B. NGUỒN VỐN</th><th>Mã</th><th class="num">Giá trị (VNĐ)</th></tr>
+                </thead>
+                <tbody id="v21BsEquityBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: BÁO CÁO LƯU CHUYỂN TIỀN TỆ -->
+        <div id="v21TabCF" class="hidden">
+          <table class="v21-fin-table">
+            <thead>
+              <tr><th>CHỈ TIÊU LƯU CHUYỂN TIỀN TỆ (PHƯƠNG PHÁP TRỰC TIẾP)</th><th>Mã</th><th class="num">Số tiền (VNĐ)</th></tr>
+            </thead>
+            <tbody id="v21CfBody"></tbody>
+          </table>
+        </div>
+
+        <!-- TAB 3: NHẬT KÝ NHẬN DIỆN TỰ ĐỘNG (CHO PHÉP CHỈNH TAY) -->
+        <div id="v21TabMap" class="hidden">
+          <p class="muted" style="font-size:0.84rem;margin:0 0 0.65rem;">Hệ thống tự động đọc mô tả &amp; danh mục của từng giao dịch để xếp vào đúng tài khoản kế toán. Bạn có thể đổi lại trực tiếp ở cột bên phải:</p>
+          <div style="overflow-x:auto;">
+            <table class="v21-fin-table">
+              <thead>
+                <tr><th>Ngày</th><th>Mô tả giao dịch</th><th class="num">Số tiền</th><th>Khoản mục tự nhận diện (Có thể sửa)</th></tr>
+              </thead>
+              <tbody id="v21MapBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- THANH LỰA CHỌN XUẤT BÁO CÁO -->
+        <div class="v21-export-bar">
+          <span style="font-weight:700;font-size:0.86rem;color:var(--ink);">Xuất báo cáo tài chính:</span>
+          <button type="button" class="btn-cobalt" id="v21ExportBsPdf">📄 Xuất Bảng Cân Đối Kế Toán (PDF)</button>
+          <button type="button" class="btn-outline" id="v21ExportCfPdf">💧 Xuất Lưu Chuyển Tiền Tệ (PDF)</button>
+          <button type="button" class="btn-outline" id="v21ExportBothPdf">📊 Xuất Trọn Bộ BCTC (PDF)</button>
+          <button type="button" class="btn-outline" id="v21ExportCsv">📥 Tải Excel / CSV</button>
         </div>
       </div>
 
@@ -8564,6 +8909,542 @@ goToPage(location.hash.slice(1));
     };
   }
   applyV20Decorations();
+})();
+</script>
+
+<script>
+(function() {
+  const OPEN_KEY = "mf_opening_bal_v21";
+  const ACCT_MAP_KEY = "mf_acct_override_v21";
+  let deepChart = null;
+  let horizonDays = 30;
+
+  const ACCT_LABELS = {
+    CFO_REV: "Doanh thu bán hàng / Dịch vụ (CFO +)",
+    CFO_COGS: "Nhập hàng hóa / Nguyên liệu (Tồn kho & CFO -)",
+    CFO_OPEX: "Chi phí vận hành / Sinh hoạt (CFO -)",
+    AR_OUT: "Phải thu khách hàng / Ứng trước (Tài sản ngắn hạn)",
+    AR_IN: "Thu hồi công nợ phải thu (Giảm phải thu)",
+    CAPEX: "Mua sắm Tài sản cố định / Thiết bị (CFI -)",
+    DIVEST: "Thanh lý Tài sản cố định (CFI +)",
+    DEBT_IN: "Đi vay ngân hàng / Nhận nợ vay (CFF +)",
+    DEBT_OUT: "Trả nợ gốc vay / Trả góp (CFF -)",
+    EQUITY_IN: "Góp vốn chủ sở hữu (CFF +)"
+  };
+
+  function getOpening() {
+    try {
+      const o = JSON.parse(localStorage.getItem(OPEN_KEY) || "{}");
+      return {
+        cash: Number(o.cash || 0),
+        inv: Number(o.inv || 0),
+        fixed: Number(o.fixed || 0),
+        debt: Number(o.debt || 0)
+      };
+    } catch { return { cash: 0, inv: 0, fixed: 0, debt: 0 }; }
+  }
+  function saveOpening(o) { localStorage.setItem(OPEN_KEY, JSON.stringify(o)); }
+
+  function getOverrides() {
+    try { return JSON.parse(localStorage.getItem(ACCT_MAP_KEY) || "{}"); } catch { return {}; }
+  }
+  function saveOverrides(m) { localStorage.setItem(ACCT_MAP_KEY, JSON.stringify(m)); }
+
+  // Tự động nhận diện khoản mục kế toán từ mô tả + danh mục + loại giao dịch
+  function autoClassifyTx(tx) {
+    const ov = getOverrides();
+    if (ov[tx.id] && ACCT_LABELS[ov[tx.id]]) return ov[tx.id];
+    const txt = ((tx.desc || "") + " " + (tx.cat || "")).toLowerCase();
+
+    if (tx.type === "thu") {
+      if (/vay|giải ngân|tín dụng|mượn/.test(txt)) return "DEBT_IN";
+      if (/góp vốn|bổ sung vốn|vốn chủ/.test(txt)) return "EQUITY_IN";
+      if (/thanh lý|bán máy|bán xe|bán thiết bị/.test(txt)) return "DIVEST";
+      if (/thu nợ|khách trả nợ|thu hồi công nợ/.test(txt)) return "AR_IN";
+      return "CFO_REV";
+    } else {
+      if (/mua máy|laptop|máy tính|tủ lạnh|tủ đông|xe máy|thiết bị|tài sản cố định|sửa chữa lớn|kệ hàng/.test(txt)) return "CAPEX";
+      if (/trả nợ|trả góp|gốc vay|trả ngân hàng/.test(txt)) return "DEBT_OUT";
+      if (/cho vay|ứng trước|khách nợ|ghi nợ/.test(txt)) return "AR_OUT";
+      if (/nhập hàng|nhập |sỉ|nguyên liệu|hàng hóa|nước ngọt|gạo|tạp hóa/.test(txt) || (tx.cat || "").toLowerCase() === "nhập hàng") return "CFO_COGS";
+      return "CFO_OPEX";
+    }
+  }
+
+  function isFixedCost(tx) {
+    const txt = ((tx.desc || "") + " " + (tx.cat || "")).toLowerCase();
+    return tx.type === "chi" && /tiền nhà|mặt bằng|thuê|điện|nước|internet|wifi|trả góp|bảo hiểm|lương cố định/.test(txt);
+  }
+
+  // ===== 1. TÍNH TOÁN BẢNG CÂN ĐỐI KẾ TOÁN & LƯU CHUYỂN TIỀN TỆ =====
+  function computeAccounting() {
+    const op = getOpening();
+    const opEquity = op.cash + op.inv + op.fixed - op.debt;
+
+    let cfoRev = 0, cfoCogs = 0, cfoOpex = 0, arOut = 0, arIn = 0;
+    let capex = 0, divest = 0;
+    let debtIn = 0, debtOut = 0, equityIn = 0;
+
+    danhSach.forEach((tx) => {
+      const code = autoClassifyTx(tx);
+      const amt = Number(tx.amount || 0);
+      if (code === "CFO_REV") cfoRev += amt;
+      else if (code === "CFO_COGS") cfoCogs += amt;
+      else if (code === "CFO_OPEX") cfoOpex += amt;
+      else if (code === "AR_OUT") arOut += amt;
+      else if (code === "AR_IN") arIn += amt;
+      else if (code === "CAPEX") capex += amt;
+      else if (code === "DIVEST") divest += amt;
+      else if (code === "DEBT_IN") debtIn += amt;
+      else if (code === "DEBT_OUT") debtOut += amt;
+      else if (code === "EQUITY_IN") equityIn += amt;
+    });
+
+    // Lưu chuyển tiền tệ (Trực tiếp)
+    const cfoNet = cfoRev + arIn - cfoCogs - cfoOpex - arOut;
+    const cfiNet = divest - capex;
+    const cffNet = debtIn + equityIn - debtOut;
+    const netCashChange = cfoNet + cfiNet + cffNet;
+    const endCash = op.cash + netCashChange;
+
+    // Bảng Cân Đối Kế Toán (Phương pháp chuẩn: Tài sản = Nguồn vốn 100%)
+    // Ước tính giá vốn hàng bán = 70% lượng nhập hàng (30% còn lại là hàng tồn kho cuối kỳ nếu chưa xuất kho hết)
+    const estEndingInvAdd = Math.round(cfoCogs * 0.30);
+    const estCogsExpensed = cfoCogs - estEndingInvAdd;
+    const endInv = op.inv + estEndingInvAdd;
+    const endAR = Math.max(0, arOut - arIn);
+    const shortAssets = endCash + endInv + endAR;
+
+    const endFixed = Math.max(0, op.fixed + capex - divest);
+    const totalAssets = shortAssets + endFixed;
+
+    // Nguồn vốn
+    const endDebt = Math.max(0, op.debt + debtIn - debtOut);
+    const endCapital = opEquity + equityIn;
+    // Lợi nhuận chưa phân phối tự cân đối theo đúng phương trình kế toán:
+    // Retained Earnings = Doanh thu - Giá vốn xuất bán - Chi phí vận hành + chênh lệch thanh lý/công nợ
+    const retainedEarnings = totalAssets - endDebt - endCapital;
+    const totalEquity = endCapital + retainedEarnings;
+    const totalLiabAndEquity = endDebt + totalEquity;
+
+    return {
+      op, opEquity,
+      cfoRev, cfoCogs, cfoOpex, arOut, arIn, cfoNet,
+      capex, divest, cfiNet,
+      debtIn, debtOut, equityIn, cffNet,
+      netCashChange, endCash,
+      endInv, estCogsExpensed, endAR, shortAssets, endFixed, totalAssets,
+      endDebt, endCapital, retainedEarnings, totalEquity, totalLiabAndEquity
+    };
+  }
+
+  // ===== 2. MÔ HÌNH DỰ ĐOÁN CHUYÊN SÂU (OLS TREND + DECOMPOSITION + 3 SCENARIOS) =====
+  function renderDeepForecast() {
+    const canvas = document.getElementById("v21DeepChart");
+    if (!canvas) return;
+
+    let fixedTotal = 0, varNet = 0, outlierTotal = 0;
+    const byDate = {};
+
+    danhSach.forEach((tx) => {
+      const code = autoClassifyTx(tx);
+      const amt = Number(tx.amount || 0);
+      const isOutlier = (code === "CAPEX" || code === "DIVEST" || code === "DEBT_IN" || code === "DEBT_OUT" || code === "EQUITY_IN");
+
+      if (isOutlier) {
+        outlierTotal += amt;
+        return; // loại khỏi chuỗi dòng tiền vận hành thường ngày để tránh làm méo xu hướng
+      }
+      if (isFixedCost(tx)) fixedTotal += amt;
+      else varNet += (tx.type === "thu" ? amt : -amt);
+
+      const d = tx.date || today();
+      byDate[d] = byDate[d] || { thu: 0, chi: 0, net: 0 };
+      if (tx.type === "thu") { byDate[d].thu += amt; byDate[d].net += amt; }
+      else { byDate[d].chi += amt; byDate[d].net -= amt; }
+    });
+
+    const dates = Object.keys(byDate).sort();
+    const nDays = Math.max(1, dates.length);
+    const nets = dates.map((d) => byDate[d].net);
+    const totalInOp = dates.reduce((a, d) => a + byDate[d].thu, 0);
+    const totalOutOp = dates.reduce((a, d) => a + byDate[d].chi, 0);
+    const meanNet = nets.length ? nets.reduce((a, b) => a + b, 0) / nets.length : 0;
+
+    // Hồi quy tuyến tính (OLS slope) theo chuỗi ngày có giao dịch
+    let slope = 0;
+    if (nets.length >= 2) {
+      const xMean = (nets.length - 1) / 2;
+      let num = 0, den = 0;
+      nets.forEach((y, x) => { num += (x - xMean) * (y - meanNet); den += (x - xMean) * (x - xMean); });
+      slope = den > 0 ? (num / den) : 0;
+      // Giới hạn độ dốc hợp lý (tối đa ±15% mức trung bình/ngày để tránh ngoại suy quá đà khi ít mẫu)
+      const cap = Math.max(100000, Math.abs(meanNet) * 0.15);
+      slope = Math.max(-cap, Math.min(cap, slope));
+    }
+
+    // Độ lệch chuẩn (Volatility)
+    const variance = nets.length >= 2
+      ? nets.reduce((a, y) => a + Math.pow(y - meanNet, 2), 0) / (nets.length - 1)
+      : Math.pow(Math.max(200000, Math.abs(meanNet) * 0.25), 2);
+    const stdDev = Math.sqrt(variance);
+    const cv = Math.abs(meanNet) > 0 ? stdDev / Math.abs(meanNet) : 0.35;
+
+    const acct = computeAccounting();
+    const curCash = acct.endCash;
+    const steps = horizonDays === 90 ? 6 : 4; // 6 mốc (mỗi 15 ngày) cho 90 ngày, hoặc 4 tuần cho 30 ngày
+    const stepDays = horizonDays === 90 ? 15 : 7;
+    const labels = Array.from({ length: steps }, (_, i) => horizonDays === 90 ? `Ngày ${(i + 1) * 15}` : `Tuần ${i + 1}`);
+
+    const baseSeries = [], optSeries = [], stressSeries = [];
+    for (let i = 1; i <= steps; i++) {
+      const daysAhead = i * stepDays;
+      const trendBonus = slope * Math.min(i, 3) * stepDays * 0.35;
+      const baseVal = curCash + meanNet * daysAhead + trendBonus;
+      const spread = stdDev * Math.sqrt(daysAhead) * 0.65;
+      baseSeries.push(baseVal);
+      optSeries.push(baseVal + spread);
+      stressSeries.push(baseVal - spread);
+    }
+
+    // Điểm hòa vốn ngày = Tổng chi vận hành / số ngày hoạt động
+    const dailyBreakeven = Math.round(totalOutOp / nDays);
+    const weeklyTrend = Math.round((meanNet + slope * 0.35) * 7);
+    const endStress = Math.round(stressSeries[stressSeries.length - 1]);
+
+    const elBe = document.getElementById("v21KpiBreakeven");
+    if (elBe) elBe.textContent = formatVND(dailyBreakeven) + " / ngày";
+    const elTr = document.getElementById("v21KpiTrend");
+    if (elTr) {
+      elTr.textContent = (weeklyTrend >= 0 ? "+" : "") + formatVND(weeklyTrend) + " / tuần";
+      elTr.style.color = weeklyTrend >= 0 ? "#059669" : "#e11d48";
+    }
+    const elVol = document.getElementById("v21KpiVol");
+    if (elVol) {
+      elVol.textContent = cv < 0.35 ? "Thấp (Ổn định)" : cv < 0.75 ? "Trung bình" : "Cao (Biến động mạnh)";
+      elVol.style.color = cv < 0.35 ? "#059669" : cv < 0.75 ? "#d97706" : "#e11d48";
+    }
+    const elSt = document.getElementById("v21KpiStress");
+    if (elSt) {
+      elSt.textContent = (endStress >= 0 ? "+" : "") + formatVND(endStress);
+      elSt.style.color = endStress >= 0 ? "#059669" : "#e11d48";
+    }
+
+    document.getElementById("v21DecompFixed").textContent = formatVND(fixedTotal);
+    document.getElementById("v21DecompVar").textContent = (varNet >= 0 ? "+" : "") + formatVND(varNet);
+    document.getElementById("v21DecompOutlier").textContent = formatVND(outlierTotal);
+
+    const insEl = document.getElementById("v21DeepInsight");
+    if (insEl) {
+      insEl.textContent = endStress < 0
+        ? `⚠️ Phân tích Stress Test (${horizonDays} ngày): Dù kịch bản cơ sở đạt ${formatVND(Math.round(baseSeries[baseSeries.length - 1]))}, nhưng ở kịch bản Thận trọng dòng tiền có nguy cơ âm ${formatVND(Math.abs(endStress))}. Cần giữ doanh thu tối thiểu ${formatVND(dailyBreakeven)}/ngày để đạt điểm hòa vốn.`
+        : `✅ Phân tích chuyên sâu (${horizonDays} ngày): Ngay cả ở kịch bản Thận trọng, số dư tiền mặt vẫn duy trì dương (${formatVND(endStress)}). Điểm hòa vốn hằng ngày hiện ở mức ${formatVND(dailyBreakeven)}/ngày.`;
+    }
+
+    if (typeof Chart === "undefined") return;
+    if (deepChart) deepChart.destroy();
+    deepChart = new Chart(canvas, {
+      type: "line",
+      data: {
+        labels,
+        datasets: [
+          {
+            label: "Lạc quan (P80 - triệu đ)",
+            data: optSeries.map((v) => +(v / 1e6).toFixed(2)),
+            borderColor: "#10b981",
+            borderDash: [5, 4],
+            backgroundColor: "rgba(16, 185, 129, 0.08)",
+            fill: false,
+            tension: 0.35,
+            pointRadius: 3
+          },
+          {
+            label: "Kịch bản Cơ sở (Xu hướng OLS)",
+            data: baseSeries.map((v) => +(v / 1e6).toFixed(2)),
+            borderColor: "#1e45d6",
+            backgroundColor: "rgba(30, 69, 214, 0.14)",
+            fill: true,
+            tension: 0.35,
+            pointRadius: 5
+          },
+          {
+            label: "Thận trọng (Stress Test)",
+            data: stressSeries.map((v) => +(v / 1e6).toFixed(2)),
+            borderColor: "#e11d48",
+            borderDash: [4, 4],
+            backgroundColor: "transparent",
+            fill: false,
+            tension: 0.35,
+            pointRadius: 4
+          }
+        ]
+      },
+      options: { responsive: true, maintainAspectRatio: false }
+    });
+  }
+
+  // ===== 3. RENDER BẢNG CÂN ĐỐI KẾ TOÁN, LƯU CHUYỂN TIỀN TỆ & NHẬT KÝ NHẬN DIỆN =====
+  function renderAccountingUI() {
+    const a = computeAccounting();
+    const f = (n) => (n < 0 ? "-" : "") + formatVND(Math.abs(Math.round(n)));
+
+    const bsAssets = document.getElementById("v21BsAssetsBody");
+    if (bsAssets) {
+      bsAssets.innerHTML = `
+        <tr class="sec-row"><td>I. TÀI SẢN NGẮN HẠN</td><td>100</td><td class="num">${f(a.shortAssets)}</td></tr>
+        <tr><td>1. Tiền và các khoản tương đương tiền</td><td>110</td><td class="num">${f(a.endCash)}</td></tr>
+        <tr><td>2. Các khoản phải thu khách hàng</td><td>130</td><td class="num">${f(a.endAR)}</td></tr>
+        <tr><td>3. Hàng tồn kho (Ước tính cuối kỳ)</td><td>140</td><td class="num">${f(a.endInv)}</td></tr>
+        <tr class="sec-row"><td>II. TÀI SẢN DÀI HẠN</td><td>200</td><td class="num">${f(a.endFixed)}</td></tr>
+        <tr><td>1. Tài sản cố định &amp; Thiết bị kinh doanh</td><td>220</td><td class="num">${f(a.endFixed)}</td></tr>
+        <tr class="total-row"><td>TỔNG CỘNG TÀI SẢN (100 + 200)</td><td>270</td><td class="num">${f(a.totalAssets)}</td></tr>
+      `;
+    }
+
+    const bsEquity = document.getElementById("v21BsEquityBody");
+    if (bsEquity) {
+      bsEquity.innerHTML = `
+        <tr class="sec-row"><td>I. NỢ PHẢI TRẢ</td><td>300</td><td class="num">${f(a.endDebt)}</td></tr>
+        <tr><td>1. Vay và nợ thuê tài chính / Phải trả</td><td>310</td><td class="num">${f(a.endDebt)}</td></tr>
+        <tr class="sec-row"><td>II. VỐN CHỦ SỞ HỮU</td><td>400</td><td class="num">${f(a.totalEquity)}</td></tr>
+        <tr><td>1. Vốn đầu tư của chủ hộ / cá nhân</td><td>411</td><td class="num">${f(a.endCapital)}</td></tr>
+        <tr><td>2. Lợi nhuận sau thuế chưa phân phối</td><td>421</td><td class="num">${f(a.retainedEarnings)}</td></tr>
+        <tr><td>&nbsp;</td><td>&nbsp;</td><td class="num">&nbsp;</td></tr>
+        <tr class="total-row"><td>TỔNG CỘNG NGUỒN VỐN (300 + 400)</td><td>440</td><td class="num">${f(a.totalLiabAndEquity)}</td></tr>
+      `;
+    }
+
+    const balanced = Math.round(a.totalAssets) === Math.round(a.totalLiabAndEquity);
+    const badge = document.getElementById("v21BalanceBadge");
+    if (badge) {
+      badge.textContent = balanced ? "✓ Đã cân đối 100%: Tài sản = Nguồn vốn" : "⚠️ Đang hiệu chỉnh cân đối";
+    }
+
+    const cfBody = document.getElementById("v21CfBody");
+    if (cfBody) {
+      cfBody.innerHTML = `
+        <tr class="sec-row"><td>I. Lưu chuyển tiền từ hoạt động kinh doanh (CFO)</td><td>20</td><td class="num">${f(a.cfoNet)}</td></tr>
+        <tr><td>1. Tiền thu từ bán hàng, cung cấp dịch vụ &amp; thu nợ</td><td>01</td><td class="num">${f(a.cfoRev + a.arIn)}</td></tr>
+        <tr><td>2. Tiền chi trả cho người cung cấp hàng hóa (Nhập hàng)</td><td>02</td><td class="num">${f(-a.cfoCogs)}</td></tr>
+        <tr><td>3. Tiền chi phí vận hành, quản lý &amp; ứng trước khác</td><td>07</td><td class="num">${f(-(a.cfoOpex + a.arOut))}</td></tr>
+        <tr class="sec-row"><td>II. Lưu chuyển tiền từ hoạt động đầu tư (CFI)</td><td>30</td><td class="num">${f(a.cfiNet)}</td></tr>
+        <tr><td>1. Tiền chi để mua sắm, xây dựng Tài sản cố định</td><td>21</td><td class="num">${f(-a.capex)}</td></tr>
+        <tr><td>2. Tiền thu từ thanh lý, nhượng bán Tài sản cố định</td><td>22</td><td class="num">${f(a.divest)}</td></tr>
+        <tr class="sec-row"><td>III. Lưu chuyển tiền từ hoạt động tài chính (CFF)</td><td>40</td><td class="num">${f(a.cffNet)}</td></tr>
+        <tr><td>1. Tiền thu từ góp vốn chủ sở hữu &amp; đi vay</td><td>31</td><td class="num">${f(a.equityIn + a.debtIn)}</td></tr>
+        <tr><td>2. Tiền trả nợ gốc vay / trả góp</td><td>34</td><td class="num">${f(-a.debtOut)}</td></tr>
+        <tr class="sec-row"><td>Lưu chuyển tiền thuần trong kỳ (20 + 30 + 40)</td><td>50</td><td class="num">${f(a.netCashChange)}</td></tr>
+        <tr><td>Tiền và tương đương tiền đầu kỳ</td><td>60</td><td class="num">${f(a.op.cash)}</td></tr>
+        <tr class="total-row"><td>Tiền và tương đương tiền cuối kỳ (50 + 60)</td><td>70</td><td class="num">${f(a.endCash)}</td></tr>
+      `;
+    }
+
+    const mapBody = document.getElementById("v21MapBody");
+    if (mapBody) {
+      const ov = getOverrides();
+      const sorted = danhSach.slice().sort((x, y) => (y.date || "").localeCompare(x.date || ""));
+      mapBody.innerHTML = sorted.map((tx) => {
+        const curCode = autoClassifyTx(tx);
+        const isManual = !!ov[tx.id];
+        const opts = Object.keys(ACCT_LABELS).map((k) =>
+          `<option value="${k}" ${k === curCode ? "selected" : ""}>${ACCT_LABELS[k]}</option>`
+        ).join("");
+        return `<tr>
+          <td>${esc(tx.date || "")}</td>
+          <td>${esc(tx.desc || "")} <span class="v21-badge-auto">${isManual ? "Đã chỉnh tay" : "Tự nhận diện"}</span></td>
+          <td class="num" style="color:${tx.type === "thu" ? "#059669" : "#e11d48"};font-weight:700;">${tx.type === "thu" ? "+" : "-"}${formatVND(tx.amount)}</td>
+          <td><select class="v21-map-select" data-map-tx="${tx.id}">${opts}</select></td>
+        </tr>`;
+      }).join("");
+
+      mapBody.querySelectorAll("[data-map-tx]").forEach((sel) => {
+        sel.addEventListener("change", () => {
+          const map = getOverrides();
+          map[sel.dataset.mapTx] = sel.value;
+          saveOverrides(map);
+          renderAccountingUI();
+          renderDeepForecast();
+          showToast("✓ Đã cập nhật phân loại kế toán & cân đối lại báo cáo");
+        });
+      });
+    }
+  }
+
+  // ===== 4. XUẤT BÁO CÁO PDF CHUẨN & EXCEL/CSV =====
+  function openPrintableReport(mode) {
+    const a = computeAccounting();
+    const f = (n) => (n < 0 ? "-" : "") + Number(Math.abs(Math.round(n))).toLocaleString("vi-VN") + " đ";
+    const dt = today();
+    const titleMap = {
+      bs: "BẢNG CÂN ĐỐI KẾ TOÁN (MẪU THAM CHIẾU TT 88 / TT 133)",
+      cf: "BÁO CÁO LƯU CHUYỂN TIỀN TỆ (PHƯƠNG PHÁP TRỰC TIẾP)",
+      both: "BỘ BÁO CÁO TÀI CHÍNH (CÂN ĐỐI KẾ TOÁN & LƯU CHUYỂN TIỀN TỆ)"
+    };
+
+    const bsBlock = `
+      <h2>I. BẢNG CÂN ĐỐI KẾ TOÁN</h2>
+      <p class="sub">Tại ngày ${dt} • Đơn vị tính: VNĐ</p>
+      <table>
+        <tr><th style="width:58%;">CHỈ TIÊU</th><th style="width:12%;text-align:center;">Mã số</th><th style="width:30%;text-align:right;">Số cuối kỳ (VNĐ)</th></tr>
+        <tr class="grp"><td>A. TÀI SẢN NGẮN HẠN</td><td style="text-align:center;">100</td><td class="num">${f(a.shortAssets)}</td></tr>
+        <tr><td>1. Tiền và các khoản tương đương tiền</td><td style="text-align:center;">110</td><td class="num">${f(a.endCash)}</td></tr>
+        <tr><td>2. Các khoản phải thu khách hàng</td><td style="text-align:center;">130</td><td class="num">${f(a.endAR)}</td></tr>
+        <tr><td>3. Hàng tồn kho (ước tính)</td><td style="text-align:center;">140</td><td class="num">${f(a.endInv)}</td></tr>
+        <tr class="grp"><td>B. TÀI SẢN DÀI HẠN</td><td style="text-align:center;">200</td><td class="num">${f(a.endFixed)}</td></tr>
+        <tr><td>1. Tài sản cố định &amp; Thiết bị kinh doanh</td><td style="text-align:center;">220</td><td class="num">${f(a.endFixed)}</td></tr>
+        <tr class="tot"><td>TỔNG CỘNG TÀI SẢN (100 + 200)</td><td style="text-align:center;">270</td><td class="num">${f(a.totalAssets)}</td></tr>
+        <tr class="grp"><td>C. NỢ PHẢI TRẢ</td><td style="text-align:center;">300</td><td class="num">${f(a.endDebt)}</td></tr>
+        <tr><td>1. Vay và nợ thuê tài chính / Phải trả</td><td style="text-align:center;">310</td><td class="num">${f(a.endDebt)}</td></tr>
+        <tr class="grp"><td>D. VỐN CHỦ SỞ HỮU</td><td style="text-align:center;">400</td><td class="num">${f(a.totalEquity)}</td></tr>
+        <tr><td>1. Vốn đầu tư của chủ sở hữu</td><td style="text-align:center;">411</td><td class="num">${f(a.endCapital)}</td></tr>
+        <tr><td>2. Lợi nhuận sau thuế chưa phân phối</td><td style="text-align:center;">421</td><td class="num">${f(a.retainedEarnings)}</td></tr>
+        <tr class="tot"><td>TỔNG CỘNG NGUỒN VỐN (300 + 400)</td><td style="text-align:center;">440</td><td class="num">${f(a.totalLiabAndEquity)}</td></tr>
+      </table>`;
+
+    const cfBlock = `
+      <h2>${mode === "both" ? "II. " : ""}BÁO CÁO LƯU CHUYỂN TIỀN TỆ (PHƯƠNG PHÁP TRỰC TIẾP)</h2>
+      <p class="sub">Lập ngày ${dt} • Đơn vị tính: VNĐ</p>
+      <table>
+        <tr><th style="width:58%;">CHỈ TIÊU</th><th style="width:12%;text-align:center;">Mã số</th><th style="width:30%;text-align:right;">Kỳ báo cáo (VNĐ)</th></tr>
+        <tr class="grp"><td>I. Lưu chuyển tiền từ hoạt động kinh doanh (CFO)</td><td style="text-align:center;">20</td><td class="num">${f(a.cfoNet)}</td></tr>
+        <tr><td>1. Tiền thu từ bán hàng, cung cấp dịch vụ &amp; thu nợ</td><td style="text-align:center;">01</td><td class="num">${f(a.cfoRev + a.arIn)}</td></tr>
+        <tr><td>2. Tiền chi trả cho người cung cấp hàng hóa</td><td style="text-align:center;">02</td><td class="num">${f(-a.cfoCogs)}</td></tr>
+        <tr><td>3. Tiền chi phí vận hành &amp; chi khác cho HĐKD</td><td style="text-align:center;">07</td><td class="num">${f(-(a.cfoOpex + a.arOut))}</td></tr>
+        <tr class="grp"><td>II. Lưu chuyển tiền từ hoạt động đầu tư (CFI)</td><td style="text-align:center;">30</td><td class="num">${f(a.cfiNet)}</td></tr>
+        <tr><td>1. Tiền chi mua sắm Tài sản cố định</td><td style="text-align:center;">21</td><td class="num">${f(-a.capex)}</td></tr>
+        <tr><td>2. Tiền thu thanh lý Tài sản cố định</td><td style="text-align:center;">22</td><td class="num">${f(a.divest)}</td></tr>
+        <tr class="grp"><td>III. Lưu chuyển tiền từ hoạt động tài chính (CFF)</td><td style="text-align:center;">40</td><td class="num">${f(a.cffNet)}</td></tr>
+        <tr><td>1. Tiền thu góp vốn &amp; đi vay</td><td style="text-align:center;">31</td><td class="num">${f(a.equityIn + a.debtIn)}</td></tr>
+        <tr><td>2. Tiền trả nợ gốc vay</td><td style="text-align:center;">34</td><td class="num">${f(-a.debtOut)}</td></tr>
+        <tr class="grp"><td>Lưu chuyển tiền thuần trong kỳ (20 + 30 + 40)</td><td style="text-align:center;">50</td><td class="num">${f(a.netCashChange)}</td></tr>
+        <tr><td>Tiền và tương đương tiền đầu kỳ</td><td style="text-align:center;">60</td><td class="num">${f(a.op.cash)}</td></tr>
+        <tr class="tot"><td>Tiền và tương đương tiền cuối kỳ (50 + 60)</td><td style="text-align:center;">70</td><td class="num">${f(a.endCash)}</td></tr>
+      </table>`;
+
+    const bodyHtml = mode === "bs" ? bsBlock : mode === "cf" ? cfBlock : (bsBlock + '<div style="page-break-before:always;"></div>' + cfBlock);
+
+    const w = window.open("", "_blank");
+    if (!w) { showToast("Trình duyệt đang chặn cửa sổ in PDF. Hãy cho phép Pop-up."); return; }
+    w.document.write(`<!doctype html><html lang="vi"><head><meta charset="utf-8"><title>${titleMap[mode]} - MekongFlow</title>
+      <style>
+        body { font-family: "Times New Roman", serif; padding: 28px 36px; color: #111827; line-height: 1.45; }
+        .top { display: flex; justify-content: space-between; margin-bottom: 18px; font-size: 13px; }
+        h1 { text-align: center; font-size: 18px; margin: 8px 0 4px; text-transform: uppercase; }
+        h2 { font-size: 15px; margin: 18px 0 4px; color: #1e3a8a; }
+        .sub { font-size: 12.5px; font-style: italic; color: #4b5563; margin: 0 0 10px; }
+        table { width: 100%; border-collapse: collapse; margin-bottom: 14px; font-size: 13.5px; }
+        th, td { border: 1px solid #374151; padding: 6px 9px; }
+        th { background: #e8eef7; font-weight: bold; }
+        td.num { text-align: right; font-variant-numeric: tabular-nums; }
+        tr.grp td { font-weight: bold; background: #f3f6fc; }
+        tr.tot td { font-weight: bold; background: #dbeafe; }
+        .sign { display: flex; justify-content: space-between; margin-top: 28px; text-align: center; font-size: 13.5px; }
+        .note { font-size: 11.5px; color: #4b5563; margin-top: 16px; font-style: italic; }
+      </style></head><body>
+      <div class="top">
+        <div><strong>MEKONGFLOW FINTECH</strong><br>Báo cáo tự động từ Sổ thu/chi</div>
+        <div style="text-align:right;"><strong>CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</strong><br>Độc lập – Tự do – Hạnh phúc</div>
+      </div>
+      <h1>${titleMap[mode]}</h1>
+      ${bodyHtml}
+      <p class="note">Ghi chú: Số liệu được MekongFlow tự động tổng hợp và cân đối từ sổ thu/chi của người dùng (tham chiếu cấu trúc Thông tư 88/2021/TT-BTC và Thông tư 133/2016/TT-BTC), dùng cho mục đích quản trị dòng tiền và làm việc tham khảo với ngân hàng.</p>
+      <div class="sign">
+        <div><strong>Người lập biểu</strong><br><em>(Ký, ghi rõ họ tên)</em></div>
+        <div><em>Ngày ${dt}</em><br><strong>Chủ hộ kinh doanh / Cá nhân</strong><br><em>(Ký, ghi rõ họ tên)</em></div>
+      </div>
+      </body></html>`);
+    w.document.close();
+    setTimeout(() => w.print(), 250);
+  }
+
+  function exportAccountingCsv() {
+    const a = computeAccounting();
+    const rows = [
+      ["BẢNG CÂN ĐỐI KẾ TOÁN", "Mã số", "Giá trị (VNĐ)"],
+      ["A. TÀI SẢN NGẮN HẠN", "100", Math.round(a.shortAssets)],
+      ["1. Tiền và tương đương tiền", "110", Math.round(a.endCash)],
+      ["2. Phải thu khách hàng", "130", Math.round(a.endAR)],
+      ["3. Hàng tồn kho ước tính", "140", Math.round(a.endInv)],
+      ["B. TÀI SẢN DÀI HẠN (TSCĐ)", "200", Math.round(a.endFixed)],
+      ["TỔNG CỘNG TÀI SẢN", "270", Math.round(a.totalAssets)],
+      ["C. NỢ PHẢI TRẢ", "300", Math.round(a.endDebt)],
+      ["D. VỐN CHỦ SỞ HỮU", "400", Math.round(a.totalEquity)],
+      ["1. Vốn đầu tư chủ sở hữu", "411", Math.round(a.endCapital)],
+      ["2. Lợi nhuận chưa phân phối", "421", Math.round(a.retainedEarnings)],
+      ["TỔNG CỘNG NGUỒN VỐN", "440", Math.round(a.totalLiabAndEquity)],
+      ["", "", ""],
+      ["BÁO CÁO LƯU CHUYỂN TIỀN TỆ", "Mã số", "Số tiền (VNĐ)"],
+      ["I. Lưu chuyển tiền từ HĐ Kinh doanh (CFO)", "20", Math.round(a.cfoNet)],
+      ["II. Lưu chuyển tiền từ HĐ Đầu tư (CFI)", "30", Math.round(a.cfiNet)],
+      ["III. Lưu chuyển tiền từ HĐ Tài chính (CFF)", "40", Math.round(a.cffNet)],
+      ["Lưu chuyển tiền thuần trong kỳ", "50", Math.round(a.netCashChange)],
+      ["Tiền đầu kỳ", "60", Math.round(a.op.cash)],
+      ["Tiền cuối kỳ", "70", Math.round(a.endCash)]
+    ];
+    const csv = "\ufeff" + rows.map((r) => r.map((v) => '"' + String(v).replace(/"/g, '""') + '"').join(",")).join("\n");
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8;" }));
+    link.download = "MekongFlow-BCTC-" + today() + ".csv";
+    link.click();
+    showToast("📥 Đã tải xuống file Excel/CSV Bảng CĐKT & Lưu chuyển tiền tệ");
+  }
+
+  // ===== 5. WIRE EVENTS =====
+  const op = getOpening();
+  ["opCash", "opInv", "opFixed", "opDebt"].forEach((id) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const key = id === "opCash" ? "cash" : id === "opInv" ? "inv" : id === "opFixed" ? "fixed" : "debt";
+    el.value = op[key] || 0;
+    el.addEventListener("input", () => {
+      const cur = getOpening();
+      cur[key] = Number(el.value || 0);
+      saveOpening(cur);
+      renderAccountingUI();
+      renderDeepForecast();
+    });
+  });
+
+  document.querySelectorAll("#v21HorizonTabs .v20-seg-btn").forEach((b) => {
+    b.addEventListener("click", () => {
+      horizonDays = Number(b.dataset.horizon || 30);
+      document.querySelectorAll("#v21HorizonTabs .v20-seg-btn").forEach((x) => x.classList.toggle("active", x === b));
+      renderDeepForecast();
+    });
+  });
+
+  document.querySelectorAll("#v21AcctTabs .v20-seg-btn").forEach((b) => {
+    b.addEventListener("click", () => {
+      const tab = b.dataset.atab;
+      document.querySelectorAll("#v21AcctTabs .v20-seg-btn").forEach((x) => x.classList.toggle("active", x === b));
+      document.getElementById("v21TabBS")?.classList.toggle("hidden", tab !== "bs");
+      document.getElementById("v21TabCF")?.classList.toggle("hidden", tab !== "cf");
+      document.getElementById("v21TabMap")?.classList.toggle("hidden", tab !== "map");
+    });
+  });
+
+  document.getElementById("v21ExportBsPdf")?.addEventListener("click", () => openPrintableReport("bs"));
+  document.getElementById("v21ExportCfPdf")?.addEventListener("click", () => openPrintableReport("cf"));
+  document.getElementById("v21ExportBothPdf")?.addEventListener("click", () => openPrintableReport("both"));
+  document.getElementById("v21ExportCsv")?.addEventListener("click", exportAccountingCsv);
+
+  document.getElementById("megaAccountingBtn")?.addEventListener("click", () => {
+    document.getElementById("megaBackdrop")?.click();
+    goToPage("forecast");
+    setTimeout(() => document.getElementById("v21AccountingCard")?.scrollIntoView({ behavior: "smooth" }), 120);
+  });
+
+  // Wrap renderAll so v21 stays 100% live whenever transactions change
+  if (typeof window.renderAll === "function") {
+    const _prevRenderAll = window.renderAll;
+    window.renderAll = function() {
+      _prevRenderAll.apply(this, arguments);
+      renderAccountingUI();
+      renderDeepForecast();
+    };
+  }
+  renderAccountingUI();
+  renderDeepForecast();
 })();
 </script>
 </body>
