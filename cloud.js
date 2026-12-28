@@ -111,18 +111,93 @@ const SUPABASE_KEY = "sb_publishable_Z259HvuSXwVQuhroQ8MZ9w_f8iV081n";
     if (typeof showToast === "function") showToast("✓ " + msg);
   };
 
-  // Gói đang chọn để thanh toán; Student được mở cùng tính năng với PRO
-  const PLANS = { pro: { name: "PRO", price: "59.000đ" }, student: { name: "Student", price: "29.000đ" } };
-  let payPlan = "pro";
-  const syncPayPlan = () => {
-    const { name, price } = PLANS[payPlan];
-    const who = user ? user.email : "[Gmail của bạn]";
-    document.getElementById("pricingSyntaxCode").textContent = who + " - Nâng cấp lên PRO";
-    document.getElementById("modalTransferSyntax").textContent = who + " - Nâng cấp lên " + name;
-    document.getElementById("payPlanName").textContent = name;
-    document.querySelectorAll(".pay-price").forEach((el) => { el.textContent = price; });
-    document.getElementById("studentProofNote").classList.toggle("hidden", payPlan !== "student");
+  // Gói đang chọn để thanh toán; tích hợp VietQR động tự điền số tiền + mã đơn (sẵn sàng nối SePay/PayOS)
+  const PLANS = {
+    pro:     { name: "PRO", price: "59.000đ", amount: 59000, prefix: "MFPRO" },
+    student: { name: "Student", price: "29.000đ", amount: 29000, prefix: "MFSV" }
   };
+  let payPlan = "pro";
+  let useDynamicQr = true;
+  let payPollTimer = null;
+
+  const makeOrderCode = (email, prefix) => {
+    const clean = String(email || "khach").toLowerCase().split("@")[0].replace(/[^a-z0-9]/g, "").toUpperCase().slice(0, 10) || "USER";
+    let h = 0;
+    const src = String(email || "demo") + ":" + prefix;
+    for (let i = 0; i < src.length; i++) h = ((h * 31) + src.charCodeAt(i)) % 9000;
+    const pin = String(1000 + Math.abs(h));
+    return `${prefix} ${clean} ${pin}`;
+  };
+
+  const stopPayPolling = () => {
+    if (payPollTimer) { clearInterval(payPollTimer); payPollTimer = null; }
+    document.getElementById("payAutoPollBox")?.classList.add("hidden");
+  };
+
+  const checkProStatusOnce = async (silent = true) => {
+    if (!sb || !user) return false;
+    try {
+      const found = check(await sb.from("pro_members").select("email").eq("email", user.email).maybeSingle());
+      if (found || isAdmin(user.email)) {
+        pro = true;
+        localStorage.setItem("mf_pro_since_" + user.email, localStorage.getItem("mf_pro_since_" + user.email) || new Date().toISOString());
+        stopPayPolling();
+        payModal?.classList.add("hidden");
+        syncAuthUI();
+        if (typeof showToast === "function") showToast("🎉 Thanh toán đã được duyệt! Tài khoản PRO đã tự động mở khóa!");
+        return true;
+      }
+      if (!silent && typeof showToast === "function") showToast("Chưa thấy xác nhận mới. Hệ thống vẫn đang tự kiểm tra mỗi 5 giây.");
+    } catch {}
+    return false;
+  };
+
+  const startPayPolling = () => {
+    stopPayPolling();
+    if (!sb || !user || pro) return;
+    document.getElementById("payAutoPollBox")?.classList.remove("hidden");
+    payPollTimer = setInterval(() => {
+      if (!payModal || payModal.classList.contains("hidden")) { stopPayPolling(); return; }
+      checkProStatusOnce(true);
+    }, 5000);
+  };
+
+  const syncPayPlan = () => {
+    const { name, price, amount, prefix } = PLANS[payPlan];
+    const orderCode = user ? makeOrderCode(user.email, prefix) : `${prefix} DEMO`;
+    const syntaxFull = user ? `${orderCode} (${user.email})` : "[Gmail của bạn] - Nâng cấp lên PRO";
+    const pCode = document.getElementById("pricingSyntaxCode");
+    if (pCode) pCode.textContent = syntaxFull;
+    const mCode = document.getElementById("modalTransferSyntax");
+    if (mCode) mCode.textContent = orderCode;
+    const pName = document.getElementById("payPlanName");
+    if (pName) pName.textContent = name;
+    document.querySelectorAll(".pay-price").forEach((el) => { el.textContent = price; });
+    document.getElementById("studentProofNote")?.classList.toggle("hidden", payPlan !== "student");
+
+    const qrImg = document.getElementById("payQrImg");
+    const qrBadge = document.getElementById("payQrModeBadge");
+    const qrToggleBtn = document.getElementById("togglePayQrModeBtn");
+    if (qrImg) {
+      if (useDynamicQr) {
+        const dynamicUrl = `https://img.vietqr.io/image/VPB-0911142446-compact2.png?amount=${amount}&addInfo=${encodeURIComponent(orderCode)}&accountName=NGO%20LY%20HUYNH%20PHAT`;
+        qrImg.src = dynamicUrl;
+        if (qrBadge) qrBadge.textContent = `⚡ VietQR động: Tự điền ${price} + "${orderCode}"`;
+        if (qrToggleBtn) qrToggleBtn.textContent = "Đổi sang QR gốc tĩnh";
+      } else {
+        qrImg.src = "assets/qr-vpbank.jpg";
+        if (qrBadge) qrBadge.textContent = "📷 Đang hiển thị mã QR gốc VPBank (tự nhập tiền)";
+        if (qrToggleBtn) qrToggleBtn.textContent = "Bật lại VietQR động";
+      }
+    }
+  };
+
+  document.getElementById("togglePayQrModeBtn")?.addEventListener("click", () => {
+    useDynamicQr = !useDynamicQr;
+    syncPayPlan();
+  });
+  document.getElementById("payCheckNowBtn")?.addEventListener("click", () => checkProStatusOnce(false));
+  document.getElementById("closePayBtn")?.addEventListener("click", stopPayPolling);
 
   const syncAuthUI = () => {
     const label = document.getElementById("authHeaderLabel");
@@ -143,7 +218,16 @@ const SUPABASE_KEY = "sb_publishable_Z259HvuSXwVQuhroQ8MZ9w_f8iV081n";
     if (user) {
       document.getElementById("profileEmailText").textContent = user.email;
       document.getElementById("profileNameText").textContent = user.name || "Hộ kinh doanh MekongFlow";
-      document.getElementById("profilePlanText").textContent = admin ? "ADMIN (Toàn quyền PRO)" : pro ? "Gói PRO (Đã duyệt)" : "Gói FREE";
+      document.getElementById("profilePlanText").textContent = admin
+        ? "ADMIN (Toàn quyền PRO)"
+        : pro
+        ? (() => {
+            const since = localStorage.getItem("mf_pro_since_" + user.email);
+            if (!since) return "Gói PRO (Đã duyệt)";
+            const left = Math.max(0, 30 - Math.floor((Date.now() - new Date(since).getTime()) / 86400000));
+            return `Gói PRO (Còn ${left} ngày${left <= 3 ? " • Sắp gia hạn" : ""})`;
+          })()
+        : "Gói FREE";
     }
     setPlan(pro);
   };
@@ -201,6 +285,7 @@ const SUPABASE_KEY = "sb_publishable_Z259HvuSXwVQuhroQ8MZ9w_f8iV081n";
     payPlan = plan;
     syncPayPlan();
     payModal.classList.remove("hidden");
+    startPayPolling();
   };
   document.getElementById("openPayModalBtn")?.addEventListener("click", () => openProUpgrade("pro"));
   document.getElementById("openStudentModalBtn")?.addEventListener("click", () => openProUpgrade("student"));

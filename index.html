@@ -5953,6 +5953,412 @@ html[data-theme="dark"] body .toast { background: #1e293b !important; color: #f8
   html.mf-anim-paused .mf-holo-coins-layer { opacity: 0.2; }
   html.mf-anim-paused .mf-stage-mascot { opacity: 0.2; }
 </style>
+
+<style id="mf-v26-automation-style">
+  /* =========================================================
+     v26 AUTOMATION SUITE (Dynamic VietQR + Multi-Bank Importer
+     + Self-Learning Rules + Auto-Recurring + Budget Guardrails)
+     ========================================================= */
+  .v26-hub-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 1.35rem 1.5rem;
+    margin-bottom: 1.4rem;
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.055);
+  }
+  .v26-hub-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+  }
+  .v26-badge-live {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.28rem 0.72rem;
+    border-radius: 999px;
+    font-size: 0.74rem;
+    font-weight: 700;
+    background: rgba(16, 185, 129, 0.14);
+    color: #047857;
+  }
+  .v26-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 4px;
+    margin-bottom: 1.05rem;
+  }
+  .v26-tab-btn {
+    flex: 1 1 auto;
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-size: 0.84rem;
+    font-weight: 700;
+    padding: 0.52rem 0.85rem;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    white-space: nowrap;
+  }
+  .v26-tab-btn:hover { color: var(--ink); background: rgba(148, 163, 184, 0.12); }
+  .v26-tab-btn.active {
+    background: var(--cobalt);
+    color: #fff !important;
+    box-shadow: 0 4px 12px rgba(30, 69, 214, 0.24);
+  }
+  .v26-tab-count {
+    display: inline-block;
+    margin-left: 5px;
+    padding: 1px 6px;
+    border-radius: 999px;
+    font-size: 0.7rem;
+    background: rgba(255, 255, 255, 0.22);
+  }
+  .v26-tab-btn:not(.active) .v26-tab-count {
+    background: rgba(148, 163, 184, 0.22);
+    color: var(--ink);
+  }
+
+  /* Dropzone */
+  .v26-dropzone {
+    border: 2px dashed rgba(30, 69, 214, 0.35);
+    border-radius: 18px;
+    padding: 1.4rem 1.2rem;
+    text-align: center;
+    background: var(--cobalt-soft);
+    cursor: pointer;
+    transition: border-color 0.2s ease, transform 0.15s ease, background 0.2s ease;
+  }
+  .v26-dropzone:hover, .v26-dropzone.is-drag {
+    border-color: var(--cobalt);
+    background: rgba(30, 69, 214, 0.12);
+    transform: translateY(-1px);
+  }
+  .v26-dropzone strong { display: block; font-size: 0.98rem; color: var(--ink); margin-bottom: 0.25rem; }
+  .v26-dropzone small { color: var(--muted); font-size: 0.82rem; }
+  .v26-drop-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 0.85rem;
+  }
+  .v26-paste-box {
+    width: 100%;
+    min-height: 92px;
+    margin-top: 0.55rem;
+    padding: 0.65rem 0.8rem;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--ink);
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.8rem;
+    resize: vertical;
+  }
+
+  /* Preview KPI & Table */
+  .v26-kpi-row {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0.6rem;
+    margin: 0.95rem 0 0.8rem;
+  }
+  .v26-kpi-mini {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 0.55rem 0.7rem;
+  }
+  .v26-kpi-mini small { display: block; font-size: 0.72rem; color: var(--muted); }
+  .v26-kpi-mini strong { font-size: 0.94rem; color: var(--ink); }
+  .v26-table-wrap {
+    max-height: 330px;
+    overflow: auto;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+  }
+  .v26-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.83rem;
+  }
+  .v26-table th, .v26-table td {
+    padding: 0.5rem 0.6rem;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    vertical-align: middle;
+  }
+  .v26-table th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: var(--bg);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .v26-table tr.is-dup { opacity: 0.58; background: rgba(245, 158, 11, 0.06); }
+  .v26-pill-dup {
+    display: inline-block;
+    font-size: 0.68rem;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: rgba(245, 158, 11, 0.2);
+    color: #b45309;
+    margin-left: 4px;
+  }
+  .v26-pill-new {
+    display: inline-block;
+    font-size: 0.68rem;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: rgba(16, 185, 129, 0.16);
+    color: #047857;
+    margin-left: 4px;
+  }
+  .v26-pill-src {
+    display: inline-block;
+    font-size: 0.68rem;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: rgba(30, 69, 214, 0.12);
+    color: var(--cobalt);
+  }
+  .v26-mini-sel {
+    padding: 0.25rem 0.42rem;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 0.78rem;
+  }
+  .v26-mini-btn {
+    padding: 0.24rem 0.55rem;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .v26-mini-btn:hover { border-color: var(--cobalt); color: var(--cobalt); }
+  .v26-mini-btn.danger:hover { border-color: #e11d48; color: #e11d48; }
+
+  /* Inline forms for rules & recurring */
+  .v26-inline-form {
+    display: grid;
+    grid-template-columns: 1.4fr 0.9fr 0.9fr 0.9fr auto;
+    gap: 0.55rem;
+    align-items: end;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 0.85rem;
+    margin-bottom: 0.85rem;
+  }
+  .v26-rec-form {
+    display: grid;
+    grid-template-columns: 1.5fr 0.75fr 0.9fr 0.95fr 0.95fr 0.95fr 0.75fr auto;
+    gap: 0.5rem;
+    align-items: end;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 0.85rem;
+    margin-bottom: 0.85rem;
+  }
+  .v26-field label {
+    display: block;
+    font-size: 0.73rem;
+    font-weight: 700;
+    color: var(--muted);
+    margin-bottom: 0.22rem;
+  }
+  .v26-field input, .v26-field select {
+    width: 100%;
+    padding: 0.42rem 0.55rem;
+    border-radius: 9px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 0.82rem;
+  }
+
+  /* Budget progress bars */
+  .v26-budget-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.8rem;
+  }
+  .v26-budget-item {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 0.85rem 0.95rem;
+  }
+  .v26-budget-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.45rem;
+  }
+  .v26-budget-top input {
+    width: 120px;
+    padding: 0.28rem 0.48rem;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-align: right;
+  }
+  .v26-bar-track {
+    width: 100%;
+    height: 10px;
+    border-radius: 999px;
+    background: rgba(148, 163, 184, 0.25);
+    overflow: hidden;
+  }
+  .v26-bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    transition: width 0.35s ease, background 0.25s ease;
+    background: #10b981;
+  }
+  .v26-bar-fill.is-warn { background: #f59e0b; }
+  .v26-bar-fill.is-over { background: #e11d48; }
+  .v26-budget-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.77rem;
+    color: var(--muted);
+    margin-top: 0.38rem;
+  }
+  .v26-anomaly-box {
+    margin-top: 0.95rem;
+    padding: 0.85rem 1rem;
+    border-radius: 14px;
+    border: 1px solid rgba(225, 29, 72, 0.35);
+    background: rgba(225, 29, 72, 0.06);
+    font-size: 0.84rem;
+  }
+  .v26-anomaly-box.is-safe {
+    border-color: rgba(16, 185, 129, 0.35);
+    background: rgba(16, 185, 129, 0.06);
+  }
+  .v26-ov-alert {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem;
+    padding: 0.75rem 1rem;
+    border-radius: 14px;
+    margin-bottom: 1.15rem;
+    border: 1px solid rgba(245, 158, 11, 0.45);
+    background: rgba(245, 158, 11, 0.1);
+    color: var(--ink);
+    font-size: 0.88rem;
+    font-weight: 600;
+  }
+  .v26-ov-alert.is-danger {
+    border-color: rgba(225, 29, 72, 0.45);
+    background: rgba(225, 29, 72, 0.1);
+  }
+
+  /* Dynamic VietQR box in payModal */
+  .v26-qr-mode-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin: 0.45rem 0 0.55rem;
+    padding: 0.45rem 0.7rem;
+    border-radius: 12px;
+    background: var(--cobalt-soft);
+    border: 1px solid rgba(30, 69, 214, 0.22);
+    font-size: 0.78rem;
+  }
+  .v26-poll-status {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-top: 0.55rem;
+    padding: 0.5rem 0.75rem;
+    border-radius: 11px;
+    background: rgba(16, 185, 129, 0.1);
+    border: 1px solid rgba(16, 185, 129, 0.28);
+    font-size: 0.78rem;
+    color: #047857;
+    font-weight: 600;
+  }
+
+  /* Dark mode harmony for v26 */
+  html[data-theme="dark"] .v26-hub-card {
+    background: #111827 !important;
+    border-color: #1f2937 !important;
+    color: #f3f4f6 !important;
+  }
+  html[data-theme="dark"] .v26-tabs,
+  html[data-theme="dark"] .v26-kpi-mini,
+  html[data-theme="dark"] .v26-inline-form,
+  html[data-theme="dark"] .v26-rec-form,
+  html[data-theme="dark"] .v26-budget-item,
+  html[data-theme="dark"] .v26-table th,
+  html[data-theme="dark"] .v26-paste-box {
+    background: #0b1120 !important;
+    border-color: #1f2937 !important;
+    color: #f3f4f6 !important;
+  }
+  html[data-theme="dark"] .v26-dropzone {
+    background: rgba(79, 124, 255, 0.1) !important;
+    border-color: rgba(96, 165, 250, 0.42) !important;
+  }
+  html[data-theme="dark"] .v26-mini-sel,
+  html[data-theme="dark"] .v26-mini-btn,
+  html[data-theme="dark"] .v26-field input,
+  html[data-theme="dark"] .v26-field select,
+  html[data-theme="dark"] .v26-budget-top input {
+    background: #111827 !important;
+    border-color: #374151 !important;
+    color: #f3f4f6 !important;
+  }
+  html[data-theme="dark"] .v26-poll-status {
+    background: rgba(16, 185, 129, 0.15) !important;
+    color: #6ee7b7 !important;
+  }
+  html[data-theme="dark"] .v26-pill-dup { background: rgba(245, 158, 11, 0.25); color: #fcd34d; }
+  html[data-theme="dark"] .v26-pill-new { background: rgba(16, 185, 129, 0.22); color: #6ee7b7; }
+
+  @media (max-width: 1024px) {
+    .v26-rec-form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .v26-inline-form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .v26-kpi-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 720px) {
+    .v26-budget-grid { grid-template-columns: 1fr; }
+    .v26-rec-form, .v26-inline-form { grid-template-columns: 1fr; }
+  }
+</style>
 </head>
 <body>
 
@@ -6083,6 +6489,12 @@ html[data-theme="dark"] body .toast { background: #1e293b !important; color: #f8
             <button type="button" class="mega-link" id="megaAccountingBtn">
               <span>Bảng CĐKT & Lưu chuyển tiền tệ</span>
               <span class="mega-soon" style="background:rgba(30,69,214,0.14);color:#1e45d6;">Pro AI</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="mega-link" id="megaAutomationBtn">
+              <span>Trung tâm Tự động hóa (Sao kê / Định kỳ)</span>
+              <span class="mega-soon" style="background:rgba(16,185,129,0.16);color:#047857;">Mới</span>
             </button>
           </li>
           <li>
@@ -6630,6 +7042,10 @@ html[data-theme="dark"] body .toast { background: #1e293b !important; color: #f8
       </div>
 
       <!-- Điểm Sức khỏe Tài chính (Health Score 0-100) -->
+      <div id="v26OvAlertStrip" class="v26-ov-alert hidden">
+        <span id="v26OvAlertText">⚠️ Có cảnh báo ngân sách tháng này.</span>
+        <button type="button" class="btn-outline" id="v26OvAlertBtn" style="padding:0.35rem 0.8rem;font-size:0.8rem;">Kiểm tra ngay →</button>
+      </div>
       <div class="v20-health-card" id="v20HealthCard">
         <div class="v20-score-ring" id="v20ScoreRing" style="--score: 78;">
           <strong id="v20HealthScore">78</strong>
@@ -6742,6 +7158,146 @@ html[data-theme="dark"] body .toast { background: #1e293b !important; color: #f8
               </button>
             </div>
           </div>
+        </div>
+      </div>
+
+      <!-- ========== TRUNG TÂM TỰ ĐỘNG HÓA DESKTOP (v26) ========== -->
+      <div class="v26-hub-card" id="v26AutomationHub">
+        <div class="v26-hub-head">
+          <div>
+            <p class="eyebrow" style="margin-bottom:0.15rem;">Thế mạnh vượt trội trên máy tính • Khác biệt MoMo &amp; App Ngân hàng</p>
+            <h2 class="serif-title serif-sm" style="margin:0;">Trung tâm <em>Tự động hóa</em> dòng tiền</h2>
+          </div>
+          <span class="v26-badge-live" id="v26AutoStatusBadge">● Đang bật tự động ghi định kỳ &amp; canh ngân sách</span>
+        </div>
+
+        <div class="v26-tabs" role="tablist" aria-label="Tính năng tự động hóa">
+          <button type="button" class="v26-tab-btn active" data-v26tab="multibank">🏦 Gộp sao kê đa NH</button>
+          <button type="button" class="v26-tab-btn" data-v26tab="rules">🧠 Quy tắc tự học <span class="v26-tab-count" id="v26RuleCount">0</span></button>
+          <button type="button" class="v26-tab-btn" data-v26tab="recurring">🔁 Khoản định kỳ <span class="v26-tab-count" id="v26RecCount">0</span></button>
+          <button type="button" class="v26-tab-btn" data-v26tab="budget">🛡️ Trần ngân sách <span class="v26-tab-count" id="v26BudgetBadge">OK</span></button>
+        </div>
+
+        <!-- TAB 1: GỘP SAO KÊ ĐA NGÂN HÀNG + TỰ LỌC TRÙNG -->
+        <div id="v26Panel-multibank">
+          <div class="v26-dropzone" id="v26BankDropzone" role="button" tabindex="0">
+            <strong>📂 Kéo-thả cùng lúc nhiều file sao kê (VCB, VPBank, MB, Techcombank, BIDV, MoMo...)</strong>
+            <small>Hỗ trợ file <strong>.CSV, .TSV, .TXT</strong> (và thử đọc .XLSX nếu có mạng) • Tự nhận diện cột Ngày/Nội dung/Thu/Chi • Tự lọc dòng trùng • Không cần mật khẩu ngân hàng</small>
+            <input type="file" id="v26BankFiles" accept=".csv,.tsv,.txt,.xlsx,.xls" multiple hidden />
+            <div class="v26-drop-actions">
+              <button type="button" class="btn-cobalt" id="v26PickBankFilesBtn">Chọn file sao kê từ máy</button>
+              <button type="button" class="btn-outline" id="v26LoadDemoBankBtn">✨ Dùng thử 2 sao kê mẫu (VCB + MoMo)</button>
+            </div>
+          </div>
+
+          <details style="margin-top:0.75rem;">
+            <summary style="cursor:pointer;font-size:0.84rem;font-weight:700;color:var(--cobalt);">📋 Hoặc dán trực tiếp bảng copy từ Excel / Google Sheets (không cần xuất file CSV)</summary>
+            <textarea id="v26ExcelPaste" class="v26-paste-box" placeholder="Ví dụ copy các dòng từ Excel rồi Ctrl+V vào đây:&#10;28/12/2026	Chuyển tiền nhập nước ngọt	-950000&#10;28/12/2026	Khách quét QR mua gạo	+1450000"></textarea>
+            <div style="display:flex;justify-content:flex-end;margin-top:0.45rem;gap:0.5rem;">
+              <button type="button" class="btn-cobalt" id="v26ParsePasteBtn" style="padding:0.42rem 0.9rem;font-size:0.82rem;">Phân tích dữ liệu đã dán →</button>
+            </div>
+          </details>
+
+          <div id="v26ImportPreviewWrap" class="hidden">
+            <div class="v26-kpi-row">
+              <div class="v26-kpi-mini"><small>Tổng dòng đọc được</small><strong id="v26ImpTotal">0</strong></div>
+              <div class="v26-kpi-mini"><small>Dòng mới hợp lệ</small><strong id="v26ImpNew" style="color:#059669;">0</strong></div>
+              <div class="v26-kpi-mini"><small>Trùng (tự bỏ qua)</small><strong id="v26ImpDup" style="color:#d97706;">0</strong></div>
+              <div class="v26-kpi-mini"><small>Tổng Thu phát hiện</small><strong id="v26ImpThu" style="color:var(--cobalt);">0đ</strong></div>
+              <div class="v26-kpi-mini"><small>Tổng Chi phát hiện</small><strong id="v26ImpChi" style="color:#e11d48;">0đ</strong></div>
+            </div>
+
+            <div class="v26-table-wrap">
+              <table class="v26-table">
+                <thead>
+                  <tr>
+                    <th style="width:36px;"><input type="checkbox" id="v26ImpCheckAll" title="Chọn tất cả" /></th>
+                    <th>Ngày &amp; Nguồn</th>
+                    <th>Mô tả giao dịch</th>
+                    <th>Số tiền</th>
+                    <th>Danh mục (Tự đoán)</th>
+                    <th>Ví</th>
+                    <th>Ghi nhớ</th>
+                  </tr>
+                </thead>
+                <tbody id="v26ImpBody"></tbody>
+              </table>
+            </div>
+
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.6rem;margin-top:0.85rem;">
+              <span class="muted" style="font-size:0.82rem;">Bấm <strong>Lưu quy tắc</strong> ở dòng nào để MekongFlow tự nhớ cho các lần nhập sau.</span>
+              <div style="display:flex;gap:0.5rem;">
+                <button type="button" class="btn-outline" id="v26ImpClearBtn">Hủy danh sách</button>
+                <button type="button" class="btn-cobalt" id="v26ImpCommitBtn">✓ Nhập các khoản đã chọn vào Sổ</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: BỘ QUY TẮC TỰ HỌC -->
+        <div id="v26Panel-rules" class="hidden">
+          <p class="muted" style="font-size:0.84rem;margin:0 0 0.7rem;">Khi mô tả giao dịch (từ gộp sao kê hoặc <strong>Ctrl + K</strong>) chứa từ khóa bên dưới, hệ thống tự động xếp vào đúng Danh mục và Ví.</p>
+          <div class="v26-inline-form">
+            <div class="v26-field"><label>Từ khóa nhận diện (vd: grab, highland, evn...)</label><input type="text" id="v26RuleKw" placeholder="Nhập từ khóa..." /></div>
+            <div class="v26-field"><label>Áp dụng loại</label>
+              <select id="v26RuleType"><option value="any">Cả Thu &amp; Chi</option><option value="chi">Chỉ Chi</option><option value="thu">Chỉ Thu</option></select>
+            </div>
+            <div class="v26-field"><label>Danh mục đích</label>
+              <select id="v26RuleCat"><option>Bán hàng</option><option>Nhập hàng</option><option>Tiền nhà</option><option>Điện nước</option><option selected>Khác</option></select>
+            </div>
+            <div class="v26-field"><label>Ví đích</label>
+              <select id="v26RuleWallet"><option value="personal">👤 Cá nhân</option><option value="business">🏪 Kinh doanh</option></select>
+            </div>
+            <button type="button" class="btn-cobalt" id="v26AddRuleBtn" style="padding:0.46rem 0.9rem;font-size:0.82rem;">+ Thêm quy tắc</button>
+          </div>
+          <div style="display:flex;justify-content:flex-end;margin-bottom:0.65rem;">
+            <button type="button" class="btn-outline" id="v26ApplyRulesRetroBtn" style="padding:0.38rem 0.8rem;font-size:0.8rem;">⚡ Áp dụng quy tắc lên toàn bộ Sổ hiện có</button>
+          </div>
+          <div class="v26-table-wrap">
+            <table class="v26-table">
+              <thead><tr><th>Từ khóa</th><th>Loại</th><th>Danh mục</th><th>Ví</th><th>Nguồn</th><th style="width:70px;">Xóa</th></tr></thead>
+              <tbody id="v26RulesBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- TAB 3: TỰ ĐỘNG GHI NHẬN KHOẢN ĐỊNH KỲ -->
+        <div id="v26Panel-recurring" class="hidden">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.5rem;margin-bottom:0.65rem;">
+            <p class="muted" style="font-size:0.84rem;margin:0;">Cài đặt 1 lần — đến kỳ hạn MekongFlow <strong>tự động ghi vào Sổ thu/chi</strong> và cập nhật Dự báo ngay khi bạn mở web.</p>
+            <button type="button" class="btn-outline" id="v26RunRecNowBtn" style="padding:0.36rem 0.8rem;font-size:0.8rem;">▶ Kiểm tra &amp; ghi khoản đến hạn</button>
+          </div>
+          <div class="v20-quick-chips" style="margin-bottom:0.75rem;">
+            <span class="muted" style="font-size:0.78rem;align-self:center;">Mẫu nhanh:</span>
+            <button type="button" class="v20-chip" data-rec-preset="rent">🏠 Tiền mặt bằng 5tr/tháng</button>
+            <button type="button" class="v20-chip" data-rec-preset="net">📶 Internet VNPT 250k/tháng</button>
+            <button type="button" class="v20-chip" data-rec-preset="elec">💡 Điện nước 600k/tháng</button>
+            <button type="button" class="v20-chip" data-rec-preset="inst">💻 Trả góp laptop 1,5tr/tháng</button>
+            <button type="button" class="v20-chip" data-rec-preset="salary">💰 Lương part-time 3tr/tháng</button>
+          </div>
+          <div class="v26-rec-form">
+            <div class="v26-field"><label>Mô tả khoản định kỳ</label><input type="text" id="v26RecDesc" placeholder="vd: Tiền mặt bằng tiệm" /></div>
+            <div class="v26-field"><label>Loại</label><select id="v26RecType"><option value="chi">Chi</option><option value="thu">Thu</option></select></div>
+            <div class="v26-field"><label>Danh mục</label><select id="v26RecCat"><option>Tiền nhà</option><option>Điện nước</option><option>Nhập hàng</option><option>Bán hàng</option><option>Khác</option></select></div>
+            <div class="v26-field"><label>Ví</label><select id="v26RecWallet"><option value="business">🏪 Kinh doanh</option><option value="personal">👤 Cá nhân</option></select></div>
+            <div class="v26-field"><label>Số tiền (VNĐ)</label><input type="number" id="v26RecAmt" min="1000" step="1000" placeholder="500000" /></div>
+            <div class="v26-field"><label>Chu kỳ</label><select id="v26RecFreq"><option value="monthly">Hằng tháng</option><option value="weekly">Hằng tuần</option><option value="daily">Hằng ngày</option></select></div>
+            <div class="v26-field"><label>Ngày (1-28)</label><input type="number" id="v26RecDay" min="1" max="28" value="1" /></div>
+            <button type="button" class="btn-cobalt" id="v26AddRecBtn" style="padding:0.46rem 0.85rem;font-size:0.82rem;">+ Lưu lịch</button>
+          </div>
+          <div class="v26-table-wrap">
+            <table class="v26-table">
+              <thead><tr><th>Khoản định kỳ</th><th>Số tiền</th><th>Chu kỳ</th><th>Lần ghi gần nhất / Kế tiếp</th><th>Thao tác</th></tr></thead>
+              <tbody id="v26RecBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- TAB 4: TỰ ĐỘNG CANH TRẦN NGÂN SÁCH & BÁO CHI BẤT THƯỜNG -->
+        <div id="v26Panel-budget" class="hidden">
+          <p class="muted" style="font-size:0.84rem;margin:0 0 0.75rem;">Đặt hạn mức chi tiêu theo tháng hiện tại. Web tự đổi màu cảnh báo khi chạm <strong>80% (Sắp chạm trần)</strong>, <strong>100% (Vượt trần)</strong> và tự phát hiện khoản chi đột biến cao gấp ≥ 2,2 lần trung bình.</p>
+          <div class="v26-budget-grid" id="v26BudgetGrid"></div>
+          <div class="v26-anomaly-box is-safe" id="v26AnomalyBox">✓ Chưa phát hiện khoản chi đột biến bất thường nào.</div>
         </div>
       </div>
 
@@ -7338,7 +7894,11 @@ html[data-theme="dark"] body .toast { background: #1e293b !important; color: #f8
     </div>
     <p class="muted">Quét mã QR VPBank bên dưới và ghi đúng nội dung chuyển khoản để Admin duyệt tài khoản Gmail của bạn lên PRO.</p>
 
-    <img src="assets/qr-vpbank.jpg" alt="QR VPBank NGO LY HUYNH PHAT 0911142446" class="pay-qr-real zoomable-qr" />
+    <div class="v26-qr-mode-bar">
+      <span id="payQrModeBadge" style="font-weight:700;color:var(--cobalt);">⚡ VietQR động: Tự điền số tiền &amp; mã đơn</span>
+      <button type="button" class="v26-mini-btn" id="togglePayQrModeBtn">Đổi sang QR gốc tĩnh</button>
+    </div>
+    <img id="payQrImg" src="assets/qr-vpbank.jpg" onerror="this.onerror=null;this.src='assets/qr-vpbank.jpg';" alt="QR VPBank NGO LY HUYNH PHAT 0911142446" class="pay-qr-real zoomable-qr" />
 
     <div class="bank-meta-row">
       <p><strong>Ngân hàng:</strong> VPBank &nbsp;|&nbsp; <strong>Số tiền:</strong> <span class="pay-price">59.000đ</span></p>
@@ -7370,6 +7930,10 @@ html[data-theme="dark"] body .toast { background: #1e293b !important; color: #f8
 
     <button id="confirmPayBtn" class="btn-cobalt full-btn" style="margin-top:0.35rem;">Tôi đã chuyển khoản – Gửi yêu cầu duyệt PRO</button>
     <p id="payPendingNote" class="muted hidden" style="margin-top:0.6rem; color:#b45309; font-weight:600; text-align:center;"></p>
+    <div id="payAutoPollBox" class="v26-poll-status hidden">
+      <span id="payAutoPollText">● Đang tự động kiểm tra trạng thái duyệt (mỗi 5 giây)...</span>
+      <button type="button" class="v26-mini-btn" id="payCheckNowBtn">Kiểm tra ngay</button>
+    </div>
 
     <hr class="divider">
     <p class="muted" style="font-size:0.78rem; margin-top:0.55rem;">Cần hỗ trợ nhanh? Nhắn Zalo <strong>0911142446</strong> (Phát Huỳnh Ngô Lý).</p>
@@ -7430,6 +7994,13 @@ html[data-theme="dark"] body .toast { background: #1e293b !important; color: #f8
     <h4 style="margin-top:0.85rem; font-size:0.9rem;">Danh sách yêu cầu & tài khoản</h4>
     <ul id="adminReqList" class="admin-req-list"></ul>
     <p id="adminEmptyMsg" class="muted hidden" style="text-align:center; padding:0.75rem 0;">Chưa có yêu cầu duyệt PRO nào.</p>
+
+    <details style="margin-top:0.85rem; background:var(--bg); border:1px solid var(--border); border-radius:12px; padding:0.6rem 0.8rem;">
+      <summary style="cursor:pointer; font-weight:700; font-size:0.84rem; color:var(--cobalt);">⚡ Sẵn sàng tự động duyệt 3 giây (SePay / PayOS Webhook)</summary>
+      <p class="muted" style="font-size:0.78rem; margin:0.45rem 0 0; line-height:1.5;">
+        Mã VietQR động của khách đã tự gắn mã đơn <code>MFPRO...</code> / <code>MFSV...</code>. Khi muốn bỏ hoàn toàn duyệt tay, bạn triển khai file <code>sepay-webhook-template.ts</code> (kèm trong zip) lên <strong>Supabase Edge Functions</strong> và dán URL webhook vào SePay/PayOS — hệ thống sẽ tự thêm Gmail vào <code>pro_members</code>, cửa sổ thanh toán của khách đang tự kiểm tra mỗi 5 giây nên sẽ tự mở khóa PRO ngay!
+      </p>
+    </details>
 
     <h4 style="margin-top:0.85rem; font-size:0.9rem;">Kiểm duyệt đánh giá</h4>
     <ul id="adminReviewList" class="admin-req-list"></ul>
@@ -7602,6 +8173,13 @@ window.editItem = (id) => {
   document.getElementById("txType").value = item.type;
   document.getElementById("txCat").value = item.cat;
   document.getElementById("txAmount").value = item.amount;
+  const _wSel = document.getElementById("txWallet");
+  if (_wSel) {
+    try {
+      const _wm = JSON.parse(localStorage.getItem("mf_wallet_map_v20") || "{}");
+      _wSel.value = _wm[item.id] || (/nhập|bán|tạp hóa|doanh thu|khách|cửa hàng|sỉ|lẻ|mặt bằng/i.test((item.desc||"")+" "+(item.cat||"")) ? "business" : "personal");
+    } catch {}
+  }
   document.getElementById("formHeading").textContent = "Chỉnh sửa khoản thu / chi";
   document.getElementById("submitBtn").textContent = "Lưu lại";
   document.getElementById("cancelEditBtn").classList.remove("hidden");
@@ -8806,15 +9384,16 @@ goToPage(location.hash.slice(1));
   let calDate = new Date();
   let whatIfChart = null;
 
-  const txFormEl = document.getElementById("txForm");
+  const txFormEl = document.getElementById("form-chi-tieu");
   if (txFormEl) {
     txFormEl.addEventListener("submit", () => {
       const chosenW = document.getElementById("txWallet")?.value || "business";
+      const editingId = document.getElementById("editId")?.value || "";
       setTimeout(() => {
         if (Array.isArray(danhSach) && danhSach.length) {
-          const latest = danhSach.reduce((a, b) => (b.id > a.id ? b : a), danhSach[0]);
+          const targetId = editingId ? Number(editingId) : danhSach.reduce((a, b) => (b.id > a.id ? b : a), danhSach[0]).id;
           const map = getWalletMap();
-          map[latest.id] = chosenW;
+          map[targetId] = chosenW;
           saveWalletMap(map);
           applyV20Decorations();
         }
@@ -8876,6 +9455,10 @@ goToPage(location.hash.slice(1));
     else if (type === "thu") cat = "Bán hàng";
 
     let wallet = /nhập|bán|khách|cửa hàng|tạp hóa|mặt bằng|sỉ/.test(low) ? "business" : "personal";
+    if (typeof window.mfApplySmartRule === "function") {
+      const sr = window.mfApplySmartRule(desc, type);
+      if (sr) { if (sr.cat) cat = sr.cat; if (sr.wallet) wallet = sr.wallet; }
+    }
     return { type, amount, desc, cat, wallet, date: today() };
   }
 
@@ -10100,6 +10683,755 @@ goToPage(location.hash.slice(1));
       coinLayer.style.transform = "translate3d(0, 0, 0)";
     });
   }
+})();
+</script>
+
+<script>
+(function() {
+  const RULES_KEY   = "mf_smart_rules_v26";
+  const REC_KEY     = "mf_recurring_v26";
+  const BUDGET_KEY  = "mf_budgets_v26";
+  const WALLET_KEY  = "mf_wallet_map_v20";
+
+  const DEFAULT_RULES = [
+    { kw: "grab", type: "chi", cat: "Khác", wallet: "personal", src: "auto" },
+    { kw: "xanhsm", type: "chi", cat: "Khác", wallet: "personal", src: "auto" },
+    { kw: "be ", type: "chi", cat: "Khác", wallet: "personal", src: "auto" },
+    { kw: "highland", type: "chi", cat: "Khác", wallet: "personal", src: "auto" },
+    { kw: "phuc long", type: "chi", cat: "Khác", wallet: "personal", src: "auto" },
+    { kw: "cafe", type: "chi", cat: "Khác", wallet: "personal", src: "auto" },
+    { kw: "ca phe", type: "chi", cat: "Khác", wallet: "personal", src: "auto" },
+    { kw: "shopee", type: "chi", cat: "Khác", wallet: "personal", src: "auto" },
+    { kw: "tiktok", type: "chi", cat: "Khác", wallet: "personal", src: "auto" },
+    { kw: "lazada", type: "chi", cat: "Khác", wallet: "personal", src: "auto" },
+    { kw: "evn", type: "chi", cat: "Điện nước", wallet: "business", src: "auto" },
+    { kw: "dien", type: "chi", cat: "Điện nước", wallet: "business", src: "auto" },
+    { kw: "vnpt", type: "chi", cat: "Điện nước", wallet: "business", src: "auto" },
+    { kw: "fpt", type: "chi", cat: "Điện nước", wallet: "business", src: "auto" },
+    { kw: "viettel", type: "chi", cat: "Điện nước", wallet: "business", src: "auto" },
+    { kw: "tien nha", type: "chi", cat: "Tiền nhà", wallet: "business", src: "auto" },
+    { kw: "mat bang", type: "chi", cat: "Tiền nhà", wallet: "business", src: "auto" },
+    { kw: "nhap hang", type: "chi", cat: "Nhập hàng", wallet: "business", src: "auto" },
+    { kw: "nhap ", type: "chi", cat: "Nhập hàng", wallet: "business", src: "auto" },
+    { kw: "gia si", type: "chi", cat: "Nhập hàng", wallet: "business", src: "auto" },
+    { kw: "ban hang", type: "thu", cat: "Bán hàng", wallet: "business", src: "auto" },
+    { kw: "khach qr", type: "thu", cat: "Bán hàng", wallet: "business", src: "auto" },
+    { kw: "luong", type: "thu", cat: "Bán hàng", wallet: "personal", src: "auto" }
+  ];
+
+  const DEFAULT_BUDGETS = {
+    "TOTAL": 15000000,
+    "Nhập hàng": 8000000,
+    "Tiền nhà": 4000000,
+    "Điện nước": 1200000,
+    "Khác": 2000000
+  };
+
+  const stripAccents = (s) => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").replace(/Đ/g, "D").toLowerCase().trim();
+  const loadJson = (k, fb) => { try { const v = JSON.parse(localStorage.getItem(k) || "null"); return v ?? fb; } catch { return fb; } };
+  const saveJson = (k, v) => localStorage.setItem(k, JSON.stringify(v));
+
+  let smartRules = loadJson(RULES_KEY, null);
+  if (!Array.isArray(smartRules) || !smartRules.length) { smartRules = DEFAULT_RULES.slice(); saveJson(RULES_KEY, smartRules); }
+  let recurringList = loadJson(REC_KEY, []);
+  if (!Array.isArray(recurringList)) recurringList = [];
+  let budgets = Object.assign({}, DEFAULT_BUDGETS, loadJson(BUDGET_KEY, {}));
+  let previewRows = [];
+
+  const getWalletMap = () => loadJson(WALLET_KEY, {});
+  const setWalletFor = (id, w) => { const m = getWalletMap(); m[id] = w; saveJson(WALLET_KEY, m); };
+
+  // Global hook so Ctrl+K & Importer both use user-learned rules (learned rules checked first!)
+  window.mfApplySmartRule = (desc, type = "any") => {
+    const norm = stripAccents(desc);
+    const ordered = smartRules.slice().sort((a, b) => (a.src === "user" ? -1 : 1) - (b.src === "user" ? -1 : 1));
+    for (const r of ordered) {
+      const kw = stripAccents(r.kw);
+      if (!kw) continue;
+      if (r.type && r.type !== "any" && type !== "any" && r.type !== type) continue;
+      if (norm.includes(kw)) return { cat: r.cat, wallet: r.wallet, kw: r.kw };
+    }
+    return null;
+  };
+
+  function learnRule(desc, type, cat, wallet) {
+    // Extract concise keyword (first 2 meaningful words or whole short merchant name)
+    const cleaned = String(desc || "").replace(/[^\p{L}\p{N}\s]/gu, " ").trim();
+    const parts = cleaned.split(/\s+/).filter((w) => w.length >= 2);
+    const suggestion = (parts.slice(0, 2).join(" ") || cleaned).slice(0, 28);
+    const kw = prompt("Nhập từ khóa để MekongFlow tự nhận diện lần sau:", suggestion);
+    if (!kw || !kw.trim()) return;
+    const kwNorm = stripAccents(kw);
+    const existingIdx = smartRules.findIndex((r) => stripAccents(r.kw) === kwNorm && (r.type === type || r.type === "any"));
+    const ruleObj = { kw: kw.trim(), type: type || "any", cat, wallet, src: "user" };
+    if (existingIdx >= 0) smartRules[existingIdx] = ruleObj;
+    else smartRules.unshift(ruleObj);
+    saveJson(RULES_KEY, smartRules);
+    renderRulesTab();
+    showToast(`🧠 Đã học quy tắc: "${kw.trim()}" → ${cat} (${wallet === "business" ? "Kinh doanh" : "Cá nhân"})`);
+  }
+
+  // ===== TAB SWITCHING =====
+  function switchV26Tab(name) {
+    document.querySelectorAll(".v26-tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.v26tab === name));
+    ["multibank", "rules", "recurring", "budget"].forEach((t) => {
+      document.getElementById("v26Panel-" + t)?.classList.toggle("hidden", t !== name);
+    });
+    if (name === "rules") renderRulesTab();
+    if (name === "recurring") renderRecurringTab();
+    if (name === "budget") renderBudgetTab();
+  }
+  document.querySelectorAll(".v26-tab-btn").forEach((b) => b.addEventListener("click", () => switchV26Tab(b.dataset.v26tab)));
+
+  // MegaMenu + Overview alert links
+  document.getElementById("megaAutomationBtn")?.addEventListener("click", () => {
+    document.getElementById("megaBackdrop")?.click();
+    goToPage("ledger");
+    setTimeout(() => document.getElementById("v26AutomationHub")?.scrollIntoView({ behavior: "smooth", block: "start" }), 120);
+  });
+  document.getElementById("v26OvAlertBtn")?.addEventListener("click", () => {
+    goToPage("ledger");
+    switchV26Tab("budget");
+    setTimeout(() => document.getElementById("v26AutomationHub")?.scrollIntoView({ behavior: "smooth", block: "start" }), 120);
+  });
+
+  // ===== 1. MULTI-BANK PARSER & AUTO-DEDUP =====
+  function parseAmountVal(raw) {
+    if (raw === undefined || raw === null) return 0;
+    let s = String(raw).trim();
+    if (!s) return 0;
+    let neg = false;
+    if (/^\(.*\)$/.test(s)) { neg = true; s = s.slice(1, -1); }
+    if (s.includes("-")) neg = true;
+    s = s.replace(/[^0-9.,]/g, "");
+    if (!s) return 0;
+    // Detect Vietnamese thousands separators (e.g. 1.250.000 or 1,250,000 or 1.250.000,00)
+    if (s.includes(".") && s.includes(",")) {
+      if (s.lastIndexOf(",") > s.lastIndexOf(".")) s = s.replace(/\./g, "").replace(",", ".");
+      else s = s.replace(/,/g, "");
+    } else if (/\.\d{3}(\.\d{3})*$/.test(s)) {
+      s = s.replace(/\./g, "");
+    } else if (/,\d{3}(,\d{3})*$/.test(s)) {
+      s = s.replace(/,/g, "");
+    } else if (s.includes(",") && !s.includes(".")) {
+      s = s.replace(",", ".");
+    }
+    const n = Math.round(Math.abs(parseFloat(s) || 0));
+    return neg ? -n : n;
+  }
+
+  function parseDateVal(raw) {
+    const s = String(raw || "").trim();
+    let m = s.match(/(\d{4})[-/](\d{1,2})[-/](\d{1,2})/);
+    if (m) return `${m[1]}-${m[2].padStart(2, "0")}-${m[3].padStart(2, "0")}`;
+    m = s.match(/(\d{1,2})[-/](\d{1,2})[-/](\d{4})/);
+    if (m) return `${m[3]}-${m[2].padStart(2, "0")}-${m[1].padStart(2, "0")}`;
+    return "";
+  }
+
+  function splitCsvLine(line, delim) {
+    if (delim === "\t") return line.split("\t").map((c) => c.trim().replace(/^"|"$/g, ""));
+    const res = [];
+    let cur = "", inQ = false;
+    for (let i = 0; i < line.length; i++) {
+      const ch = line[i];
+      if (ch === '"') {
+        if (inQ && line[i + 1] === '"') { cur += '"'; i++; }
+        else inQ = !inQ;
+      } else if (ch === delim && !inQ) { res.push(cur.trim()); cur = ""; }
+      else cur += ch;
+    }
+    res.push(cur.trim());
+    return res;
+  }
+
+  function parseTextStatement(text, srcName) {
+    const lines = String(text || "").replace(/^\ufeff/, "").split(/\r?\n/).filter((l) => l.trim().length > 0);
+    if (!lines.length) return [];
+
+    // Auto-detect delimiter from first 5 lines
+    const sample = lines.slice(0, 5).join("\n");
+    const tabCnt = (sample.match(/\t/g) || []).length;
+    const semiCnt = (sample.match(/;/g) || []).length;
+    const commaCnt = (sample.match(/,/g) || []).length;
+    const delim = tabCnt >= commaCnt && tabCnt >= semiCnt && tabCnt > 0 ? "\t" : semiCnt > commaCnt ? ";" : ",";
+
+    // Locate header row (within first 6 lines)
+    let hdrIdx = -1;
+    let map = { date: -1, desc: -1, amt: -1, debit: -1, credit: -1, type: -1, cat: -1 };
+    for (let i = 0; i < Math.min(6, lines.length); i++) {
+      const cols = splitCsvLine(lines[i], delim).map(stripAccents);
+      const foundDate = cols.findIndex((c) => /ngay|date|thoi gian/.test(c));
+      const foundDesc = cols.findIndex((c) => /mo ta|noi dung|dien giai|description|content|detail|ghi chu|remarks/.test(c));
+      const foundDebit = cols.findIndex((c) => /ghi no|tien ra|debit|so tien chi|so tien rut/.test(c));
+      const foundCredit = cols.findIndex((c) => /ghi co|tien vao|credit|so tien thu|so tien nhan/.test(c));
+      const foundAmt = cols.findIndex((c) => /so tien|amount|bien dong|gia tri|value/.test(c));
+      if (foundDate >= 0 && (foundDesc >= 0 || foundAmt >= 0 || foundDebit >= 0 || foundCredit >= 0)) {
+        hdrIdx = i;
+        map.date = foundDate;
+        map.desc = foundDesc >= 0 ? foundDesc : (cols.findIndex((c, idx) => idx !== foundDate && c.length > 0));
+        map.debit = foundDebit;
+        map.credit = foundCredit;
+        map.amt = foundAmt;
+        map.type = cols.findIndex((c) => /^loai$|type|thu.?chi/.test(c));
+        map.cat = cols.findIndex((c) => /danh muc|category|nhom/.test(c));
+        break;
+      }
+    }
+
+    const startRow = hdrIdx >= 0 ? hdrIdx + 1 : 0;
+    const out = [];
+    for (let i = startRow; i < lines.length; i++) {
+      const c = splitCsvLine(lines[i], delim);
+      if (c.length < 2) continue;
+
+      let date = "", desc = "", type = "chi", amount = 0, rawCat = "";
+      if (hdrIdx >= 0) {
+        date = parseDateVal(c[map.date]);
+        desc = (c[map.desc] || "").trim();
+        rawCat = map.cat >= 0 ? (c[map.cat] || "").trim() : "";
+        if (map.debit >= 0 || map.credit >= 0) {
+          const deb = Math.abs(parseAmountVal(c[map.debit]));
+          const cre = Math.abs(parseAmountVal(c[map.credit]));
+          if (cre > 0) { type = "thu"; amount = cre; }
+          else if (deb > 0) { type = "chi"; amount = deb; }
+        } else if (map.amt >= 0) {
+          const v = parseAmountVal(c[map.amt]);
+          amount = Math.abs(v);
+          if (map.type >= 0) {
+            const tv = stripAccents(c[map.type]);
+            type = /thu|credit|in|\+/.test(tv) ? "thu" : "chi";
+          } else {
+            type = v >= 0 ? "thu" : "chi";
+          }
+        }
+      } else {
+        // Heuristic for headerless Excel paste: find date col, numeric col, text col
+        const dIdx = c.findIndex((x) => !!parseDateVal(x));
+        if (dIdx < 0) continue;
+        date = parseDateVal(c[dIdx]);
+        const nIdx = c.findIndex((x, idx) => idx !== dIdx && /[0-9]/.test(x) && Math.abs(parseAmountVal(x)) >= 1000 && !/[a-zA-ZÀ-ỹ]{4,}/.test(x));
+        if (nIdx < 0) continue;
+        const v = parseAmountVal(c[nIdx]);
+        amount = Math.abs(v);
+        type = v >= 0 && String(c[nIdx]).includes("+") ? "thu" : (v >= 0 && !String(c[nIdx]).includes("-") ? "thu" : "chi");
+        desc = c.filter((x, idx) => idx !== dIdx && idx !== nIdx).join(" ").trim();
+      }
+
+      if (!date || amount <= 0) continue;
+      if (!desc) desc = type === "thu" ? "Khoản thu từ sao kê" : "Khoản chi từ sao kê";
+
+      // Auto categorize via learned rules first
+      const rule = window.mfApplySmartRule(desc, type);
+      const validCats = ["Bán hàng", "Nhập hàng", "Tiền nhà", "Điện nước", "Khác"];
+      const cat = validCats.includes(rawCat) ? rawCat : (rule ? rule.cat : (type === "thu" ? "Bán hàng" : "Khác"));
+      const wallet = rule ? rule.wallet : (type === "thu" ? "business" : "personal");
+
+      out.push({ uid: Date.now() + "_" + Math.random().toString(36).slice(2, 7), src: srcName, date, desc, type, amount, cat, wallet, isDup: false, checked: true });
+    }
+    return out;
+  }
+
+  function markDuplicates(rows) {
+    const existingKeys = new Set();
+    const existingLoose = new Set();
+    danhSach.forEach((tx) => {
+      existingKeys.add(`${tx.date}|${tx.type}|${tx.amount}|${stripAccents(tx.desc).slice(0, 18)}`);
+      existingLoose.add(`${tx.date}|${tx.type}|${tx.amount}`);
+    });
+    const batchKeys = new Set();
+    rows.forEach((r) => {
+      const kStrict = `${r.date}|${r.type}|${r.amount}|${stripAccents(r.desc).slice(0, 18)}`;
+      const kLoose = `${r.date}|${r.type}|${r.amount}`;
+      const dup = existingKeys.has(kStrict) || batchKeys.has(kStrict) || existingLoose.has(kLoose);
+      r.isDup = dup;
+      r.checked = !dup;
+      batchKeys.add(kStrict);
+    });
+  }
+
+  function appendAndRenderPreview(newRows) {
+    if (!newRows.length) {
+      showToast("Chưa đọc được dòng giao dịch hợp lệ. Hãy kiểm tra cột Ngày, Mô tả và Số tiền.");
+      return;
+    }
+    previewRows = previewRows.concat(newRows);
+    markDuplicates(previewRows);
+    renderPreviewTable();
+  }
+
+  function renderPreviewTable() {
+    const wrap = document.getElementById("v26ImportPreviewWrap");
+    const tbody = document.getElementById("v26ImpBody");
+    if (!wrap || !tbody) return;
+    wrap.classList.toggle("hidden", previewRows.length === 0);
+    if (!previewRows.length) return;
+
+    let cntNew = 0, cntDup = 0, sumThu = 0, sumChi = 0;
+    previewRows.forEach((r) => {
+      if (r.isDup) cntDup++; else cntNew++;
+      if (r.checked) { if (r.type === "thu") sumThu += r.amount; else sumChi += r.amount; }
+    });
+    document.getElementById("v26ImpTotal").textContent = previewRows.length;
+    document.getElementById("v26ImpNew").textContent = cntNew;
+    document.getElementById("v26ImpDup").textContent = cntDup;
+    document.getElementById("v26ImpThu").textContent = "+" + formatVND(sumThu);
+    document.getElementById("v26ImpChi").textContent = "-" + formatVND(sumChi);
+
+    const cats = ["Bán hàng", "Nhập hàng", "Tiền nhà", "Điện nước", "Khác"];
+    tbody.innerHTML = previewRows.map((r, idx) => `
+      <tr class="${r.isDup ? "is-dup" : ""}">
+        <td><input type="checkbox" data-imp-chk="${idx}" ${r.checked ? "checked" : ""} /></td>
+        <td><strong>${esc(r.date)}</strong><br><span class="v26-pill-src">${esc(r.src)}</span></td>
+        <td>${esc(r.desc)} ${r.isDup ? '<span class="v26-pill-dup">Trùng</span>' : '<span class="v26-pill-new">Mới</span>'}</td>
+        <td style="font-weight:700;white-space:nowrap;color:${r.type === "thu" ? "#059669" : "#e11d48"};">${r.type === "thu" ? "+" : "-"}${formatVND(r.amount)}</td>
+        <td><select class="v26-mini-sel" data-imp-cat="${idx}">${cats.map((c) => `<option ${c === r.cat ? "selected" : ""}>${c}</option>`).join("")}</select></td>
+        <td><select class="v26-mini-sel" data-imp-wal="${idx}">
+          <option value="business" ${r.wallet === "business" ? "selected" : ""}>Kinh doanh</option>
+          <option value="personal" ${r.wallet === "personal" ? "selected" : ""}>Cá nhân</option>
+        </select></td>
+        <td><button type="button" class="v26-mini-btn" data-imp-learn="${idx}">+ Lưu quy tắc</button></td>
+      </tr>
+    `).join("");
+
+    tbody.querySelectorAll("[data-imp-chk]").forEach((el) => {
+      el.addEventListener("change", () => { previewRows[el.dataset.impChk].checked = el.checked; renderPreviewTable(); });
+    });
+    tbody.querySelectorAll("[data-imp-cat]").forEach((el) => {
+      el.addEventListener("change", () => { previewRows[el.dataset.impCat].cat = el.value; });
+    });
+    tbody.querySelectorAll("[data-imp-wal]").forEach((el) => {
+      el.addEventListener("change", () => { previewRows[el.dataset.impWal].wallet = el.value; });
+    });
+    tbody.querySelectorAll("[data-imp-learn]").forEach((el) => {
+      el.addEventListener("click", () => {
+        const r = previewRows[el.dataset.impLearn];
+        learnRule(r.desc, r.type, r.cat, r.wallet);
+      });
+    });
+
+    const allChk = document.getElementById("v26ImpCheckAll");
+    if (allChk) allChk.checked = previewRows.length > 0 && previewRows.every((r) => r.checked);
+  }
+
+  async function handleBankFiles(fileList) {
+    const files = Array.from(fileList || []);
+    if (!files.length) return;
+    let collected = [];
+    for (const f of files) {
+      const ext = (f.name.split(".").pop() || "").toLowerCase();
+      const shortName = f.name.replace(/\.[^.]+$/, "").slice(0, 14);
+      if (ext === "xlsx" || ext === "xls") {
+        // Attempt lazy SheetJS load only when needed
+        try {
+          if (typeof XLSX === "undefined") {
+            await new Promise((res, rej) => {
+              const sc = document.createElement("script");
+              sc.src = "https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js";
+              sc.onload = res; sc.onerror = rej;
+              document.head.appendChild(sc);
+            });
+          }
+          const buf = await f.arrayBuffer();
+          const wb = XLSX.read(buf, { type: "array" });
+          const csvTxt = XLSX.utils.sheet_to_csv(wb.Sheets[wb.SheetNames[0]]);
+          collected = collected.concat(parseTextStatement(csvTxt, shortName));
+        } catch {
+          showToast("Không đọc trực tiếp được file .xlsx khi ngoại tuyến. Bạn mở file bằng Excel, copy rồi dán vào khung bên dưới nhé!");
+        }
+      } else {
+        const txt = await f.text();
+        collected = collected.concat(parseTextStatement(txt, shortName));
+      }
+    }
+    appendAndRenderPreview(collected);
+    if (collected.length) showToast(`🏦 Đã đọc ${collected.length} dòng từ ${files.length} file sao kê`);
+  }
+
+  const dropZone = document.getElementById("v26BankDropzone");
+  const fileInp = document.getElementById("v26BankFiles");
+  document.getElementById("v26PickBankFilesBtn")?.addEventListener("click", (e) => { e.stopPropagation(); fileInp?.click(); });
+  dropZone?.addEventListener("click", (e) => { if (e.target.closest("button")) return; fileInp?.click(); });
+  dropZone?.addEventListener("dragover", (e) => { e.preventDefault(); dropZone.classList.add("is-drag"); });
+  dropZone?.addEventListener("dragleave", () => dropZone.classList.remove("is-drag"));
+  dropZone?.addEventListener("drop", (e) => {
+    e.preventDefault();
+    dropZone.classList.remove("is-drag");
+    handleBankFiles(e.dataTransfer?.files);
+  });
+  fileInp?.addEventListener("change", (e) => { handleBankFiles(e.target.files); e.target.value = ""; });
+
+  document.getElementById("v26ParsePasteBtn")?.addEventListener("click", () => {
+    const raw = document.getElementById("v26ExcelPaste")?.value || "";
+    const parsed = parseTextStatement(raw, "Excel dán");
+    appendAndRenderPreview(parsed);
+  });
+
+  document.getElementById("v26LoadDemoBankBtn")?.addEventListener("click", (e) => {
+    e.stopPropagation();
+    const dToday = today();
+    const dPrev = new Date(Date.now() - 86400000).toLocaleDateString("en-CA");
+    const vcbSample = `Ngày,Nội dung,Ghi nợ,Ghi có\n${dPrev},Chuyen khoan nhap hang gao thom gia si,1200000,\n${dToday},Khach QR thanh toan ban hang sang,,1650000\n${dToday},Thanh toan tien dien EVN cua hang,480000,\n${dToday},Grab di giao hang cho khach,65000,`;
+    const momoSample = `Ngày,Mô tả,Số tiền\n${dToday},Highland Coffee gap doi tac,-89000\n${dToday},Shopee mua tui nilon dong hang,-195000\n${dToday},Thanh toan tien dien EVN cua hang,-480000`;
+    previewRows = [];
+    const r1 = parseTextStatement(vcbSample, "VCB");
+    const r2 = parseTextStatement(momoSample, "MoMo");
+    appendAndRenderPreview(r1.concat(r2));
+    showToast("✨ Đã nạp 2 file sao kê mẫu (VCB + MoMo) — tự phát hiện 1 dòng trùng!");
+  });
+
+  document.getElementById("v26ImpCheckAll")?.addEventListener("change", (e) => {
+    previewRows.forEach((r) => { r.checked = e.target.checked; });
+    renderPreviewTable();
+  });
+  document.getElementById("v26ImpClearBtn")?.addEventListener("click", () => {
+    previewRows = [];
+    renderPreviewTable();
+  });
+  document.getElementById("v26ImpCommitBtn")?.addEventListener("click", () => {
+    const picked = previewRows.filter((r) => r.checked);
+    if (!picked.length) return showToast("Chưa có dòng nào được chọn để nhập!");
+    const baseId = Date.now();
+    picked.forEach((r, idx) => {
+      const id = baseId + idx;
+      danhSach.push({ id, date: r.date, desc: r.desc, type: r.type, cat: r.cat, amount: r.amount });
+      setWalletFor(id, r.wallet);
+    });
+    save();
+    previewRows = [];
+    renderPreviewTable();
+    renderAll();
+    if (typeof renderForecastChart === "function") renderForecastChart();
+    showToast(`✓ Đã nhập ${picked.length} khoản từ đa ngân hàng & tự cập nhật BCTC!`);
+  });
+
+  // ===== 2. SMART RULES TAB =====
+  function renderRulesTab() {
+    document.getElementById("v26RuleCount").textContent = smartRules.length;
+    const body = document.getElementById("v26RulesBody");
+    if (!body) return;
+    body.innerHTML = smartRules.map((r, i) => `
+      <tr>
+        <td><strong>${esc(r.kw)}</strong></td>
+        <td>${r.type === "thu" ? "Chỉ Thu" : r.type === "chi" ? "Chỉ Chi" : "Cả hai"}</td>
+        <td>${esc(r.cat)}</td>
+        <td>${r.wallet === "business" ? "🏪 Kinh doanh" : "👤 Cá nhân"}</td>
+        <td><span class="v26-pill-src">${r.src === "user" ? "🧠 Tự học" : "Mặc định"}</span></td>
+        <td><button type="button" class="v26-mini-btn danger" data-rule-del="${i}">Xóa</button></td>
+      </tr>
+    `).join("");
+    body.querySelectorAll("[data-rule-del]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        smartRules.splice(Number(btn.dataset.ruleDel), 1);
+        saveJson(RULES_KEY, smartRules);
+        renderRulesTab();
+      });
+    });
+  }
+
+  document.getElementById("v26AddRuleBtn")?.addEventListener("click", () => {
+    const kw = (document.getElementById("v26RuleKw")?.value || "").trim();
+    if (!kw) return showToast("Nhập từ khóa nhận diện!");
+    const type = document.getElementById("v26RuleType").value;
+    const cat = document.getElementById("v26RuleCat").value;
+    const wallet = document.getElementById("v26RuleWallet").value;
+    smartRules.unshift({ kw, type, cat, wallet, src: "user" });
+    saveJson(RULES_KEY, smartRules);
+    document.getElementById("v26RuleKw").value = "";
+    renderRulesTab();
+    showToast(`🧠 Đã thêm quy tắc "${kw}"`);
+  });
+
+  document.getElementById("v26ApplyRulesRetroBtn")?.addEventListener("click", () => {
+    let changed = 0;
+    danhSach.forEach((tx) => {
+      const rule = window.mfApplySmartRule(tx.desc, tx.type);
+      if (rule) {
+        if (tx.cat !== rule.cat) { tx.cat = rule.cat; changed++; }
+        setWalletFor(tx.id, rule.wallet);
+      }
+    });
+    save();
+    renderAll();
+    showToast(`⚡ Đã rà soát toàn bộ sổ (${changed} khoản được cập nhật danh mục & ví)`);
+  });
+
+  // ===== 3. AUTO-RECURRING ENGINE =====
+  function calcNextDue(r) {
+    const now = new Date();
+    const tStr = today();
+    if (!r.lastRun) return tStr;
+    const last = new Date(r.lastRun + "T00:00:00");
+    if (r.freq === "daily") {
+      const nxt = new Date(last.getTime() + 86400000);
+      return nxt.toLocaleDateString("en-CA");
+    }
+    if (r.freq === "weekly") {
+      const nxt = new Date(last.getTime() + 7 * 86400000);
+      return nxt.toLocaleDateString("en-CA");
+    }
+    // Monthly on dayOfMonth
+    const day = Math.min(28, Math.max(1, Number(r.day || 1)));
+    const curYm = now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0");
+    const lastYm = r.lastRun.slice(0, 7);
+    if (lastYm < curYm && now.getDate() >= day) return tStr;
+    const nextM = new Date(now.getFullYear(), now.getMonth() + (now.getDate() >= day && lastYm >= curYm ? 1 : 0), day);
+    return nextM.toLocaleDateString("en-CA");
+  }
+
+  function runRecurringCatchup(manual = false) {
+    const tStr = today();
+    const now = new Date();
+    const curYm = tStr.slice(0, 7);
+    let added = 0;
+    recurringList.forEach((r) => {
+      if (!r.active) return;
+      let isDue = false;
+      if (!r.lastRun) {
+        if (r.freq === "monthly") isDue = now.getDate() >= Number(r.day || 1);
+        else isDue = true;
+      } else if (r.freq === "daily") {
+        isDue = r.lastRun < tStr;
+      } else if (r.freq === "weekly") {
+        const diff = (new Date(tStr) - new Date(r.lastRun)) / 86400000;
+        isDue = diff >= 7;
+      } else {
+        isDue = r.lastRun.slice(0, 7) < curYm && now.getDate() >= Number(r.day || 1);
+      }
+      if (isDue) {
+        const id = Date.now() + added + Math.floor(Math.random() * 500);
+        danhSach.push({ id, date: tStr, desc: r.desc + " (Định kỳ)", type: r.type, cat: r.cat, amount: Number(r.amount) });
+        setWalletFor(id, r.wallet || "business");
+        r.lastRun = tStr;
+        added++;
+      }
+    });
+    if (added > 0) {
+      saveJson(REC_KEY, recurringList);
+      save();
+      renderAll();
+      renderRecurringTab();
+      showToast(`🔁 Đã tự động ghi nhận ${added} khoản định kỳ đến hạn hôm nay!`);
+    } else if (manual) {
+      showToast("✓ Tất cả khoản định kỳ đã được ghi nhận đầy đủ cho kỳ này.");
+    }
+  }
+
+  function renderRecurringTab() {
+    document.getElementById("v26RecCount").textContent = recurringList.filter((r) => r.active).length;
+    const body = document.getElementById("v26RecBody");
+    if (!body) return;
+    if (!recurringList.length) {
+      body.innerHTML = '<tr><td colspan="5" class="muted" style="text-align:center;padding:1rem;">Chưa có khoản định kỳ nào. Bấm 1 mẫu nhanh ở trên để thử ngay!</td></tr>';
+      return;
+    }
+    const freqTxt = (r) => r.freq === "daily" ? "Hằng ngày" : r.freq === "weekly" ? "Hằng tuần" : `Ngày ${r.day} hằng tháng`;
+    body.innerHTML = recurringList.map((r, i) => `
+      <tr style="${r.active ? "" : "opacity:0.5;"}">
+        <td><strong>${esc(r.desc)}</strong><br><small class="muted">${esc(r.cat)} • ${r.wallet === "business" ? "Kinh doanh" : "Cá nhân"}</small></td>
+        <td style="font-weight:700;color:${r.type === "thu" ? "#059669" : "#e11d48"};">${r.type === "thu" ? "+" : "-"}${formatVND(r.amount)}</td>
+        <td>${freqTxt(r)}</td>
+        <td><small>Gần nhất: <strong>${r.lastRun || "Chưa ghi"}</strong><br>Kế tiếp: ${calcNextDue(r)}</small></td>
+        <td style="display:flex;gap:0.35rem;flex-wrap:wrap;">
+          <button type="button" class="v26-mini-btn" data-rec-run="${i}">Ghi ngay</button>
+          <button type="button" class="v26-mini-btn" data-rec-tog="${i}">${r.active ? "Tạm tắt" : "Bật lại"}</button>
+          <button type="button" class="v26-mini-btn danger" data-rec-del="${i}">Xóa</button>
+        </td>
+      </tr>
+    `).join("");
+
+    body.querySelectorAll("[data-rec-run]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const r = recurringList[btn.dataset.recRun];
+        const id = Date.now();
+        danhSach.push({ id, date: today(), desc: r.desc + " (Định kỳ)", type: r.type, cat: r.cat, amount: Number(r.amount) });
+        setWalletFor(id, r.wallet || "business");
+        r.lastRun = today();
+        saveJson(REC_KEY, recurringList);
+        save();
+        renderAll();
+        renderRecurringTab();
+        showToast(`🔁 Đã ghi ngay: ${r.desc} (${formatVND(r.amount)})`);
+      });
+    });
+    body.querySelectorAll("[data-rec-tog]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const r = recurringList[btn.dataset.recTog];
+        r.active = !r.active;
+        saveJson(REC_KEY, recurringList);
+        renderRecurringTab();
+      });
+    });
+    body.querySelectorAll("[data-rec-del]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        recurringList.splice(Number(btn.dataset.recDel), 1);
+        saveJson(REC_KEY, recurringList);
+        renderRecurringTab();
+      });
+    });
+  }
+
+  document.getElementById("v26AddRecBtn")?.addEventListener("click", () => {
+    const desc = (document.getElementById("v26RecDesc")?.value || "").trim();
+    const amount = Number(document.getElementById("v26RecAmt")?.value || 0);
+    if (!desc || amount < 1000) return showToast("Nhập mô tả và số tiền hợp lệ (>= 1.000đ)!");
+    recurringList.unshift({
+      id: Date.now(),
+      desc,
+      type: document.getElementById("v26RecType").value,
+      cat: document.getElementById("v26RecCat").value,
+      wallet: document.getElementById("v26RecWallet").value,
+      amount,
+      freq: document.getElementById("v26RecFreq").value,
+      day: Math.min(28, Math.max(1, Number(document.getElementById("v26RecDay").value || 1))),
+      active: true,
+      lastRun: ""
+    });
+    saveJson(REC_KEY, recurringList);
+    document.getElementById("v26RecDesc").value = "";
+    document.getElementById("v26RecAmt").value = "";
+    renderRecurringTab();
+    showToast(`✓ Đã tạo lịch định kỳ: ${desc}`);
+  });
+
+  document.getElementById("v26RunRecNowBtn")?.addEventListener("click", () => runRecurringCatchup(true));
+
+  const REC_PRESETS = {
+    rent:   { desc: "Tiền mặt bằng cửa hàng", type: "chi", cat: "Tiền nhà", wallet: "business", amount: 5000000, freq: "monthly", day: 5 },
+    net:    { desc: "Internet VNPT", type: "chi", cat: "Điện nước", wallet: "business", amount: 250000, freq: "monthly", day: 15 },
+    elec:   { desc: "Tiền điện nước định kỳ", type: "chi", cat: "Điện nước", wallet: "business", amount: 600000, freq: "monthly", day: 20 },
+    inst:   { desc: "Trả góp laptop", type: "chi", cat: "Khác", wallet: "personal", amount: 1500000, freq: "monthly", day: 10 },
+    salary: { desc: "Lương part-time", type: "thu", cat: "Bán hàng", wallet: "personal", amount: 3000000, freq: "monthly", day: 25 }
+  };
+  document.querySelectorAll("[data-rec-preset]").forEach((b) => {
+    b.addEventListener("click", () => {
+      const p = REC_PRESETS[b.dataset.recPreset];
+      if (!p) return;
+      document.getElementById("v26RecDesc").value = p.desc;
+      document.getElementById("v26RecType").value = p.type;
+      document.getElementById("v26RecCat").value = p.cat;
+      document.getElementById("v26RecWallet").value = p.wallet;
+      document.getElementById("v26RecAmt").value = p.amount;
+      document.getElementById("v26RecFreq").value = p.freq;
+      document.getElementById("v26RecDay").value = p.day;
+      showToast("Đã điền sẵn mẫu — bấm '+ Lưu lịch' để kích hoạt!");
+    });
+  });
+
+  // ===== 4. AUTO-BUDGET GUARDRAILS & ANOMALY DETECTION =====
+  function renderBudgetTab() {
+    const curYm = today().slice(0, 7);
+    const spent = { TOTAL: 0, "Nhập hàng": 0, "Tiền nhà": 0, "Điện nước": 0, "Khác": 0 };
+    const allExpenses = [];
+
+    danhSach.forEach((tx) => {
+      if (tx.type !== "chi") return;
+      allExpenses.push(tx);
+      if ((tx.date || "").startsWith(curYm)) {
+        spent.TOTAL += Number(tx.amount || 0);
+        if (spent[tx.cat] !== undefined) spent[tx.cat] += Number(tx.amount || 0);
+        else spent["Khác"] += Number(tx.amount || 0);
+      }
+    });
+
+    const keys = [
+      { k: "TOTAL", lbl: "Tổng chi tối đa tháng " + curYm },
+      { k: "Nhập hàng", lbl: "📦 Nhập hàng" },
+      { k: "Tiền nhà", lbl: "🏠 Tiền nhà / Mặt bằng" },
+      { k: "Điện nước", lbl: "💡 Điện nước / Internet" },
+      { k: "Khác", lbl: "🛍️ Chi phí Khác / Cá nhân" }
+    ];
+
+    let alerts = [];
+    const grid = document.getElementById("v26BudgetGrid");
+    if (grid) {
+      grid.innerHTML = keys.map(({ k, lbl }) => {
+        const cap = Math.max(100000, Number(budgets[k] || DEFAULT_BUDGETS[k] || 1000000));
+        const val = spent[k] || 0;
+        const pct = Math.round((val / cap) * 100);
+        const cls = pct >= 100 ? "is-over" : pct >= 80 ? "is-warn" : "";
+        if (pct >= 100) alerts.push(`${k === "TOTAL" ? "Tổng chi" : k} vượt trần (${pct}%)`);
+        else if (pct >= 80) alerts.push(`${k === "TOTAL" ? "Tổng chi" : k} chạm ${pct}%`);
+        const rem = cap - val;
+        return `<div class="v26-budget-item">
+          <div class="v26-budget-top">
+            <strong style="font-size:0.86rem;">${lbl}</strong>
+            <input type="number" step="100000" min="100000" value="${cap}" data-budget-key="${k}" title="Hạn mức tháng (VNĐ)" />
+          </div>
+          <div class="v26-bar-track"><div class="v26-bar-fill ${cls}" style="width:${Math.min(100, pct)}%;"></div></div>
+          <div class="v26-budget-meta">
+            <span>Đã chi: <strong>${formatVND(val)}</strong> (${pct}%)</span>
+            <span style="color:${rem < 0 ? "#e11d48" : "inherit"};font-weight:600;">${rem >= 0 ? "Còn " + formatVND(rem) : "Vượt " + formatVND(-rem)}</span>
+          </div>
+        </div>`;
+      }).join("");
+
+      grid.querySelectorAll("[data-budget-key]").forEach((inp) => {
+        inp.addEventListener("change", () => {
+          budgets[inp.dataset.budgetKey] = Math.max(100000, Number(inp.value || 0));
+          saveJson(BUDGET_KEY, budgets);
+          renderBudgetTab();
+        });
+      });
+    }
+
+    // Anomaly Detection: flag any single expense >= 2.2x mean AND >= 200k (when >= 3 expenses)
+    let anomalies = [];
+    if (allExpenses.length >= 3) {
+      const avgExp = allExpenses.reduce((a, t) => a + Number(t.amount || 0), 0) / allExpenses.length;
+      anomalies = allExpenses.filter((t) => Number(t.amount || 0) >= Math.max(200000, avgExp * 2.2))
+        .sort((a, b) => b.amount - a.amount).slice(0, 3);
+    }
+
+    const anomBox = document.getElementById("v26AnomalyBox");
+    if (anomBox) {
+      if (anomalies.length) {
+        anomBox.classList.remove("is-safe");
+        const avgTxt = formatVND(Math.round(allExpenses.reduce((a, t) => a + t.amount, 0) / allExpenses.length));
+        anomBox.innerHTML = `<strong>🚨 Phát hiện ${anomalies.length} khoản chi đột biến</strong> (mức chi trung bình: ${avgTxt}):<br>` +
+          anomalies.map((t) => `• <strong>${esc(t.date)}</strong> – ${esc(t.desc)}: <span style="color:#e11d48;font-weight:700;">-${formatVND(t.amount)}</span>`).join("<br>");
+      } else {
+        anomBox.classList.add("is-safe");
+        anomBox.textContent = "✓ Chưa phát hiện khoản chi đột biến bất thường nào (dựa trên trung bình chi hiện tại).";
+      }
+    }
+
+    // Update badge & Overview alert strip
+    const bBadge = document.getElementById("v26BudgetBadge");
+    if (bBadge) {
+      const hasDanger = alerts.some((a) => a.includes("vượt")) || anomalies.length > 0;
+      bBadge.textContent = alerts.length || anomalies.length ? `${alerts.length + anomalies.length} cảnh báo` : "OK";
+      bBadge.style.background = hasDanger ? "#e11d48" : alerts.length ? "#f59e0b" : "";
+      bBadge.style.color = alerts.length || anomalies.length ? "#fff" : "";
+    }
+
+    const ovStrip = document.getElementById("v26OvAlertStrip");
+    const ovText = document.getElementById("v26OvAlertText");
+    if (ovStrip && ovText) {
+      const totalWarns = alerts.length + anomalies.length;
+      ovStrip.classList.toggle("hidden", totalWarns === 0);
+      ovStrip.classList.toggle("is-danger", alerts.some((a) => a.includes("vượt")) || anomalies.length > 0);
+      if (totalWarns > 0) {
+        const msg = [alerts.length ? ("Ngân sách: " + alerts.join(", ")) : "", anomalies.length ? (`${anomalies.length} khoản chi bất thường`) : ""].filter(Boolean).join(" • ");
+        ovText.textContent = "🛡️ Cảnh báo tự động: " + msg;
+      }
+    }
+  }
+
+  // Wrap renderAll so v26 budget/alerts refresh automatically on every change
+  if (typeof window.renderAll === "function") {
+    const _prevRenderAll26 = window.renderAll;
+    window.renderAll = function() {
+      _prevRenderAll26.apply(this, arguments);
+      renderBudgetTab();
+    };
+  }
+
+  renderRulesTab();
+  renderRecurringTab();
+  renderBudgetTab();
+  // Run auto-recurring catch-up shortly after init (safe for cloud sync)
+  setTimeout(() => runRecurringCatchup(false), 600);
 })();
 </script>
 </body>
