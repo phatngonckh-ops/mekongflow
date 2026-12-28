@@ -5091,6 +5091,402 @@ html[data-theme="dark"] body .toast { background: #1e293b !important; color: #f8
   html[data-theme="dark"] body .circuit-path:not(.active) { stroke: rgba(147, 197, 253, .55); }
   @media (max-width: 780px) { .circuit-path:not(.active) { stroke-width: 2.4; } html:not([data-theme="dark"]) .circuit-path:not(.active) { stroke: rgba(30, 69, 214, .4); } }
 </style>
+
+<style id="mf-v20-pro-style">
+  /* ===== v20 DESKTOP-FIRST PRO UPGRADES ===== */
+  .v20-health-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 1.35rem 1.5rem;
+    margin-bottom: 1.35rem;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 1.35rem;
+    align-items: center;
+    box-shadow: 0 10px 28px rgba(15, 23, 42, 0.05);
+  }
+  .v20-score-ring {
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: conic-gradient(var(--cobalt) calc(var(--score, 75) * 1%), rgba(148,163,184,0.2) 0);
+    position: relative;
+    flex-shrink: 0;
+  }
+  .v20-score-ring::before {
+    content: "";
+    position: absolute;
+    inset: 9px;
+    border-radius: 50%;
+    background: var(--surface);
+  }
+  .v20-score-ring strong, .v20-score-ring small {
+    position: relative;
+    z-index: 1;
+    line-height: 1.1;
+  }
+  .v20-score-ring strong { font-size: 1.55rem; color: var(--cobalt); }
+  .v20-score-ring small { font-size: 0.72rem; color: var(--muted); font-weight: 600; }
+  .v20-health-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+    margin-top: 0.75rem;
+  }
+  .v20-hm-pill {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 0.55rem 0.75rem;
+  }
+  .v20-hm-pill small { display: block; font-size: 0.75rem; color: var(--muted); }
+  .v20-hm-pill strong { font-size: 0.95rem; color: var(--ink); }
+
+  /* Quick Toolbar (Wallet Switch + Quick Filters + View Switch + Ctrl+K) */
+  .v20-ledger-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+    padding-bottom: 0.85rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .v20-seg-group {
+    display: inline-flex;
+    align-items: center;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 3px;
+    gap: 3px;
+  }
+  .v20-seg-btn {
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-size: 0.84rem;
+    font-weight: 600;
+    padding: 0.42rem 0.85rem;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    white-space: nowrap;
+  }
+  .v20-seg-btn:hover { color: var(--ink); }
+  .v20-seg-btn.active {
+    background: var(--cobalt);
+    color: #fff !important;
+    box-shadow: 0 3px 10px rgba(30, 69, 214, 0.25);
+  }
+  .v20-quick-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-bottom: 0.85rem;
+  }
+  .v20-chip {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 0.34rem 0.75rem;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .v20-chip:hover, .v20-chip.active {
+    border-color: var(--cobalt);
+    background: var(--cobalt-soft);
+    color: var(--cobalt);
+  }
+  .v20-kbd-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.45rem 0.9rem;
+    border-radius: 999px;
+    border: 1px solid rgba(30, 69, 214, 0.35);
+    background: var(--cobalt-soft);
+    color: var(--cobalt);
+    font-weight: 700;
+    font-size: 0.84rem;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .v20-kbd-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(30, 69, 214, 0.18);
+  }
+  .v20-kbd-btn kbd {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.72rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 1px 5px;
+    color: var(--ink);
+  }
+  .v20-wallet-badge {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 999px;
+    margin-left: 6px;
+    vertical-align: middle;
+  }
+  .v20-wallet-badge.biz { background: rgba(30, 69, 214, 0.12); color: #1e45d6; }
+  .v20-wallet-badge.per { background: rgba(16, 185, 129, 0.14); color: #047857; }
+
+  /* Cashflow Calendar */
+  .v20-cal-wrap { margin-top: 0.75rem; }
+  .v20-cal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.85rem;
+    gap: 0.5rem;
+  }
+  .v20-cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .v20-cal-dow {
+    text-align: center;
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: var(--muted);
+    padding: 0.35rem 0;
+  }
+  .v20-cal-cell {
+    min-height: 78px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 6px 7px;
+    background: var(--surface);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    cursor: pointer;
+    transition: border-color 0.15s ease, transform 0.15s ease, background 0.15s ease;
+  }
+  .v20-cal-cell:hover { border-color: var(--cobalt); transform: translateY(-1px); }
+  .v20-cal-cell.is-empty { opacity: 0.35; cursor: default; pointer-events: none; }
+  .v20-cal-cell.is-today { border: 2px solid var(--cobalt); background: var(--cobalt-soft); }
+  .v20-cal-cell.is-neg { border-color: rgba(225, 29, 72, 0.45); background: rgba(225, 29, 72, 0.05); }
+  .v20-cal-day { font-size: 0.78rem; font-weight: 700; color: var(--ink); }
+  .v20-cal-in { font-size: 0.72rem; font-weight: 700; color: #059669; }
+  .v20-cal-out { font-size: 0.72rem; font-weight: 700; color: #e11d48; }
+  .v20-cal-selected {
+    margin-top: 0.9rem;
+    padding: 0.85rem 1rem;
+    border-radius: 14px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    font-size: 0.88rem;
+  }
+
+  /* What-If Cashflow Simulator */
+  .v20-whatif-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.06);
+  }
+  .v20-whatif-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 1.15rem;
+  }
+  .v20-whatif-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.3rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.76rem;
+    font-weight: 700;
+    background: rgba(16, 185, 129, 0.14);
+    color: #047857;
+  }
+  .v20-whatif-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.35fr;
+    gap: 1.5rem;
+    align-items: start;
+  }
+  .v20-slider-box {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1rem 1.1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .v20-slider-item label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.86rem;
+    font-weight: 600;
+    margin-bottom: 0.35rem;
+    color: var(--ink);
+  }
+  .v20-slider-item input[type="range"] {
+    width: 100%;
+    accent-color: var(--cobalt);
+    cursor: pointer;
+  }
+  .v20-whatif-kpis {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.7rem;
+    margin-bottom: 0.9rem;
+  }
+  .v20-wkpi {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 0.7rem 0.85rem;
+  }
+  .v20-wkpi small { display: block; font-size: 0.74rem; color: var(--muted); }
+  .v20-wkpi strong { font-size: 1.02rem; color: var(--ink); }
+  .v20-wkpi.is-danger strong { color: #e11d48; }
+  .v20-wkpi.is-good strong { color: #059669; }
+  .v20-whatif-chart-wrap {
+    height: 240px;
+    position: relative;
+  }
+
+  /* Ctrl+K Quick-Add Command Palette Modal */
+  .v20-cmd-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    backdrop-filter: blur(6px);
+    z-index: 9999;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding-top: 12vh;
+  }
+  .v20-cmd-overlay.hidden { display: none !important; }
+  .v20-cmd-box {
+    width: min(580px, 92vw);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    box-shadow: 0 24px 60px rgba(15, 23, 42, 0.3);
+    overflow: hidden;
+  }
+  .v20-cmd-input-row {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.95rem 1.15rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .v20-cmd-input-row input {
+    flex: 1;
+    border: none !important;
+    outline: none !important;
+    background: transparent !important;
+    font-size: 1.02rem;
+    color: var(--ink) !important;
+    padding: 0.2rem 0 !important;
+  }
+  .v20-cmd-preview {
+    padding: 0.95rem 1.15rem;
+    font-size: 0.88rem;
+    color: var(--muted);
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .v20-cmd-parsed {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+    padding: 0.65rem 0.85rem;
+    border-radius: 12px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--ink);
+  }
+  .v20-cmd-examples {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 0.25rem;
+  }
+  .v20-cmd-ex {
+    font-size: 0.76rem;
+    padding: 3px 9px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .v20-cmd-ex:hover { border-color: var(--cobalt); color: var(--cobalt); }
+  .v20-cmd-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.7rem 1.15rem;
+    background: var(--bg);
+    border-top: 1px solid var(--border);
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+
+  /* Dark mode harmony for v20 */
+  html[data-theme="dark"] .v20-health-card,
+  html[data-theme="dark"] .v20-whatif-card,
+  html[data-theme="dark"] .v20-cmd-box,
+  html[data-theme="dark"] .v20-cal-cell {
+    background: #111827 !important;
+    border-color: #1f2937 !important;
+    color: #f3f4f6 !important;
+  }
+  html[data-theme="dark"] .v20-hm-pill,
+  html[data-theme="dark"] .v20-slider-box,
+  html[data-theme="dark"] .v20-wkpi,
+  html[data-theme="dark"] .v20-seg-group,
+  html[data-theme="dark"] .v20-cal-selected,
+  html[data-theme="dark"] .v20-cmd-parsed,
+  html[data-theme="dark"] .v20-cmd-foot,
+  html[data-theme="dark"] .v20-cmd-ex {
+    background: #0b1120 !important;
+    border-color: #1f2937 !important;
+    color: #f3f4f6 !important;
+  }
+  html[data-theme="dark"] .v20-score-ring::before { background: #111827; }
+  html[data-theme="dark"] .v20-wallet-badge.biz { background: rgba(79, 124, 255, 0.2); color: #93c5fd; }
+  html[data-theme="dark"] .v20-wallet-badge.per { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; }
+
+  @media (max-width: 900px) {
+    .v20-whatif-grid { grid-template-columns: 1fr; }
+    .v20-health-card { grid-template-columns: 1fr; text-align: center; justify-items: center; }
+    .v20-health-metrics, .v20-whatif-kpis { grid-template-columns: 1fr; }
+    .v20-cal-cell { min-height: 60px; padding: 4px; }
+  }
+</style>
 </head>
 <body>
 
@@ -5207,10 +5603,15 @@ html[data-theme="dark"] body .toast { background: #1e293b !important; color: #f8
             </button>
           </li>
           <li>
-            <span class="mega-link mega-link-muted">
-              <span>Tách ví Kinh doanh / Gia đình</span>
-              <span class="mega-soon">Sắp ra mắt</span>
-            </span>
+            <button type="button" class="mega-link" id="megaWalletSplitBtn">
+              <span>Tách ví Kinh doanh / Cá nhân</span>
+              <span class="mega-soon" style="background:rgba(16,185,129,0.16);color:#047857;">Mới</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="mega-link" id="megaQuickCmdBtn">
+              <span>Nhập siêu tốc (Ctrl + K)</span>
+            </button>
           </li>
           <li>
             <button type="button" class="mega-link" data-mega-page="ledger" data-mega-target="form-chi-tieu">
@@ -5691,6 +6092,29 @@ html[data-theme="dark"] body .toast { background: #1e293b !important; color: #f8
         </div>
       </div>
 
+      <!-- Điểm Sức khỏe Tài chính (Health Score 0-100) -->
+      <div class="v20-health-card" id="v20HealthCard">
+        <div class="v20-score-ring" id="v20ScoreRing" style="--score: 78;">
+          <strong id="v20HealthScore">78</strong>
+          <small>/ 100 điểm</small>
+        </div>
+        <div>
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.5rem;">
+            <div>
+              <p class="eyebrow" style="margin-bottom:0.15rem;">Đánh giá tự động • Cá nhân & Hộ kinh doanh</p>
+              <h3 style="margin:0;">Điểm Sức khỏe Tài chính: <span id="v20HealthLabel" style="color:var(--cobalt);">Tốt</span></h3>
+            </div>
+            <button type="button" class="v20-kbd-btn" id="ovQuickAddBtn">⚡ Nhập siêu tốc <kbd>Ctrl+K</kbd></button>
+          </div>
+          <p class="muted" id="v20HealthAdvice" style="margin:0.4rem 0 0;font-size:0.9rem;">Dòng tiền đang dương. Duy trì thói quen ghi sổ đều đặn để tăng độ chính xác dự báo 30 ngày.</p>
+          <div class="v20-health-metrics">
+            <div class="v20-hm-pill"><small>Tỷ lệ giữ lại (Tiết kiệm)</small><strong id="v20HmSave">0%</strong></div>
+            <div class="v20-hm-pill"><small>Dự phòng ước tính (Runway)</small><strong id="v20HmRunway">0 ngày</strong></div>
+            <div class="v20-hm-pill"><small>Phân tách Ví hiện có</small><strong id="v20HmWallets">KD 0 • CN 0</strong></div>
+          </div>
+        </div>
+      </div>
+
       <div class="grid-3">
         <div class="clean-card clickable tilt-3d kpi-card-3d" data-go="ledger">
           <img src="assets/icons/ico-wallet-coin.png" class="kpi-ico-3d" alt="" />
@@ -5821,6 +6245,13 @@ html[data-theme="dark"] body .toast { background: #1e293b !important; color: #f8
             </select>
           </div>
           <div class="field">
+            <label>Ví nguồn tiền</label>
+            <select id="txWallet">
+              <option value="business">🏪 Ví Kinh doanh</option>
+              <option value="personal">👤 Ví Cá nhân / Gia đình</option>
+            </select>
+          </div>
+          <div class="field">
             <label>Số tiền (VNĐ)</label>
             <input type="number" id="txAmount" min="1000" step="1000" placeholder="900000" required />
           </div>
@@ -5832,6 +6263,27 @@ html[data-theme="dark"] body .toast { background: #1e293b !important; color: #f8
       </div>
 
       <div class="clean-card" style="margin-top:1.5rem;">
+        <div class="v20-ledger-bar">
+          <div class="v20-seg-group" id="v20WalletTabs" role="tablist" aria-label="Chọn ví">
+            <button type="button" class="v20-seg-btn active" data-wallet="all">Tất cả ví</button>
+            <button type="button" class="v20-seg-btn" data-wallet="business">🏪 Kinh doanh</button>
+            <button type="button" class="v20-seg-btn" data-wallet="personal">👤 Cá nhân</button>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.5rem;">
+            <button type="button" class="v20-kbd-btn" id="ledgerQuickAddBtn">⚡ Nhập nhanh <kbd>Ctrl+K</kbd></button>
+            <div class="v20-seg-group" id="v20ViewTabs" role="tablist" aria-label="Chế độ xem">
+              <button type="button" class="v20-seg-btn active" data-view="table">📋 Bảng chi tiết</button>
+              <button type="button" class="v20-seg-btn" data-view="calendar">📅 Lịch dòng tiền</button>
+            </div>
+          </div>
+        </div>
+        <div class="v20-quick-chips" id="v20QuickChips">
+          <button type="button" class="v20-chip active" data-qchip="all">Tất cả thời gian</button>
+          <button type="button" class="v20-chip" data-qchip="today">Hôm nay</button>
+          <button type="button" class="v20-chip" data-qchip="7d">7 ngày qua</button>
+          <button type="button" class="v20-chip" data-qchip="month">Tháng này</button>
+          <button type="button" class="v20-chip" data-qchip="big">Khoản lớn ≥ 500k</button>
+        </div>
         <div class="filter-bar">
           <input type="text" id="searchInput" placeholder="🔍 Tìm theo mô tả hoặc danh mục..." />
           <select id="filterType">
@@ -5858,6 +6310,16 @@ html[data-theme="dark"] body .toast { background: #1e293b !important; color: #f8
             <tbody id="txTableBody"></tbody>
           </table>
           <p id="emptyState" class="empty-state hidden">Chưa có khoản thu/chi nào phù hợp.</p>
+        </div>
+
+        <div id="v20CalendarView" class="v20-cal-wrap hidden">
+          <div class="v20-cal-head">
+            <button type="button" class="btn-outline" id="v20CalPrev">← Tháng trước</button>
+            <strong id="v20CalTitle" style="font-size:1.05rem;">Tháng 12 / 2026</strong>
+            <button type="button" class="btn-outline" id="v20CalNext">Tháng sau →</button>
+          </div>
+          <div class="v20-cal-grid" id="v20CalGrid"></div>
+          <div class="v20-cal-selected" id="v20CalDetail">Bấm vào một ngày trên lịch để xem chi tiết các khoản thu/chi trong ngày đó.</div>
         </div>
       </div>
     </div>
@@ -5971,6 +6433,52 @@ html[data-theme="dark"] body .toast { background: #1e293b !important; color: #f8
                 <small>Bảo mật dữ liệu</small>
                 <strong>Lưu cục bộ 100%</strong>
               </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Phòng giả lập kịch bản "Nếu – Thì" (What-If Simulator — Tối ưu màn hình máy tính) -->
+      <div class="v20-whatif-card" id="v20WhatIfCard">
+        <div class="v20-whatif-head">
+          <div>
+            <p class="eyebrow" style="margin-bottom:0.2rem;">Khác biệt độc quyền trên máy tính • Tương tác thời gian thực</p>
+            <h2 class="serif-title serif-sm" style="margin:0;">Phòng giả lập kịch bản <em>"Nếu – Thì"</em> (What-If Simulator)</h2>
+          </div>
+          <span class="v20-whatif-badge">● Đang mở dùng thử trực tiếp</span>
+        </div>
+
+        <div class="v20-whatif-grid">
+          <div class="v20-slider-box">
+            <div class="v20-slider-item">
+              <label><span>Biến động Thu nhập / Doanh thu</span><strong id="wiRevVal" style="color:var(--cobalt);">0%</strong></label>
+              <input type="range" id="wiRevSlider" min="-50" max="100" step="5" value="0" />
+            </div>
+            <div class="v20-slider-item">
+              <label><span>Biến động Chi phí / Nhập hàng</span><strong id="wiCostVal" style="color:#e11d48;">0%</strong></label>
+              <input type="range" id="wiCostSlider" min="-50" max="100" step="5" value="0" />
+            </div>
+            <div class="v20-slider-item">
+              <label><span>Khoản chi đột xuất (Mua sắm / Nhập hàng lớn)</span><strong id="wiShockVal">0đ</strong></label>
+              <input type="range" id="wiShockSlider" min="0" max="50" step="1" value="0" />
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:0.45rem;">
+              <button type="button" class="v20-chip" data-wi-preset="buy">💻 Mua laptop 15tr</button>
+              <button type="button" class="v20-chip" data-wi-preset="slow">🌧️ Doanh thu giảm 30%</button>
+              <button type="button" class="v20-chip" data-wi-preset="save">✂️ Tiết kiệm chi 25%</button>
+              <button type="button" class="v20-chip" data-wi-preset="reset">↺ Đặt lại</button>
+            </div>
+            <p class="muted" id="wiVerdict" style="margin:0;font-size:0.86rem;line-height:1.5;"></p>
+          </div>
+
+          <div>
+            <div class="v20-whatif-kpis">
+              <div class="v20-wkpi" id="wiKpiBalBox"><small>Số dư sau 4 tuần (Giả lập)</small><strong id="wiKpiBal">0đ</strong></div>
+              <div class="v20-wkpi" id="wiKpiDiffBox"><small>Chênh lệch so với hiện tại</small><strong id="wiKpiDiff">0đ</strong></div>
+              <div class="v20-wkpi" id="wiKpiRunwayBox"><small>Sức trụ dòng tiền (Runway)</small><strong id="wiKpiRunway">An toàn</strong></div>
+            </div>
+            <div class="v20-whatif-chart-wrap">
+              <canvas id="whatIfChart"></canvas>
             </div>
           </div>
         </div>
@@ -7557,6 +8065,505 @@ goToPage(location.hash.slice(1));
   };
   new ResizeObserver(draw).observe(stage);
   window.addEventListener("load", draw);
+})();
+</script>
+
+<!-- Modal Nhập siêu tốc Ctrl + K -->
+<div id="v20CmdOverlay" class="v20-cmd-overlay hidden" role="dialog" aria-modal="true" aria-label="Nhập siêu tốc MekongFlow">
+  <div class="v20-cmd-box">
+    <div class="v20-cmd-input-row">
+      <span style="font-size:1.2rem;">⚡</span>
+      <input type="text" id="v20CmdInput" placeholder="Gõ tự nhiên: chi 45k cafe highland  hoặc  thu 3tr2 lương..." autocomplete="off" />
+      <button type="button" class="btn-cobalt" id="v20CmdSubmit" style="padding:0.45rem 0.9rem;font-size:0.84rem;">Thêm (Enter)</button>
+    </div>
+    <div class="v20-cmd-preview">
+      <div class="v20-cmd-parsed" id="v20CmdParsed">
+        <span>Nhập câu lệnh ngắn gồm <strong>thu/chi + số tiền (k, tr) + mô tả</strong> để tự động tách dữ liệu.</span>
+      </div>
+      <div class="v20-cmd-examples">
+        <span style="font-size:0.76rem;color:var(--muted);align-self:center;">Thử nhanh:</span>
+        <button type="button" class="v20-cmd-ex" data-ex="chi 45k cafe highland">chi 45k cafe highland</button>
+        <button type="button" class="v20-cmd-ex" data-ex="thu 2tr5 bán hàng sáng">thu 2tr5 bán hàng sáng</button>
+        <button type="button" class="v20-cmd-ex" data-ex="chi 1.5tr tiền nhà tháng này">chi 1.5tr tiền nhà tháng này</button>
+        <button type="button" class="v20-cmd-ex" data-ex="chi 320k đổ xăng và grab">chi 320k đổ xăng và grab</button>
+      </div>
+    </div>
+    <div class="v20-cmd-foot">
+      <span>Phím tắt: <strong>Ctrl + K</strong> mở nhanh • <strong>Enter</strong> lưu • <strong>Esc</strong> đóng</span>
+      <button type="button" id="v20CmdClose" style="border:none;background:none;color:var(--muted);cursor:pointer;font-weight:600;">Đóng ✕</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  const WALLET_KEY = "mf_wallet_map_v20";
+  const getWalletMap = () => {
+    try { return JSON.parse(localStorage.getItem(WALLET_KEY) || "{}"); } catch { return {}; }
+  };
+  const saveWalletMap = (m) => localStorage.setItem(WALLET_KEY, JSON.stringify(m));
+
+  const inferWallet = (tx) => {
+    const map = getWalletMap();
+    if (map[tx.id]) return map[tx.id];
+    const txt = ((tx.desc || "") + " " + (tx.cat || "")).toLowerCase();
+    if (/nhập hàng|bán hàng|tạp hóa|doanh thu|khách|cửa hàng|sỉ|lẻ|mặt bằng/.test(txt)) return "business";
+    if (/cafe|cà phê|ăn|grab|be|xăng|lương|học phí|netflix|mua sắm|gia đình|cá nhân/.test(txt)) return "personal";
+    return "business";
+  };
+
+  let activeWallet = "all";
+  let activeQuickChip = "all";
+  let activeLedgerView = "table";
+  let calDate = new Date();
+  let whatIfChart = null;
+
+  const txFormEl = document.getElementById("txForm");
+  if (txFormEl) {
+    txFormEl.addEventListener("submit", () => {
+      const chosenW = document.getElementById("txWallet")?.value || "business";
+      setTimeout(() => {
+        if (Array.isArray(danhSach) && danhSach.length) {
+          const latest = danhSach.reduce((a, b) => (b.id > a.id ? b : a), danhSach[0]);
+          const map = getWalletMap();
+          map[latest.id] = chosenW;
+          saveWalletMap(map);
+          applyV20Decorations();
+        }
+      }, 30);
+    });
+  }
+
+  function parseNaturalCommand(raw) {
+    const s = String(raw || "").trim();
+    if (!s) return null;
+    const low = s.toLowerCase();
+
+    let type = "chi";
+    if (/^(thu|\+|nhận|lương|bán)\b/.test(low) || /\b(thu nhập|doanh thu|bán hàng|lương|thưởng)\b/.test(low)) {
+      type = "thu";
+    }
+    if (/^(chi|-|mua|trả|đóng|nạp)\b/.test(low)) {
+      type = "chi";
+    }
+
+    let amount = 0;
+    let amtMatch = null;
+    const mTrSplit = low.match(/(\d+)\s*tr\s*(\d+)/);
+    const mTrDec = low.match(/(\d+(?:[.,]\d+)?)\s*(?:tr|triệu|trieu)\b/);
+    const mK = low.match(/(\d+(?:[.,]\d+)?)\s*(?:k|nghìn|nghin|ngàn|ngan)\b/);
+    const mNum = low.match(/\b(\d{4,10})\b/);
+
+    if (mTrSplit) {
+      amtMatch = mTrSplit[0];
+      const dec = mTrSplit[2].length === 1 ? Number(mTrSplit[2]) * 100000 : Number(mTrSplit[2]) * (1000000 / Math.pow(10, mTrSplit[2].length));
+      amount = Number(mTrSplit[1]) * 1000000 + dec;
+    } else if (mTrDec) {
+      amtMatch = mTrDec[0];
+      amount = Math.round(parseFloat(mTrDec[1].replace(",", ".")) * 1000000);
+    } else if (mK) {
+      amtMatch = mK[0];
+      amount = Math.round(parseFloat(mK[1].replace(",", ".")) * 1000);
+    } else if (mNum) {
+      amtMatch = mNum[0];
+      amount = Number(mNum[1]);
+    }
+
+    if (!amount || amount < 1000) return null;
+
+    let desc = s;
+    if (amtMatch) {
+      const escapedAmt = amtMatch.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      desc = desc.replace(new RegExp(escapedAmt, "i"), "");
+    }
+    desc = desc.replace(/^(chi|thu|\+|-)\s+/i, "").replace(/\s+/g, " ").trim();
+    if (!desc) desc = type === "thu" ? "Khoản thu nhanh" : "Khoản chi nhanh";
+    desc = desc.charAt(0).toUpperCase() + desc.slice(1);
+
+    let cat = "Khác";
+    if (type === "thu" && /bán|hàng|doanh thu|khách|tiệm/.test(low)) cat = "Bán hàng";
+    else if (/nhập|sỉ|nguyên liệu|hàng hóa/.test(low)) cat = "Nhập hàng";
+    else if (/nhà|trọ|mặt bằng|thuê/.test(low)) cat = "Tiền nhà";
+    else if (/điện|nước|net|wifi|internet|evn/.test(low)) cat = "Điện nước";
+    else if (type === "thu") cat = "Bán hàng";
+
+    let wallet = /nhập|bán|khách|cửa hàng|tạp hóa|mặt bằng|sỉ/.test(low) ? "business" : "personal";
+    return { type, amount, desc, cat, wallet, date: today() };
+  }
+
+  const cmdOverlay = document.getElementById("v20CmdOverlay");
+  const cmdInput = document.getElementById("v20CmdInput");
+  const cmdParsed = document.getElementById("v20CmdParsed");
+
+  function openCmdModal() {
+    if (!cmdOverlay) return;
+    cmdOverlay.classList.remove("hidden");
+    cmdInput.value = "";
+    renderCmdPreview();
+    setTimeout(() => cmdInput.focus(), 40);
+  }
+  function closeCmdModal() {
+    if (!cmdOverlay) return;
+    cmdOverlay.classList.add("hidden");
+  }
+  function renderCmdPreview() {
+    const p = parseNaturalCommand(cmdInput?.value);
+    if (!p) {
+      cmdParsed.innerHTML = '<span>Nhập câu lệnh ngắn gồm <strong>thu/chi + số tiền (k, tr) + mô tả</strong> để tự động tách dữ liệu.</span>';
+      return;
+    }
+    const badgeType = p.type === "thu"
+      ? '<span style="background:rgba(16,185,129,0.16);color:#047857;padding:2px 8px;border-radius:999px;font-weight:700;">+ THU</span>'
+      : '<span style="background:rgba(225,29,72,0.14);color:#be123c;padding:2px 8px;border-radius:999px;font-weight:700;">- CHI</span>';
+    const wLbl = p.wallet === "business" ? "🏪 Ví Kinh doanh" : "👤 Ví Cá nhân";
+    cmdParsed.innerHTML = `${badgeType} <strong>${formatVND(p.amount)}</strong> • <span>${esc(p.desc)}</span> • <small>${esc(p.cat)}</small> • <small>${wLbl}</small>`;
+  }
+  function submitCmd() {
+    const p = parseNaturalCommand(cmdInput?.value);
+    if (!p) { showToast("Hãy nhập kèm số tiền (ví dụ: chi 45k cafe)"); return; }
+    const newId = Date.now();
+    danhSach.push({ id: newId, date: p.date, desc: p.desc, type: p.type, cat: p.cat, amount: p.amount });
+    const map = getWalletMap();
+    map[newId] = p.wallet;
+    saveWalletMap(map);
+    save();
+    renderAll();
+    closeCmdModal();
+    showToast(`⚡ Đã ghi nhanh: ${p.type === "thu" ? "+" : "-"}${formatVND(p.amount)} (${p.desc})`);
+  }
+
+  document.addEventListener("keydown", (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+      e.preventDefault();
+      if (cmdOverlay?.classList.contains("hidden")) openCmdModal();
+      else closeCmdModal();
+    } else if (e.key === "Escape" && cmdOverlay && !cmdOverlay.classList.contains("hidden")) {
+      closeCmdModal();
+    }
+  });
+  cmdInput?.addEventListener("input", renderCmdPreview);
+  cmdInput?.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); submitCmd(); } });
+  document.getElementById("v20CmdSubmit")?.addEventListener("click", submitCmd);
+  document.getElementById("v20CmdClose")?.addEventListener("click", closeCmdModal);
+  cmdOverlay?.addEventListener("click", (e) => { if (e.target === cmdOverlay) closeCmdModal(); });
+  document.querySelectorAll(".v20-cmd-ex").forEach((b) => {
+    b.addEventListener("click", () => { cmdInput.value = b.dataset.ex; renderCmdPreview(); cmdInput.focus(); });
+  });
+  document.getElementById("ovQuickAddBtn")?.addEventListener("click", openCmdModal);
+  document.getElementById("ledgerQuickAddBtn")?.addEventListener("click", openCmdModal);
+  document.getElementById("megaQuickCmdBtn")?.addEventListener("click", () => {
+    document.getElementById("megaBackdrop")?.click();
+    openCmdModal();
+  });
+  document.getElementById("megaWalletSplitBtn")?.addEventListener("click", () => {
+    document.getElementById("megaBackdrop")?.click();
+    goToPage("ledger");
+    showToast("Đã mở chế độ Tách ví Kinh doanh / Cá nhân");
+  });
+
+  function renderHealthScore() {
+    let totalIn = 0, totalOut = 0, bizCount = 0, perCount = 0;
+    const daysSet = new Set();
+    danhSach.forEach((tx) => {
+      if (tx.type === "thu") totalIn += tx.amount; else totalOut += tx.amount;
+      if (inferWallet(tx) === "business") bizCount++; else perCount++;
+      if (tx.date) daysSet.add(tx.date);
+    });
+    const balance = totalIn - totalOut;
+    const saveRate = totalIn > 0 ? Math.max(0, Math.min(100, (balance / totalIn) * 100)) : 0;
+    const avgDailyOut = daysSet.size > 0 ? (totalOut / Math.max(1, daysSet.size)) : 0;
+    const runwayDays = avgDailyOut > 0 && balance > 0 ? Math.min(365, Math.round(balance / avgDailyOut)) : (balance > 0 ? 90 : 0);
+
+    let score = 30;
+    score += Math.min(35, Math.round(saveRate * 0.6));
+    score += Math.min(20, Math.round(Math.min(runwayDays, 60) / 3));
+    score += Math.min(15, Math.min(danhSach.length, 15));
+    score = Math.max(10, Math.min(100, score));
+
+    const ring = document.getElementById("v20ScoreRing");
+    if (ring) ring.style.setProperty("--score", score);
+    const scEl = document.getElementById("v20HealthScore");
+    if (scEl) scEl.textContent = score;
+    const lbEl = document.getElementById("v20HealthLabel");
+    if (lbEl) {
+      lbEl.textContent = score >= 80 ? "Rất khỏe mạnh" : score >= 60 ? "Ổn định" : score >= 40 ? "Cần theo dõi" : "Cảnh báo thanh khoản";
+      lbEl.style.color = score >= 80 ? "#059669" : score >= 60 ? "var(--cobalt)" : score >= 40 ? "#d97706" : "#e11d48";
+    }
+    const advEl = document.getElementById("v20HealthAdvice");
+    if (advEl) {
+      advEl.textContent = balance < 0
+        ? "Chi tiêu đang vượt thu nhập. Nên dùng Phòng giả lập 'Nếu – Thì' ở tab Dự báo để cân đối lại khoản chi."
+        : saveRate >= 25
+        ? `Biên độ giữ lại đạt ${saveRate.toFixed(1)}%. Bạn có thể trích một phần sang Quỹ dự phòng hoặc kế hoạch mở rộng.`
+        : "Dòng tiền dương nhưng biên độ dự phòng còn mỏng. Thử kiểm soát nhóm chi lớn nhất trong tab Thống kê.";
+    }
+    const hmSave = document.getElementById("v20HmSave");
+    if (hmSave) hmSave.textContent = saveRate.toFixed(1) + "%";
+    const hmRun = document.getElementById("v20HmRunway");
+    if (hmRun) hmRun.textContent = runwayDays >= 365 ? "Trên 1 năm" : (runwayDays + " ngày");
+    const hmWal = document.getElementById("v20HmWallets");
+    if (hmWal) hmWal.textContent = `KD ${bizCount} • CN ${perCount}`;
+  }
+
+  function getFilteredByV20(list) {
+    const nowStr = today();
+    const nowMs = new Date(nowStr).getTime();
+    return list.filter((tx) => {
+      if (activeWallet !== "all" && inferWallet(tx) !== activeWallet) return false;
+      if (activeQuickChip === "today" && tx.date !== nowStr) return false;
+      if (activeQuickChip === "7d") {
+        const diff = (nowMs - new Date(tx.date).getTime()) / 86400000;
+        if (diff < 0 || diff > 7) return false;
+      }
+      if (activeQuickChip === "month" && !tx.date.startsWith(nowStr.slice(0, 7))) return false;
+      if (activeQuickChip === "big" && tx.amount < 500000) return false;
+      return true;
+    });
+  }
+
+  function applyV20Decorations() {
+    const tbody = document.getElementById("txTableBody");
+    if (tbody) {
+      const allowedIds = new Set(getFilteredByV20(danhSach).map((i) => String(i.id)));
+      const mapById = Object.fromEntries(danhSach.map((i) => [String(i.id), i]));
+      let visibleCount = 0;
+      tbody.querySelectorAll("tr").forEach((tr) => {
+        const delBtn = tr.querySelector("[data-del], [data-edit]");
+        const idStr = delBtn ? (delBtn.getAttribute("data-del") || delBtn.getAttribute("data-edit")) : null;
+        if (idStr && mapById[idStr]) {
+          const show = allowedIds.has(idStr);
+          tr.style.display = show ? "" : "none";
+          if (show) visibleCount++;
+          const descCell = tr.children[1];
+          if (descCell && !descCell.querySelector(".v20-wallet-badge")) {
+            const w = inferWallet(mapById[idStr]);
+            const sp = document.createElement("span");
+            sp.className = "v20-wallet-badge " + (w === "business" ? "biz" : "per");
+            sp.textContent = w === "business" ? "Kinh doanh" : "Cá nhân";
+            descCell.appendChild(sp);
+          }
+        }
+      });
+      const emptyEl = document.getElementById("emptyState");
+      if (emptyEl && activeLedgerView === "table") {
+        emptyEl.classList.toggle("hidden", visibleCount > 0);
+      }
+    }
+    renderHealthScore();
+    if (activeLedgerView === "calendar") renderCalendar();
+    renderWhatIfSimulator();
+  }
+
+  function renderCalendar() {
+    const grid = document.getElementById("v20CalGrid");
+    const title = document.getElementById("v20CalTitle");
+    if (!grid || !title) return;
+    const y = calDate.getFullYear(), m = calDate.getMonth();
+    const ym = `${y}-${String(m + 1).padStart(2, "0")}`;
+    title.textContent = `Tháng ${m + 1} / ${y}`;
+
+    const byDay = {};
+    getFilteredByV20(danhSach).forEach((tx) => {
+      if (!tx.date.startsWith(ym)) return;
+      byDay[tx.date] = byDay[tx.date] || { thu: 0, chi: 0, items: [] };
+      byDay[tx.date][tx.type] += tx.amount;
+      byDay[tx.date].items.push(tx);
+    });
+
+    const dows = ["T2", "T3", "T4", "T5", "T6", "T7", "CN"];
+    let htmlStr = dows.map((d) => `<div class="v20-cal-dow">${d}</div>`).join("");
+    const firstDow = (new Date(y, m, 1).getDay() + 6) % 7;
+    const daysInMonth = new Date(y, m + 1, 0).getDate();
+    const todayStr = today();
+
+    for (let i = 0; i < firstDow; i++) htmlStr += '<div class="v20-cal-cell is-empty"></div>';
+    for (let d = 1; d <= daysInMonth; d++) {
+      const ds = `${ym}-${String(d).padStart(2, "0")}`;
+      const info = byDay[ds];
+      const net = info ? (info.thu - info.chi) : 0;
+      const cls = ["v20-cal-cell", ds === todayStr ? "is-today" : "", info && net < 0 ? "is-neg" : ""].filter(Boolean).join(" ");
+      const fmtShort = (n) => n >= 1e6 ? (n / 1e6).toFixed(1) + "tr" : Math.round(n / 1000) + "k";
+      htmlStr += `<div class="${cls}" data-cal-date="${ds}">
+        <span class="v20-cal-day">${d}</span>
+        <div>
+          ${info?.thu ? `<div class="v20-cal-in">+${fmtShort(info.thu)}</div>` : ""}
+          ${info?.chi ? `<div class="v20-cal-out">-${fmtShort(info.chi)}</div>` : ""}
+        </div>
+      </div>`;
+    }
+    grid.innerHTML = htmlStr;
+
+    grid.querySelectorAll("[data-cal-date]").forEach((cell) => {
+      cell.addEventListener("click", () => {
+        const ds = cell.dataset.calDate;
+        const info = byDay[ds];
+        const det = document.getElementById("v20CalDetail");
+        if (!info || !info.items.length) {
+          det.innerHTML = `<strong>Ngày ${ds}:</strong> Chưa có khoản thu/chi nào.`;
+        } else {
+          const listHtml = info.items.map((tx) =>
+            `<div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px dashed var(--border);">
+              <span>${esc(tx.desc)} <small class="muted">(${esc(tx.cat)})</small></span>
+              <strong style="color:${tx.type === "thu" ? "#059669" : "#e11d48"};">${tx.type === "thu" ? "+" : "-"}${formatVND(tx.amount)}</strong>
+            </div>`
+          ).join("");
+          det.innerHTML = `<div style="margin-bottom:6px;"><strong>Ngày ${ds}</strong> — Thu: <span style="color:#059669;">+${formatVND(info.thu)}</span> • Chi: <span style="color:#e11d48;">-${formatVND(info.chi)}</span></div>${listHtml}`;
+        }
+      });
+    });
+  }
+
+  document.getElementById("v20CalPrev")?.addEventListener("click", () => { calDate.setMonth(calDate.getMonth() - 1); renderCalendar(); });
+  document.getElementById("v20CalNext")?.addEventListener("click", () => { calDate.setMonth(calDate.getMonth() + 1); renderCalendar(); });
+
+  document.querySelectorAll("#v20WalletTabs .v20-seg-btn").forEach((b) => {
+    b.addEventListener("click", () => {
+      activeWallet = b.dataset.wallet;
+      document.querySelectorAll("#v20WalletTabs .v20-seg-btn").forEach((x) => x.classList.toggle("active", x === b));
+      applyV20Decorations();
+    });
+  });
+
+  document.querySelectorAll("#v20QuickChips .v20-chip").forEach((b) => {
+    b.addEventListener("click", () => {
+      activeQuickChip = b.dataset.qchip;
+      document.querySelectorAll("#v20QuickChips .v20-chip").forEach((x) => x.classList.toggle("active", x === b));
+      applyV20Decorations();
+    });
+  });
+
+  document.querySelectorAll("#v20ViewTabs .v20-seg-btn").forEach((b) => {
+    b.addEventListener("click", () => {
+      activeLedgerView = b.dataset.view;
+      document.querySelectorAll("#v20ViewTabs .v20-seg-btn").forEach((x) => x.classList.toggle("active", x === b));
+      const tblWrap = document.querySelector("#page-ledger .table-wrap");
+      const calWrap = document.getElementById("v20CalendarView");
+      if (tblWrap) tblWrap.classList.toggle("hidden", activeLedgerView !== "table");
+      if (calWrap) calWrap.classList.toggle("hidden", activeLedgerView !== "calendar");
+      if (activeLedgerView === "calendar") renderCalendar();
+    });
+  });
+
+  function renderWhatIfSimulator() {
+    const revEl = document.getElementById("wiRevSlider");
+    const costEl = document.getElementById("wiCostSlider");
+    const shockEl = document.getElementById("wiShockSlider");
+    if (!revEl || !costEl || !shockEl) return;
+
+    const revPct = Number(revEl.value);
+    const costPct = Number(costEl.value);
+    const shockMil = Number(shockEl.value);
+    const shockVnd = shockMil * 1e6;
+
+    document.getElementById("wiRevVal").textContent = (revPct > 0 ? "+" : "") + revPct + "%";
+    document.getElementById("wiCostVal").textContent = (costPct > 0 ? "+" : "") + costPct + "%";
+    document.getElementById("wiShockVal").textContent = shockMil === 0 ? "0đ" : formatVND(shockVnd);
+
+    let totalIn = 0, totalOut = 0;
+    const daysSet = new Set();
+    danhSach.forEach((tx) => {
+      if (tx.type === "thu") totalIn += tx.amount; else totalOut += tx.amount;
+      if (tx.date) daysSet.add(tx.date);
+    });
+    const spanDays = Math.max(1, daysSet.size);
+    const baseBal = totalIn - totalOut;
+    const dailyIn = totalIn / spanDays;
+    const dailyOut = totalOut / spanDays;
+
+    const baseWeeks = [1, 2, 3, 4].map((w) => baseBal + (dailyIn - dailyOut) * 7 * w);
+    const simDailyIn = dailyIn * (1 + revPct / 100);
+    const simDailyOut = dailyOut * (1 + costPct / 100);
+    const simWeeks = [1, 2, 3, 4].map((w) => baseBal - shockVnd + (simDailyIn - simDailyOut) * 7 * w);
+
+    const endSim = simWeeks[3];
+    const diffEnd = endSim - baseWeeks[3];
+    const firstNeg = simWeeks.findIndex((v) => v < 0);
+
+    const kpiBal = document.getElementById("wiKpiBal");
+    const kpiBalBox = document.getElementById("wiKpiBalBox");
+    kpiBal.textContent = (endSim >= 0 ? "+" : "") + formatVND(Math.round(endSim));
+    kpiBalBox.classList.toggle("is-danger", endSim < 0);
+    kpiBalBox.classList.toggle("is-good", endSim >= 0);
+
+    const kpiDiff = document.getElementById("wiKpiDiff");
+    const kpiDiffBox = document.getElementById("wiKpiDiffBox");
+    kpiDiff.textContent = (diffEnd >= 0 ? "+" : "") + formatVND(Math.round(diffEnd));
+    kpiDiffBox.classList.toggle("is-danger", diffEnd < 0);
+    kpiDiffBox.classList.toggle("is-good", diffEnd > 0);
+
+    const kpiRun = document.getElementById("wiKpiRunway");
+    const kpiRunBox = document.getElementById("wiKpiRunwayBox");
+    if (firstNeg >= 0) {
+      kpiRun.textContent = `Thiếu ở Tuần ${firstNeg + 1}`;
+      kpiRunBox.classList.add("is-danger");
+      kpiRunBox.classList.remove("is-good");
+    } else {
+      kpiRun.textContent = "An toàn 4 tuần ✓";
+      kpiRunBox.classList.remove("is-danger");
+      kpiRunBox.classList.add("is-good");
+    }
+
+    document.getElementById("wiVerdict").textContent = firstNeg >= 0
+      ? `⚠️ Cảnh báo: Kịch bản này làm dòng tiền âm khoảng ${formatVND(Math.round(-simWeeks[firstNeg]))} ngay từ Tuần ${firstNeg + 1}. Nên chia nhỏ khoản chi hoặc giảm chi phí vận hành.`
+      : `✅ Khả thi: Số dư cuối Tuần 4 ước đạt ${formatVND(Math.round(endSim))}. Kịch bản nằm trong ngưỡng chịu đựng an toàn của dòng tiền hiện tại.`;
+
+    const canvas = document.getElementById("whatIfChart");
+    if (!canvas || typeof Chart === "undefined") return;
+    if (whatIfChart) whatIfChart.destroy();
+    whatIfChart = new Chart(canvas, {
+      type: "line",
+      data: {
+        labels: ["Tuần 1", "Tuần 2", "Tuần 3", "Tuần 4"],
+        datasets: [
+          {
+            label: "Kịch bản hiện tại (triệu đ)",
+            data: baseWeeks.map((v) => +(v / 1e6).toFixed(2)),
+            borderColor: "#94a3b8",
+            borderDash: [6, 5],
+            backgroundColor: "transparent",
+            tension: 0.35,
+            pointRadius: 3
+          },
+          {
+            label: "Kịch bản giả lập (triệu đ)",
+            data: simWeeks.map((v) => +(v / 1e6).toFixed(2)),
+            borderColor: firstNeg >= 0 ? "#e11d48" : "#1e45d6",
+            backgroundColor: firstNeg >= 0 ? "rgba(225,29,72,0.12)" : "rgba(30,69,214,0.14)",
+            fill: true,
+            tension: 0.35,
+            pointRadius: 5
+          }
+        ]
+      },
+      options: { responsive: true, maintainAspectRatio: false }
+    });
+  }
+
+  ["wiRevSlider", "wiCostSlider", "wiShockSlider"].forEach((id) => {
+    document.getElementById(id)?.addEventListener("input", renderWhatIfSimulator);
+  });
+  document.querySelectorAll("[data-wi-preset]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const r = document.getElementById("wiRevSlider");
+      const c = document.getElementById("wiCostSlider");
+      const s = document.getElementById("wiShockSlider");
+      const p = btn.dataset.wiPreset;
+      if (p === "buy") { r.value = 0; c.value = 0; s.value = 15; }
+      else if (p === "slow") { r.value = -30; c.value = 0; s.value = 0; }
+      else if (p === "save") { r.value = 0; c.value = -25; s.value = 0; }
+      else { r.value = 0; c.value = 0; s.value = 0; }
+      renderWhatIfSimulator();
+    });
+  });
+
+  if (typeof window.renderAll === "function") {
+    const _origRenderAll = window.renderAll;
+    window.renderAll = function() {
+      _origRenderAll.apply(this, arguments);
+      applyV20Decorations();
+    };
+  }
+  applyV20Decorations();
 })();
 </script>
 </body>
