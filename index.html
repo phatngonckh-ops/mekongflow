@@ -5678,6 +5678,236 @@ html[data-theme="dark"] body .toast { background: #1e293b !important; color: #f8
     .v21-decomp-bar, .v21-bs-grid { grid-template-columns: 1fr; }
   }
 </style>
+
+<style id="mf-v22-anim-style">
+  /* =========================================================
+     v22 ANIMATION PACK (Logo 12333 + Holo 3D Coins + Mascot Coin-Dance)
+     Zero layout shift — preserves 100% existing format
+     ========================================================= */
+
+  /* --- 1. LOGO MOTION 12333 (Kinetic Dot Hop + Elastic Letter Bounce) --- */
+  .logo-text-3d {
+    position: relative !important;
+    padding-right: 18px !important;
+  }
+  .logo-text-3d .mf-dot-12333 {
+    position: absolute;
+    left: 0;
+    bottom: 8px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #4f7cff 0%, #7c3aed 55%, #06b6d4 100%);
+    box-shadow: 0 0 12px rgba(79, 124, 255, 0.75), 0 0 4px rgba(124, 58, 237, 0.6);
+    pointer-events: none;
+    z-index: 8;
+    will-change: transform;
+    transition: opacity 0.25s ease;
+  }
+  .logo-text-3d .l3d.mf-pop {
+    animation: mfLetterPop12333 0.44s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @keyframes mfLetterPop12333 {
+    0%   { transform: translateY(0) scale(1, 1); }
+    30%  { transform: translateY(2px) scale(1.16, 0.84); }
+    62%  { transform: translateY(-6px) scale(0.92, 1.12); }
+    85%  { transform: translateY(1px) scale(1.04, 0.96); }
+    100% { transform: translateY(0) scale(1, 1); }
+  }
+  .logo-mark svg {
+    animation: mfLogoMarkPulse 3.6s ease-in-out infinite;
+  }
+  @keyframes mfLogoMarkPulse {
+    0%, 100% { transform: scale(1) rotate(0deg); }
+    50%      { transform: scale(1.06) rotate(3deg); }
+  }
+
+  /* --- 2. HOLOGRAPHIC 3D FLOATING COINS (videoframe_2887.png style) --- */
+  .hero-editorial {
+    position: relative;
+    overflow: hidden;
+  }
+  .mf-holo-coins-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+    perspective: 950px;
+  }
+  .mf-holo-coin {
+    position: absolute;
+    width: var(--sz, 64px);
+    height: var(--sz, 64px);
+    border-radius: 50%;
+    transform-style: preserve-3d;
+    will-change: transform;
+    animation: mfHoloFloat var(--dur, 7s) ease-in-out var(--delay, 0s) infinite;
+    opacity: 0.92;
+  }
+  .mf-holo-coin-face {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle at 30% 28%, #2a3347 0%, #0f172a 62%, #050814 100%);
+    border: 2.5px solid transparent;
+    background-clip: padding-box;
+    box-shadow:
+      0 14px 30px rgba(15, 23, 42, 0.35),
+      inset 0 0 14px rgba(99, 102, 241, 0.35),
+      inset 0 2px 3px rgba(255, 255, 255, 0.25);
+    animation: mfHoloSpin var(--spin, 9s) linear var(--delay, 0s) infinite;
+  }
+  /* Iridescent holographic metallic rim */
+  .mf-holo-coin-face::before {
+    content: "";
+    position: absolute;
+    inset: -3px;
+    border-radius: 50%;
+    background: conic-gradient(
+      from 0deg,
+      #38bdf8, #818cf8, #f472b6, #fbbf24, #34d399, #38bdf8
+    );
+    z-index: -1;
+    filter: blur(0.4px);
+  }
+  .mf-holo-coin-face::after {
+    content: "";
+    position: absolute;
+    inset: 4px;
+    border-radius: 50%;
+    border: 1px dashed rgba(255, 255, 255, 0.22);
+    pointer-events: none;
+  }
+  .mf-holo-coin-sym {
+    font-family: "Fredoka", "Nunito", sans-serif;
+    font-weight: 800;
+    font-size: calc(var(--sz, 64px) * 0.42);
+    background: linear-gradient(135deg, #ffffff 0%, #bae6fd 35%, #c4b5fd 70%, #fde68a 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0 6px rgba(99, 102, 241, 0.65));
+    user-select: none;
+  }
+  @keyframes mfHoloFloat {
+    0%, 100% { transform: translate3d(0, 0px, 0) rotateZ(-4deg); }
+    50%      { transform: translate3d(0, -18px, 24px) rotateZ(5deg); }
+  }
+  @keyframes mfHoloSpin {
+    0%   { transform: rotateY(0deg) rotateX(16deg); }
+    50%  { transform: rotateY(180deg) rotateX(-14deg); }
+    100% { transform: rotateY(360deg) rotateX(16deg); }
+  }
+  /* Position 5 sleek coins framing the hero without touching text */
+  .mf-hc-1 { top: 11%; left: 5%;  --sz: 68px; --dur: 6.4s; --spin: 8.5s; --delay: 0s; }
+  .mf-hc-2 { top: 24%; right: 6%; --sz: 74px; --dur: 7.2s; --spin: 9.8s; --delay: -1.8s; }
+  .mf-hc-3 { bottom: 26%; left: 8%; --sz: 54px; --dur: 5.8s; --spin: 7.6s; --delay: -3.1s; }
+  .mf-hc-4 { bottom: 18%; right: 9%; --sz: 60px; --dur: 6.9s; --spin: 8.2s; --delay: -2.2s; }
+  .mf-hc-5 { top: 52%; left: 2.5%; --sz: 44px; --dur: 5.2s; --spin: 6.8s; --delay: -0.9s; }
+
+  @media (max-width: 900px) {
+    .mf-hc-1 { left: 2%; --sz: 46px; opacity: 0.65; }
+    .mf-hc-2 { right: 2%; --sz: 48px; opacity: 0.65; }
+    .mf-hc-3, .mf-hc-4, .mf-hc-5 { display: none; }
+  }
+
+  /* --- 3. MASCOT BALANCING ON SPINNING GOLD COINS (videoframe_1628.jpg style) --- */
+  #mfBotToggle {
+    overflow: visible !important;
+  }
+  #mfBotFloatingAvatar {
+    animation: mfMascotBalance 2.4s ease-in-out infinite !important;
+    transform-origin: center bottom;
+  }
+  @keyframes mfMascotBalance {
+    0%, 100% { transform: translateY(-6px) rotate(-6deg) scale(1); }
+    25%      { transform: translateY(-12px) rotate(5deg) scale(1.04); }
+    50%      { transform: translateY(-5px) rotate(7deg) scale(0.98); }
+    75%      { transform: translateY(-13px) rotate(-5deg) scale(1.05); }
+  }
+  .mf-gold-coin-pedestal {
+    position: absolute;
+    left: 50%;
+    bottom: -10px;
+    transform: translateX(-50%);
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 32% 30%, #fef08a 0%, #f59e0b 55%, #b45309 100%);
+    border: 2px solid #fde047;
+    box-shadow: 0 4px 12px rgba(245, 158, 11, 0.55), inset 0 1px 3px rgba(255, 255, 255, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "Fredoka", sans-serif;
+    font-weight: 800;
+    font-size: 13px;
+    color: #92400e;
+    pointer-events: none;
+    z-index: 3;
+    animation: mfGoldSpinMain 2.6s linear infinite;
+  }
+  .mf-gold-coin-side {
+    position: absolute;
+    bottom: -6px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #fef08a 0%, #fbbf24 58%, #d97706 100%);
+    border: 1.5px solid #fef08a;
+    box-shadow: 0 3px 8px rgba(245, 158, 11, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "Fredoka", sans-serif;
+    font-weight: 800;
+    font-size: 9px;
+    color: #92400e;
+    pointer-events: none;
+    z-index: 2;
+  }
+  .mf-gold-coin-left {
+    left: -12px;
+    animation: mfGoldBounceLeft 2.1s ease-in-out infinite;
+  }
+  .mf-gold-coin-right {
+    right: -12px;
+    animation: mfGoldBounceRight 2.1s ease-in-out -1.05s infinite;
+  }
+  @keyframes mfGoldSpinMain {
+    0%   { transform: translateX(-50%) rotateY(0deg); }
+    100% { transform: translateX(-50%) rotateY(360deg); }
+  }
+  @keyframes mfGoldBounceLeft {
+    0%, 100% { transform: translateY(0px) rotateY(0deg); }
+    50%      { transform: translateY(-10px) rotateY(180deg); }
+  }
+  @keyframes mfGoldBounceRight {
+    0%, 100% { transform: translateY(0px) rotateY(0deg); }
+    50%      { transform: translateY(-11px) rotateY(-180deg); }
+  }
+
+  /* Pause animations cleanly if user prefers reduced motion or toggles off */
+  html.mf-anim-paused .mf-holo-coin,
+  html.mf-anim-paused .mf-holo-coin-face,
+  html.mf-anim-paused #mfBotFloatingAvatar,
+  html.mf-anim-paused .mf-gold-coin-pedestal,
+  html.mf-anim-paused .mf-gold-coin-side,
+  html.mf-anim-paused .logo-mark svg {
+    animation-play-state: paused !important;
+  }
+  html.mf-anim-paused .mf-holo-coins-layer { opacity: 0.25; }
+  @media (prefers-reduced-motion: reduce) {
+    .mf-holo-coin, .mf-holo-coin-face, #mfBotFloatingAvatar,
+    .mf-gold-coin-pedestal, .mf-gold-coin-side, .logo-mark svg {
+      animation: none !important;
+    }
+  }
+</style>
 </head>
 <body>
 
@@ -5870,6 +6100,11 @@ html[data-theme="dark"] body .toast { background: #1e293b !important; color: #f8
               <span id="megaThemeLabel">Chuyển sang giao diện Tối</span>
             </button>
           </li>
+          <li>
+            <button type="button" class="mega-link" id="megaAnimToggle">
+              <span id="megaAnimLabel">Tắt hiệu ứng chuyển động 3D</span>
+            </button>
+          </li>
         </ul>
       </div>
 
@@ -5918,6 +6153,14 @@ html[data-theme="dark"] body .toast { background: #1e293b !important; color: #f8
   <!-- ========== 1. TRANG CHỦ ========== -->
   <section id="page-home" class="page-view active">
     <div class="hero-editorial">
+      <!-- Animation 1: Đồng xu 3D Holographic lơ lửng (đồng bộ không đổi layout) -->
+      <div class="mf-holo-coins-layer" aria-hidden="true">
+        <div class="mf-holo-coin mf-hc-1"><div class="mf-holo-coin-face"><span class="mf-holo-coin-sym">₫</span></div></div>
+        <div class="mf-holo-coin mf-hc-2"><div class="mf-holo-coin-face"><span class="mf-holo-coin-sym">M</span></div></div>
+        <div class="mf-holo-coin mf-hc-3"><div class="mf-holo-coin-face"><span class="mf-holo-coin-sym">$</span></div></div>
+        <div class="mf-holo-coin mf-hc-4"><div class="mf-holo-coin-face"><span class="mf-holo-coin-sym">⚡</span></div></div>
+        <div class="mf-holo-coin mf-hc-5"><div class="mf-holo-coin-face"><span class="mf-holo-coin-sym">%</span></div></div>
+      </div>
       <!-- 2 vật thể 3D nổi kiểu Fintech -->
       <div class="float-badge badge-left" aria-hidden="true">
         <span class="fb-dot"></span>
@@ -8037,6 +8280,9 @@ goToPage(location.hash.slice(1));
   <button type="button" class="mf-bot-btn" id="mfBotToggle" aria-label="Mở trợ lý Chatbot 3D MekongFlow" aria-expanded="false">
     <span class="mf-bot-3d" id="mfBotFloatingAvatar"></span>
     <span class="mf-bot-floor" aria-hidden="true"></span>
+    <span class="mf-gold-coin-pedestal" aria-hidden="true">₫</span>
+    <span class="mf-gold-coin-side mf-gold-coin-left" aria-hidden="true">M</span>
+    <span class="mf-gold-coin-side mf-gold-coin-right" aria-hidden="true">₫</span>
     <span class="mf-bot-badge" aria-hidden="true"></span>
   </button>
 </div>
@@ -9445,6 +9691,137 @@ goToPage(location.hash.slice(1));
   }
   renderAccountingUI();
   renderDeepForecast();
+})();
+</script>
+
+<script>
+(function() {
+  const ANIM_KEY = "mf_anim_enabled_v22";
+  let animEnabled = localStorage.getItem(ANIM_KEY) !== "0";
+
+  function applyAnimState() {
+    document.documentElement.classList.toggle("mf-anim-paused", !animEnabled);
+    const lbl = document.getElementById("megaAnimLabel");
+    if (lbl) lbl.textContent = animEnabled ? "Tắt hiệu ứng chuyển động 3D" : "Bật hiệu ứng chuyển động 3D";
+  }
+  applyAnimState();
+
+  document.getElementById("megaAnimToggle")?.addEventListener("click", (e) => {
+    e.stopPropagation();
+    animEnabled = !animEnabled;
+    localStorage.setItem(ANIM_KEY, animEnabled ? "1" : "0");
+    applyAnimState();
+    showToast(animEnabled ? "✨ Đã bật hiệu ứng chuyển động 3D" : "Đã tạm dừng hiệu ứng chuyển động 3D");
+  });
+
+  // ===== LOGO MOTION 12333: Kinetic Dot hopping over every letter of "mekongflow" =====
+  function initLogo12333(logoEl) {
+    const letters = Array.from(logoEl.querySelectorAll(".l3d"));
+    if (!letters.length || logoEl.querySelector(".mf-dot-12333")) return;
+
+    const dot = document.createElement("span");
+    dot.className = "mf-dot-12333";
+    dot.setAttribute("aria-hidden", "true");
+    logoEl.appendChild(dot);
+
+    // Measure letter centers relative to logoEl
+    function getPositions() {
+      const box = logoEl.getBoundingClientRect();
+      if (!box.width) return null;
+      const pts = letters.map((el) => {
+        const r = el.getBoundingClientRect();
+        return { x: r.left - box.left + r.width / 2 - 5, el };
+      });
+      const last = letters[letters.length - 1].getBoundingClientRect();
+      pts.push({ x: last.right - box.left + 4, el: null }); // resting spot after "w" (like "create●")
+      return pts;
+    }
+
+    let step = 0;
+    let t0 = performance.now();
+    const HOP_MS = 230;
+    const REST_MS = 2200;
+
+    function tick(now) {
+      if (!animEnabled) {
+        requestAnimationFrame(tick);
+        return;
+      }
+      const pts = getPositions();
+      if (!pts) {
+        requestAnimationFrame(tick);
+        return;
+      }
+
+      const totalHops = pts.length - 1; // 0 -> 1 -> ... -> rest
+      const elapsed = now - t0;
+
+      if (step < totalHops) {
+        const p = Math.min(1, elapsed / HOP_MS);
+        const fromX = pts[step].x;
+        const toX = pts[step + 1].x;
+        const x = fromX + (toX - fromX) * p;
+        // Parabolic jump arc
+        const arc = Math.sin(p * Math.PI) * 20;
+        const squashX = p > 0.85 || p < 0.15 ? 1.18 : 0.92;
+        const squashY = p > 0.85 || p < 0.15 ? 0.84 : 1.12;
+        dot.style.transform = `translate3d(${x.toFixed(1)}px, ${(-arc).toFixed(1)}px, 0) scale(${squashX}, ${squashY})`;
+
+        if (p >= 1) {
+          const landed = pts[step + 1].el;
+          if (landed) {
+            landed.classList.remove("mf-pop");
+            void landed.offsetWidth;
+            landed.classList.add("mf-pop");
+          }
+          step++;
+          t0 = now;
+        }
+      } else {
+        // Resting pulse next to "w" (signature "create●" look)
+        const restX = pts[totalHops].x;
+        const pulse = 1 + Math.sin(elapsed * 0.006) * 0.14;
+        dot.style.transform = `translate3d(${restX.toFixed(1)}px, 0px, 0) scale(${pulse.toFixed(3)})`;
+        if (elapsed >= REST_MS) {
+          // Loop back smoothly to "m"
+          step = 0;
+          t0 = now;
+          const first = pts[0].el;
+          if (first) {
+            first.classList.remove("mf-pop");
+            void first.offsetWidth;
+            first.classList.add("mf-pop");
+          }
+        }
+      }
+      requestAnimationFrame(tick);
+    }
+
+    // Trigger immediate replay when hovering over the logo
+    logoEl.addEventListener("mouseenter", () => {
+      if (step >= letters.length) { step = 0; t0 = performance.now(); }
+    });
+
+    requestAnimationFrame(tick);
+  }
+
+  document.querySelectorAll(".logo-text-3d").forEach(initLogo12333);
+
+  // ===== SUBTLE MOUSE PARALLAX FOR HOLOGRAPHIC COINS ON DESKTOP =====
+  const heroEl = document.querySelector(".hero-editorial");
+  const coinLayer = document.querySelector(".mf-holo-coins-layer");
+  if (heroEl && coinLayer) {
+    heroEl.addEventListener("mousemove", (e) => {
+      if (!animEnabled) return;
+      const r = heroEl.getBoundingClientRect();
+      const nx = (e.clientX - r.left) / r.width - 0.5;
+      const ny = (e.clientY - r.top) / r.height - 0.5;
+      coinLayer.style.transform = `translate3d(${(nx * -18).toFixed(1)}px, ${(ny * -14).toFixed(1)}px, 0)`;
+    });
+    heroEl.addEventListener("mouseleave", () => {
+      coinLayer.style.transform = "translate3d(0, 0, 0)";
+    });
+  }
 })();
 </script>
 </body>
