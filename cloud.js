@@ -113,8 +113,8 @@ const SUPABASE_KEY = "sb_publishable_Z259HvuSXwVQuhroQ8MZ9w_f8iV081n";
 
   // Gói đang chọn để thanh toán; tích hợp VietQR động tự điền số tiền + mã đơn (sẵn sàng nối SePay/PayOS)
   const PLANS = {
-    pro:     { name: "PRO", price: "59.000đ", amount: 59000, prefix: "MFPRO", qr: "assets/qr-pro-59k.png" },
-    student: { name: "Student", price: "29.000đ", amount: 29000, prefix: "MFSV", qr: "assets/qr-student-29k.png" }
+    pro:     { name: "PRO", price: "59.000đ", amount: 59000, prefix: "MFPRO" },
+    student: { name: "Student", price: "29.000đ", amount: 29000, prefix: "MFSV" }
   };
   let payPlan = "pro";
   let useDynamicQr = true;
@@ -162,8 +162,22 @@ const SUPABASE_KEY = "sb_publishable_Z259HvuSXwVQuhroQ8MZ9w_f8iV081n";
     }, 5000);
   };
 
+  // Ảnh VietQR đúng mẫu, điền sẵn giá gói. Không tải được ảnh (mất mạng, bị chặn) thì tự vẽ mã ngay trên máy.
+  const showVietQR = (img, plan, memo = "") => {
+    const { name, price, amount } = PLANS[plan];
+    img.alt = `VietQR gói ${name} ${price}`;
+    img.onerror = () => {
+      img.onerror = null;
+      const draw = () => { if (window.mfQrPng) img.src = window.mfQrPng(window.mfVietQR("970432", "0911142446", amount, memo), [price, "VPBank · 0911142446", "NGO LY HUYNH PHAT", memo || `Gói ${name} 1 tháng`]); };
+      window.mfQrPng ? draw() : window.addEventListener("load", draw, { once: true });
+    };
+    const url = `https://img.vietqr.io/image/970432-0911142446-compact2.svg?amount=${amount}${memo ? "&addInfo=" + encodeURIComponent(memo) : ""}&accountName=NGO%20LY%20HUYNH%20PHAT`;
+    if (img.src !== url) img.src = url; // VietQR giới hạn số lần gọi, không tải lại ảnh đang có
+  };
+  document.querySelectorAll("img[data-plan-qr]").forEach((img) => showVietQR(img, img.dataset.planQr));
+
   const syncPayPlan = () => {
-    const { name, price, amount, prefix, qr } = PLANS[payPlan];
+    const { name, price, prefix } = PLANS[payPlan];
     const orderCode = user ? makeOrderCode(user.email, prefix) : `${prefix} DEMO`;
     const syntaxFull = user ? `${orderCode} (${user.email})` : "[Gmail của bạn] - Nâng cấp lên PRO";
     const pCode = document.getElementById("pricingSyntaxCode");
@@ -179,12 +193,8 @@ const SUPABASE_KEY = "sb_publishable_Z259HvuSXwVQuhroQ8MZ9w_f8iV081n";
     const qrBadge = document.getElementById("payQrModeBadge");
     const qrToggleBtn = document.getElementById("togglePayQrModeBtn");
     if (qrImg) {
-      // Mã tạo ngay trên máy theo chuẩn VietQR: đúng giá gói + mã đơn. Chưa sẵn sàng thì dùng ảnh đúng giá của gói.
-      const dynamic = useDynamicQr && window.mfVietQR && window.mfQrPng;
-      qrImg.alt = `QR gói ${name} ${price}`;
-      qrImg.src = dynamic
-        ? window.mfQrPng(window.mfVietQR("970432", "0911142446", amount, orderCode), [price, "VPBank · 0911142446", "NGO LY HUYNH PHAT", orderCode])
-        : qr;
+      const dynamic = useDynamicQr;
+      showVietQR(qrImg, payPlan, dynamic ? orderCode : "");
       if (qrBadge) qrBadge.textContent = dynamic ? `Tự điền ${price} và nội dung ${orderCode}` : `Tự điền ${price}, bạn tự nhập nội dung chuyển khoản`;
       if (qrToggleBtn) qrToggleBtn.textContent = dynamic ? "Dùng mã không kèm nội dung" : "Dùng mã kèm nội dung";
     }

@@ -8390,8 +8390,8 @@ html[data-theme="dark"] body .toast { background: #1e293b !important; color: #f8
       <div class="public-qr-grid">
         <div class="qr-showcase-card">
           <div class="qr-two">
-            <figure><img src="assets/qr-pro-59k.png" alt="QR gói PRO 59.000đ" class="qr-thumb-img zoomable-qr" title="Bấm để phóng to mã QR gói PRO" /><figcaption>PRO 59.000đ</figcaption></figure>
-            <figure><img src="assets/qr-student-29k.png" alt="QR gói Student 29.000đ" class="qr-thumb-img zoomable-qr" title="Bấm để phóng to mã QR gói Student" /><figcaption>Student 29.000đ</figcaption></figure>
+            <figure><img data-plan-qr="pro" alt="VietQR gói PRO 59.000đ" class="qr-thumb-img zoomable-qr" title="Bấm để phóng to mã QR gói PRO" /><figcaption>PRO 59.000đ</figcaption></figure>
+            <figure><img data-plan-qr="student" alt="VietQR gói Student 29.000đ" class="qr-thumb-img zoomable-qr" title="Bấm để phóng to mã QR gói Student" /><figcaption>Student 29.000đ</figcaption></figure>
           </div>
           <div>
             <span class="mini-label">Thanh toán nâng cấp • PRO 59.000đ • Student 29.000đ /tháng</span>
@@ -8474,7 +8474,7 @@ html[data-theme="dark"] body .toast { background: #1e293b !important; color: #f8
       <span id="payQrModeBadge" style="font-weight:700;color:var(--cobalt);">Tự điền số tiền và nội dung</span>
       <button type="button" class="v26-mini-btn" id="togglePayQrModeBtn">Dùng mã không kèm nội dung</button>
     </div>
-    <img id="payQrImg" src="assets/qr-pro-59k.png" alt="QR gói PRO 59.000đ" class="pay-qr-real zoomable-qr" />
+    <img id="payQrImg" alt="VietQR gói PRO 59.000đ" class="pay-qr-real zoomable-qr" />
 
     <div class="bank-meta-row">
       <p><strong>Ngân hàng:</strong> VPBank &nbsp;|&nbsp; <strong>Số tiền:</strong> <span class="pay-price">59.000đ</span></p>
@@ -12790,7 +12790,7 @@ goToPage(location.hash.slice(1));
   renderTaxTab();
 })();
 </script>
-<script src="assets/vendor/qrcode.js"></script>
+<script src="qrcode.js"></script>
 <script src="app-mobile.js"></script>
 </body>
 </html>
