@@ -1,1 +1,23 @@
-{"name": "MekongFlow", "short_name": "MekongFlow", "start_url": "./", "display": "standalone", "background_color": "#f5f5f2", "theme_color": "#1e45d6", "icons": [{"src": "icon.svg", "sizes": "any", "type": "image/svg+xml"}]}
+{
+  "id": "./",
+  "name": "MekongFlow – Sổ thu chi",
+  "short_name": "MekongFlow",
+  "description": "Ghi thu chi, nhận tiền bằng QR, nhắc nợ và báo cáo cho hộ kinh doanh.",
+  "lang": "vi",
+  "start_url": "./#app",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#1e45d6",
+  "theme_color": "#1e45d6",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ],
+  "shortcuts": [
+    { "name": "Ghi thu", "url": "./?go=income#app", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] },
+    { "name": "Ghi chi", "url": "./?go=add#app", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] },
+    { "name": "QR nhận tiền", "url": "./?go=qr#app", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] }
+  ]
+}
