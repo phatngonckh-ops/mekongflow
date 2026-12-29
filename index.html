@@ -8397,11 +8397,15 @@ html[data-theme="dark"] body .toast { background: #1e293b !important; color: #f8
             <span class="mini-label">Thanh toán nâng cấp • PRO 59.000đ • Student 29.000đ /tháng</span>
             <h3 style="margin-bottom:0.35rem;">Chuyển khoản VPBank</h3>
             <p class="muted" style="font-size:0.84rem;">Chủ TK: <strong>NGO LY HUYNH PHAT</strong><br>STK: <strong>0911142446</strong> (VPBank)</p>
-            <div class="transfer-syntax-box">
-              <code id="pricingSyntaxCode">[Gmail của bạn] - Nâng cấp lên PRO</code>
-              <button type="button" class="btn-outline-sm" id="copyPricingSyntaxBtn">Sao chép</button>
+            <div id="pricingCodes" class="hidden">
+              <p class="muted" style="font-size:0.84rem; margin-top:0.5rem;">Mã QR đã có sẵn số tiền và Gmail của bạn, chỉ cần quét rồi xác nhận. Nếu chuyển thủ công, hãy sao chép nội dung:</p>
+              <div class="transfer-syntax-box"><span><small class="muted">Gói PRO</small><br><code data-plan-code="pro"></code></span><button type="button" class="btn-outline-sm" data-copy-plan="pro">Sao chép</button></div>
+              <div class="transfer-syntax-box"><span><small class="muted">Gói Student</small><br><code data-plan-code="student"></code></span><button type="button" class="btn-outline-sm" data-copy-plan="student">Sao chép</button></div>
             </div>
-            <small class="muted">Bắt buộc ghi đúng nội dung trên để Admin duyệt Gmail lên gói PRO.</small>
+            <div id="pricingLoginBox">
+              <p class="muted" style="font-size:0.84rem; margin:0.5rem 0 0.7rem;">Đăng nhập để hiện mã QR có sẵn số tiền và Gmail của bạn, không cần nhập gì khi chuyển khoản.</p>
+              <button type="button" class="btn-cobalt" id="pricingLoginBtn">Đăng nhập Google để lấy mã</button>
+            </div>
           </div>
         </div>
 
@@ -8468,12 +8472,8 @@ html[data-theme="dark"] body .toast { background: #1e293b !important; color: #f8
       <h3>Nâng cấp MekongFlow <span id="payPlanName">PRO</span> (<span class="pay-price">59.000đ</span>/tháng)</h3>
       <button id="closePayBtn" class="close-x">✕</button>
     </div>
-    <p class="muted">Quét mã QR VPBank bên dưới và ghi đúng nội dung chuyển khoản để Admin duyệt tài khoản Gmail của bạn lên PRO.</p>
+    <p class="muted">Mở app ngân hàng và quét mã bên dưới. Số tiền và Gmail của bạn đã điền sẵn, chỉ cần xác nhận rồi tải ảnh hóa đơn lên.</p>
 
-    <div class="v26-qr-mode-bar">
-      <span id="payQrModeBadge" style="font-weight:700;color:var(--cobalt);">Tự điền số tiền và nội dung</span>
-      <button type="button" class="v26-mini-btn" id="togglePayQrModeBtn">Dùng mã không kèm nội dung</button>
-    </div>
     <img id="payQrImg" alt="VietQR gói PRO 59.000đ" class="pay-qr-real zoomable-qr" />
 
     <div class="bank-meta-row">
@@ -8483,7 +8483,7 @@ html[data-theme="dark"] body .toast { background: #1e293b !important; color: #f8
       <p><strong>Số tài khoản:</strong> 0911142446</p>
     </div>
 
-    <label style="font-size:0.78rem; font-weight:700; color:var(--muted); display:block;">NỘI DUNG CHUYỂN KHOẢN BẮT BUỘC:</label>
+    <label style="font-size:0.78rem; font-weight:700; color:var(--muted); display:block;">NỘI DUNG ĐÃ CÓ SẴN TRONG MÃ (chỉ cần sao chép nếu chuyển thủ công):</label>
     <div class="transfer-syntax-box">
       <code id="modalTransferSyntax">email@gmail.com - Nâng cấp lên PRO</code>
       <button type="button" class="btn-outline-sm" id="copyModalSyntaxBtn">Sao chép</button>

@@ -2,9 +2,18 @@
 // Deploy: supabase functions deploy sepay-webhook --no-verify-jwt
 // Secret cần cấu hình: SEPAY_API_KEY, SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY
 // Sau khi cấu hình Webhook URL bên SePay trỏ tới hàm này, mỗi khi tiền vào VPBank 0911142446
-// có nội dung "MFPRO <USER> <PIN>" hoặc "MFSV <USER> <PIN>", hàm sẽ tự duyệt email lên pro_members.
+// có nội dung "MFPRO <GMAIL> <PIN>" hoặc "MFSV <GMAIL> <PIN>", hàm sẽ tự duyệt email lên pro_members.
 
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+
+// Phải giống hệt makeOrderCode trong cloud.js
+const makeOrderCode = (email: string, prefix: string) => {
+  const src = email + ":" + prefix;
+  let h = 0;
+  for (let i = 0; i < src.length; i++) h = ((h * 31) + src.charCodeAt(i)) % 9000;
+  const mail = email.replace(/[^a-z0-9]+/g, " ").trim().slice(0, 45 - prefix.length - 1).trim();
+  return `${prefix} ${mail} ${1000 + h}`;
+};
 
 Deno.serve(async (req) => {
   if (req.method !== "POST") return new Response("Method Not Allowed", { status: 405 });
@@ -37,9 +46,12 @@ Deno.serve(async (req) => {
     .order("created_at", { ascending: false })
     .limit(50);
 
+  // So cả mã gói, Gmail và 4 số kiểm tra; bỏ khoảng trắng vì mỗi ngân hàng ghi mỗi khác
+  const squash = (s: string) => s.toUpperCase().replace(/[^A-Z0-9]/g, "");
+  const paid = squash(content);
   const matched = (reqs || []).find((r) => {
-    const clean = String(r.email || "").toLowerCase().split("@")[0].replace(/[^a-z0-9]/g, "").toUpperCase().slice(0, 10);
-    return clean && content.includes(clean);
+    const email = String(r.email || "").trim().toLowerCase();
+    return email && paid.includes(squash(makeOrderCode(email, isProPay ? "MFPRO" : "MFSV")));
   });
 
   if (matched) {

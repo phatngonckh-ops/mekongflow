@@ -117,16 +117,16 @@ const SUPABASE_KEY = "sb_publishable_Z259HvuSXwVQuhroQ8MZ9w_f8iV081n";
     student: { name: "Student", price: "29.000đ", amount: 29000, prefix: "MFSV" }
   };
   let payPlan = "pro";
-  let useDynamicQr = true;
   let payPollTimer = null;
 
+  // Nội dung chuyển khoản: mã gói + Gmail + 4 số kiểm tra. Ngân hàng không nhận @ và dấu chấm nên đổi thành khoảng trắng;
+  // VietQR nhận tối đa 50 ký tự. Đổi cách tạo mã ở đây thì đổi cả trong sepay-webhook-template.ts.
   const makeOrderCode = (email, prefix) => {
-    const clean = String(email || "khach").toLowerCase().split("@")[0].replace(/[^a-z0-9]/g, "").toUpperCase().slice(0, 10) || "USER";
+    const src = email + ":" + prefix;
     let h = 0;
-    const src = String(email || "demo") + ":" + prefix;
     for (let i = 0; i < src.length; i++) h = ((h * 31) + src.charCodeAt(i)) % 9000;
-    const pin = String(1000 + Math.abs(h));
-    return `${prefix} ${clean} ${pin}`;
+    const mail = email.replace(/[^a-z0-9]+/g, " ").trim().slice(0, 45 - prefix.length - 1).trim();
+    return `${prefix} ${mail} ${1000 + h}`;
   };
 
   const stopPayPolling = () => {
@@ -174,36 +174,25 @@ const SUPABASE_KEY = "sb_publishable_Z259HvuSXwVQuhroQ8MZ9w_f8iV081n";
     const url = `https://img.vietqr.io/image/970432-0911142446-compact2.svg?amount=${amount}${memo ? "&addInfo=" + encodeURIComponent(memo) : ""}&accountName=NGO%20LY%20HUYNH%20PHAT`;
     if (img.src !== url) img.src = url; // VietQR giới hạn số lần gọi, không tải lại ảnh đang có
   };
-  document.querySelectorAll("img[data-plan-qr]").forEach((img) => showVietQR(img, img.dataset.planQr));
-
   const syncPayPlan = () => {
-    const { name, price, prefix } = PLANS[payPlan];
-    const orderCode = user ? makeOrderCode(user.email, prefix) : `${prefix} DEMO`;
-    const syntaxFull = user ? `${orderCode} (${user.email})` : "[Gmail của bạn] - Nâng cấp lên PRO";
-    const pCode = document.getElementById("pricingSyntaxCode");
-    if (pCode) pCode.textContent = syntaxFull;
-    const mCode = document.getElementById("modalTransferSyntax");
-    if (mCode) mCode.textContent = orderCode;
-    const pName = document.getElementById("payPlanName");
-    if (pName) pName.textContent = name;
+    const codeOf = (plan) => (user ? makeOrderCode(user.email, PLANS[plan].prefix) : "");
+    const { name, price } = PLANS[payPlan];
+    // Trang giá: mỗi gói một mã riêng có sẵn Gmail; chưa đăng nhập thì làm mờ để không ai chuyển tiền thiếu Gmail
+    document.querySelectorAll("img[data-plan-qr]").forEach((img) => showVietQR(img, img.dataset.planQr, codeOf(img.dataset.planQr)));
+    document.querySelectorAll("[data-plan-code]").forEach((el) => { el.textContent = codeOf(el.dataset.planCode); });
+    document.querySelector(".qr-two")?.classList.toggle("is-locked", !user);
+    document.getElementById("pricingCodes")?.classList.toggle("hidden", !user);
+    document.getElementById("pricingLoginBox")?.classList.toggle("hidden", !!user);
+
+    document.getElementById("payPlanName").textContent = name;
     document.querySelectorAll(".pay-price").forEach((el) => { el.textContent = price; });
     document.getElementById("studentProofNote")?.classList.toggle("hidden", payPlan !== "student");
-
-    const qrImg = document.getElementById("payQrImg");
-    const qrBadge = document.getElementById("payQrModeBadge");
-    const qrToggleBtn = document.getElementById("togglePayQrModeBtn");
-    if (qrImg) {
-      const dynamic = useDynamicQr;
-      showVietQR(qrImg, payPlan, dynamic ? orderCode : "");
-      if (qrBadge) qrBadge.textContent = dynamic ? `Tự điền ${price} và nội dung ${orderCode}` : `Tự điền ${price}, bạn tự nhập nội dung chuyển khoản`;
-      if (qrToggleBtn) qrToggleBtn.textContent = dynamic ? "Dùng mã không kèm nội dung" : "Dùng mã kèm nội dung";
-    }
+    document.getElementById("modalTransferSyntax").textContent = codeOf(payPlan);
+    if (user) showVietQR(document.getElementById("payQrImg"), payPlan, codeOf(payPlan));
   };
-
-  document.getElementById("togglePayQrModeBtn")?.addEventListener("click", () => {
-    useDynamicQr = !useDynamicQr;
-    syncPayPlan();
-  });
+  const askLogin = () => { syncAuthUI(); authModal.classList.remove("hidden"); };
+  document.getElementById("pricingLoginBtn")?.addEventListener("click", askLogin);
+  document.querySelector(".qr-two")?.addEventListener("click", (e) => { if (!user) { e.stopPropagation(); askLogin(); } }, true);
   document.getElementById("payCheckNowBtn")?.addEventListener("click", () => checkProStatusOnce(false));
   document.getElementById("closePayBtn")?.addEventListener("click", stopPayPolling);
 
@@ -298,8 +287,8 @@ const SUPABASE_KEY = "sb_publishable_Z259HvuSXwVQuhroQ8MZ9w_f8iV081n";
   document.getElementById("openPayModalBtn")?.addEventListener("click", () => openProUpgrade("pro"));
   document.getElementById("openStudentModalBtn")?.addEventListener("click", () => openProUpgrade("student"));
   document.getElementById("profileUpgradeBtn")?.addEventListener("click", () => { authModal.classList.add("hidden"); openProUpgrade(); });
-  document.getElementById("copyPricingSyntaxBtn")?.addEventListener("click", () =>
-    copyText(document.getElementById("pricingSyntaxCode").textContent, "Đã sao chép nội dung chuyển khoản!"));
+  document.querySelectorAll("[data-copy-plan]").forEach((b) => b.addEventListener("click", () =>
+    copyText(document.querySelector(`[data-plan-code="${b.dataset.copyPlan}"]`).textContent, "Đã sao chép nội dung chuyển khoản!")));
   document.getElementById("copyModalSyntaxBtn")?.addEventListener("click", () =>
     copyText(document.getElementById("modalTransferSyntax").textContent, "Đã sao chép nội dung chuyển khoản!"));
 
@@ -489,6 +478,7 @@ const SUPABASE_KEY = "sb_publishable_Z259HvuSXwVQuhroQ8MZ9w_f8iV081n";
         <div>
           <strong>${esc(item.email)}</strong>
           <small>${item.created_at ? esc(new Date(item.created_at).toLocaleString("vi-VN")) : "Duyệt trực tiếp"}${item.receipt_name?.startsWith("[Student]") ? " • Gói Student" : ""}</small>
+          ${item.created_at ? `<small style="display:block">Nội dung CK: ${esc(makeOrderCode(normEmail(item.email), PLANS[item.receipt_name?.startsWith("[Student]") ? "student" : "pro"].prefix))}</small>` : ""}
         </div>
         <div style="display:flex; align-items:center; gap:0.4rem;">
           <span class="status-chip ${isApp ? "status-approved" : "status-pending"}">${isApp ? "Đã lên PRO" : "Chờ duyệt"}</span>
