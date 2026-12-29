@@ -8389,7 +8389,10 @@ html[data-theme="dark"] body .toast { background: #1e293b !important; color: #f8
       <!-- Công khai thông tin chuyển khoản PRO & Mã QR Zalo -->
       <div class="public-qr-grid">
         <div class="qr-showcase-card">
-          <img src="assets/qr-vpbank.jpg" alt="QR VPBank NGO LY HUYNH PHAT" class="qr-thumb-img zoomable-qr" title="Bấm để phóng to mã QR VPBank" />
+          <div class="qr-two">
+            <figure><img src="assets/qr-pro-59k.png" alt="QR gói PRO 59.000đ" class="qr-thumb-img zoomable-qr" title="Bấm để phóng to mã QR gói PRO" /><figcaption>PRO 59.000đ</figcaption></figure>
+            <figure><img src="assets/qr-student-29k.png" alt="QR gói Student 29.000đ" class="qr-thumb-img zoomable-qr" title="Bấm để phóng to mã QR gói Student" /><figcaption>Student 29.000đ</figcaption></figure>
+          </div>
           <div>
             <span class="mini-label">Thanh toán nâng cấp • PRO 59.000đ • Student 29.000đ /tháng</span>
             <h3 style="margin-bottom:0.35rem;">Chuyển khoản VPBank</h3>
@@ -8468,10 +8471,10 @@ html[data-theme="dark"] body .toast { background: #1e293b !important; color: #f8
     <p class="muted">Quét mã QR VPBank bên dưới và ghi đúng nội dung chuyển khoản để Admin duyệt tài khoản Gmail của bạn lên PRO.</p>
 
     <div class="v26-qr-mode-bar">
-      <span id="payQrModeBadge" style="font-weight:700;color:var(--cobalt);">VietQR động: Tự điền số tiền &amp; mã đơn</span>
-      <button type="button" class="v26-mini-btn" id="togglePayQrModeBtn">Đổi sang QR gốc tĩnh</button>
+      <span id="payQrModeBadge" style="font-weight:700;color:var(--cobalt);">Tự điền số tiền và nội dung</span>
+      <button type="button" class="v26-mini-btn" id="togglePayQrModeBtn">Dùng mã không kèm nội dung</button>
     </div>
-    <img id="payQrImg" src="assets/qr-vpbank.jpg" onerror="this.onerror=null;this.src='assets/qr-vpbank.jpg';" alt="QR VPBank NGO LY HUYNH PHAT 0911142446" class="pay-qr-real zoomable-qr" />
+    <img id="payQrImg" src="assets/qr-pro-59k.png" alt="QR gói PRO 59.000đ" class="pay-qr-real zoomable-qr" />
 
     <div class="bank-meta-row">
       <p><strong>Ngân hàng:</strong> VPBank &nbsp;|&nbsp; <strong>Số tiền:</strong> <span class="pay-price">59.000đ</span></p>

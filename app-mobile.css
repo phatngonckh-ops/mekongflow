@@ -28,7 +28,13 @@ html[data-mskin="dem"]   { --m-deep: #0d1326; --m-main: #283454; }
 #mReport, #mTxList, .m-fbtn { display: none; }
 .m-sheet-wrap[hidden], .m-snack[hidden], .m-welcome[hidden], .m-lock[hidden] { display: none !important; }
 
+/* Hai mã QR theo gói ở trang Gói dịch vụ */
+.qr-two { display: flex; flex-direction: column; gap: 10px; }
+.qr-two figure { margin: 0; text-align: center; }
+.qr-two figcaption { margin-top: 5px; font-size: 0.78rem; font-weight: 700; color: var(--ink); }
+
 @media (max-width: 820px) {
+  .qr-two { flex-direction: row; justify-content: center; }
   html { -webkit-text-size-adjust: 100%; }
   html.m-boot main, html.m-boot .navbar, html.m-boot .footer { visibility: hidden; }
   body { overscroll-behavior-y: none; }

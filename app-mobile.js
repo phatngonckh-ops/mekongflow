@@ -423,14 +423,18 @@
     };
     draw();
   };
-  const qrImage = (text, lines) => {
+  const qrCanvas = (text, lines) => {
     const q = qrOf(text), n = q.getModuleCount(), c = document.createElement("canvas"), g = c.getContext("2d");
     c.width = 720; c.height = 900; g.fillStyle = "#fff"; g.fillRect(0, 0, 720, 900); g.fillStyle = "#000";
     const u = Math.floor(560 / n), o = Math.round((720 - u * n) / 2);
     for (let r = 0; r < n; r++) for (let i = 0; i < n; i++) if (q.isDark(r, i)) g.fillRect(o + i * u, 70 + r * u, u, u);
     g.textAlign = "center"; g.fillStyle = "#111827";
     lines.forEach((t, i) => { g.font = (i ? "500 30px" : "700 50px") + " system-ui, sans-serif"; g.fillText(t, 360, 720 + (i ? 14 + i * 46 : 0)); });
-    c.toBlob(async (blob) => {
+    return c;
+  };
+  window.mfQrPng = (text, lines) => qrCanvas(text, lines).toDataURL("image/png"); // cloud.js dùng cho QR gói PRO / Student
+  const qrImage = (text, lines) => {
+    qrCanvas(text, lines).toBlob(async (blob) => {
       const f = new File([blob], "ma-qr-nhan-tien.png", { type: "image/png" });
       if (navigator.canShare?.({ files: [f] })) { try { await navigator.share({ files: [f] }); } catch {} return; }
       const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = f.name; a.click();

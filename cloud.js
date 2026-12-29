@@ -113,8 +113,8 @@ const SUPABASE_KEY = "sb_publishable_Z259HvuSXwVQuhroQ8MZ9w_f8iV081n";
 
   // Gói đang chọn để thanh toán; tích hợp VietQR động tự điền số tiền + mã đơn (sẵn sàng nối SePay/PayOS)
   const PLANS = {
-    pro:     { name: "PRO", price: "59.000đ", amount: 59000, prefix: "MFPRO" },
-    student: { name: "Student", price: "29.000đ", amount: 29000, prefix: "MFSV" }
+    pro:     { name: "PRO", price: "59.000đ", amount: 59000, prefix: "MFPRO", qr: "assets/qr-pro-59k.png" },
+    student: { name: "Student", price: "29.000đ", amount: 29000, prefix: "MFSV", qr: "assets/qr-student-29k.png" }
   };
   let payPlan = "pro";
   let useDynamicQr = true;
@@ -163,7 +163,7 @@ const SUPABASE_KEY = "sb_publishable_Z259HvuSXwVQuhroQ8MZ9w_f8iV081n";
   };
 
   const syncPayPlan = () => {
-    const { name, price, amount, prefix } = PLANS[payPlan];
+    const { name, price, amount, prefix, qr } = PLANS[payPlan];
     const orderCode = user ? makeOrderCode(user.email, prefix) : `${prefix} DEMO`;
     const syntaxFull = user ? `${orderCode} (${user.email})` : "[Gmail của bạn] - Nâng cấp lên PRO";
     const pCode = document.getElementById("pricingSyntaxCode");
@@ -179,16 +179,14 @@ const SUPABASE_KEY = "sb_publishable_Z259HvuSXwVQuhroQ8MZ9w_f8iV081n";
     const qrBadge = document.getElementById("payQrModeBadge");
     const qrToggleBtn = document.getElementById("togglePayQrModeBtn");
     if (qrImg) {
-      if (useDynamicQr) {
-        const dynamicUrl = `https://img.vietqr.io/image/VPB-0911142446-compact2.png?amount=${amount}&addInfo=${encodeURIComponent(orderCode)}&accountName=NGO%20LY%20HUYNH%20PHAT`;
-        qrImg.src = dynamicUrl;
-        if (qrBadge) qrBadge.textContent = `VietQR động: Tự điền ${price} + "${orderCode}"`;
-        if (qrToggleBtn) qrToggleBtn.textContent = "Đổi sang QR gốc tĩnh";
-      } else {
-        qrImg.src = "assets/qr-vpbank.jpg";
-        if (qrBadge) qrBadge.textContent = "Đang hiển thị mã QR gốc VPBank (tự nhập tiền)";
-        if (qrToggleBtn) qrToggleBtn.textContent = "Bật lại VietQR động";
-      }
+      // Mã tạo ngay trên máy theo chuẩn VietQR: đúng giá gói + mã đơn. Chưa sẵn sàng thì dùng ảnh đúng giá của gói.
+      const dynamic = useDynamicQr && window.mfVietQR && window.mfQrPng;
+      qrImg.alt = `QR gói ${name} ${price}`;
+      qrImg.src = dynamic
+        ? window.mfQrPng(window.mfVietQR("970432", "0911142446", amount, orderCode), [price, "VPBank · 0911142446", "NGO LY HUYNH PHAT", orderCode])
+        : qr;
+      if (qrBadge) qrBadge.textContent = dynamic ? `Tự điền ${price} và nội dung ${orderCode}` : `Tự điền ${price}, bạn tự nhập nội dung chuyển khoản`;
+      if (qrToggleBtn) qrToggleBtn.textContent = dynamic ? "Dùng mã không kèm nội dung" : "Dùng mã kèm nội dung";
     }
   };
 
