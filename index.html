@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>MekongFlow – Quản lý dòng tiền hộ kinh doanh ĐBSCL</title>
     <meta property="og:title" content="MekongFlow – Sổ thu chi cho hộ kinh doanh" />
     <meta property="og:description" content="Ghi thu chi, xem dự báo số dư, xuất báo cáo ngay trên điện thoại." />
@@ -12,13 +12,6 @@
     <link rel="apple-touch-icon" href="apple-touch-icon.png" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="MekongFlow" />
-    <script>
-      // Chạy trước khi vẽ trang: che sổ nếu đang bật khóa PIN, tránh nháy giao diện máy tính trên điện thoại
-      (function (d) {
-        try { if (localStorage.getItem("mf_lock_v29")) d.classList.add("m-locked"); } catch (e) {}
-        if (matchMedia("(max-width: 820px)").matches) { d.classList.add("m-boot"); setTimeout(function () { d.classList.remove("m-boot"); }, 4000); }
-      })(document.documentElement);
-    </script>
     <meta name="description" content="Trợ lý tài chính số cho hộ bán lẻ, quán ăn và dịch vụ tại Đồng bằng sông Cửu Long. Ghi chép thu chi gọn nhẹ, cảnh báo thiếu hụt trước 30 ngày và theo dõi mốc doanh thu 1 tỷ đồng/năm." />
 
     <!-- Font chữ hỗ trợ đầy đủ tiếng Việt & thư viện Chart.js -->
@@ -1789,17 +1782,18 @@
 
              @keyframes trialShimmer {
                  0%, 55% {
-                     left: -120%;
+                     transform: translateX(0);
                  }
 
                  100% {
-                     left: 160%;
+                     transform: translateX(431%);
                  }
              }
 
              .cloud-spark {
                  font-size: 0.82rem;
                  color: #fef08a;
+                 display: inline-block;
                  animation: sparkSpin 4s linear infinite;
              }
 
@@ -6446,13 +6440,10 @@ html[data-theme="dark"] body .toast { background: #1e293b !important; color: #f8
       background: linear-gradient(135deg, rgba(30, 41, 59, 0.94) 0%, rgba(15, 23, 42, 0.92) 100%) !important;
     }
 
-    /* 2. Flatten 3D perspective & heavy drop-shadow filters on mobile GPUs */
-    .tilt-3d,
-    .hero-3d-stage,
-    .wallet-3d-stage,
-    .mf-holo-coins-layer {
+    /* 2. Giữ chiều sâu 3D như máy tính, chỉ bỏ lớp thừa ở các thẻ không nghiêng theo chuột */
+    .tilt-3d {
       transform-style: flat !important;
-      perspective: none !important;
+      will-change: auto !important;
     }
     .tilt-3d {
       transition: transform 0.15s ease !important;
@@ -6783,7 +6774,57 @@ html[data-theme="dark"] body .toast { background: #1e293b !important; color: #f8
     .v28-voice-fab span { display: none; }
   }
 </style>
-<link rel="stylesheet" href="app-mobile.css" />
+<style id="mf-v30-smooth-style">
+  /* =========================================================
+     v30: điện thoại dùng cùng giao diện và hiệu ứng 3D như máy tính,
+     mọi chuyển động chỉ đổi transform/opacity để GPU chạy đều 60 hình/giây
+     ========================================================= */
+  .logo-text-3d .mf-logo-word-clip { overflow: hidden; padding: 14px 6px; margin: -14px -6px; will-change: transform, opacity; }
+  .mf-logo-word { display: inline-flex; align-items: baseline; will-change: transform; }
+  .mf-svg-stack { position: relative; display: block; width: 100%; height: 100%; }
+  .mf-svg-stack > .mf-svg-layer { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; transform-box: border-box; transform-origin: var(--o, center); }
+  .mf-stage-mascot .mf-svg-layer.ms-arm-l { transform-origin: 26.5% 55.3%; }
+  .mf-stage-mascot .mf-svg-layer.ms-arm-r { transform-origin: 73.5% 55.3%; }
+  .mf-stage-mascot .mf-svg-layer.ms-eyes { transform-origin: 50% 43.4%; }
+  .mf-pulse { position: absolute; left: -4px; top: -4px; width: 8px; height: 8px; border-radius: 50%; pointer-events: none; z-index: 2; will-change: transform; }
+  .mf-off, .mf-off * { animation-play-state: paused !important; }
+  .hero-3d-ring {
+    width: 450px; height: 450px; border-radius: 0; filter: none;
+    background: url("data:image/webp;base64,UklGRnAiAABXRUJQVlA4WAoAAAAQAAAAswAAswAAQUxQSK4MAAAVN6AgbQOm9W95x0ZEBGp+g+/Ytu22tm0LjQH+g1A3YFLDESiC0Pdca1HDguW/Ea3mUlsj1Q2oJaL/EiXbrdvmGq8LgIjslpTsT1je82rD61iXN7zeGY2Dvygzl/h7ter4O6I2u96/r+2Ffv9u1MYlD9rX39QXBvnXpCXrtnGwat9K+T1t2VUkH5BH8gu68QKcSa4SQH5HlTknCPw70qRvi3VmYoRVdH23bOhTnZBV2JrK8T7NagL9+A6KgViXyNtyeabBOoda463JxbxFEWsv+qQBL+1I+t4pLYuhHkL6M2bW/D6VtT3fHVKJT2pl6597h9uQlznUCHkpR+9bl7RWeGtJ6h1eNQQJfnhVX8oRVCAVvyXXRTKQW20df3Blf9YjQn1pF1Ov5xySvZgqvt1aewD/OGxJao/fkZOOwG0rNH/VsoUX7gpJGtS97hkxgxcSlpVc8Vh8rI8koPhl33NSu3WmKdCjoikQUYEdZsqvuE1z1ISJWPfnES/WKMmw8otecjfaDeEWxtADUoFrh3apm4XkmBV7uW3OTUyVnKHStayvuC3xId2WHa4LTYPWGqYH8Czlbt5nVWFCK5QFNUE0KCfuFV9V2rEL1GQt4HUe14eEifOk3+iL0cU3G4XEiGCN48V2SdGtM1x9KF6S7ASGOIKyU1+Q4wW35f5CXBwNRRdX9hUyMNdzNUZWeRH3iqfZBS0Eg/IWkWudj4LQATM+3G0L7IgLXQn5KpLcnJK/WgYGneXwWFsWJMsMBEX6SpwdVQUndIJvSzZhhy+gyovrC271cgjN9NQB7s0TCG6bHnHHvV36wgAGBXoBLsPzwRAnwATdpPu2SVy+R8P9tl1IspaFZ+y1Yj6iU3oObZ7gsun3wB3OGIRdRP3iTjKOq+pRR9ewK1KLh2B3VC7QMm2yjcKoiz1zXc//rrFW8hClOQ9I9x0oASrbMsJhyyB4WdCF1CMu3WZ0+YT2vZ95U7n7MavO+pGgixwAQQeAJqi6K6+ENwEd4Kft8xmhOQSY4ZdeZ+ZSFd7o9MJZuXsU/lGjev5ED/7CQZpAVocRaLpxpZgRDPRMiTgWc+iYJ/i873dwVmAkjf/OBo1RvWyXpEyaYsQ/XbKMR2wNeFWCcO7Rs9xhDJ6C8Lr3/h7cvWedEyCNlkdXRxB/IaHOK7dN+GfHfSfRbi9CknIUIh2d3+f3D5yvjhtPCtn3Ed0j6o4re2VQ96A5aPD/h7NzmnJ236sy0CyNOkNjcJ/fzb/sibd4TACndon2UTo1z+VD6JDuNsrRLAUFK1IXZFwmtAn3gKAFTrcSGrOKGOATxNUurLjAB87FwvPR51UljoUMWgH2bg0Tk6UuZLSVAp26KA+6pLBFJff7Ry8WDyvl3WvUQCBs/AGhsCBogaige/+s6Ml2EeKs4tFiJ/j+KS5GI8HDSrtRiQ1qw2/UCcrtH7fgWM+UsbiqUkjlE2aHUc+a+JZRLdgJquvVwJF0Qu+fOWlRSdQDrcoKUBnyOLlHM9yKPChX6sZHv8CpYihGKVC4Ymg0drhkKvDRDSE+m5N8bLqVHp3CnN//JtS6sAVupavJsT9dDj+DlpjCuSIxF8vuJ2LlRTik9jKOFCfeKGlC5VEd/X18h7Hr7FQaV10Zpit8N9IpPq/IpyanIRfS/3sWdtIIWqn9n8Btx9OC+BF3Nhg4n0al58M4A1fy4EZn7VXcRVNgarBHbXoufnBhAphok7QvBg/NkLCs0J0ChaCAtxLcDf4R5AYTs+Yg/9brgoVohIZj4XCAs1jpWhWdZa24RtCU7v5O4lj5FsTul1EKzqrSrY+nheCzaEqOnPwbjUCyjTAL/p/9I1puICO4kJE/QFdxYglMKo8kS2VIDUhVzaMRfEI7nydjV4e5kQQt8KlGNmgZVz8BcG3kwh/3tTCxcIgdKzkrTHS+AMeFcIvSBBeTom0VK0Gwsu5lW+42Q2hQ1lvDwLi7x5njsmfEmBUPIq+hDfAUg1HXcoJbBU/Ijlk1hQYMR8VGCqqjHoLkUPncP5V4DogkTEZV0WCDxrniCezh945/+uhItzejuspGkgNLwBYlUxu0PAumlWBU4Bjg8/4b4IH1iPsvXbScYxQyHyO4EqqoNgIOWfEDbJWaDzR6l7uCrBVINEaedj15FObAoOjMIGs3WYdoiHocA9g/jxl83rEyBiWgqGsvIFqiojjm8JFDUhOo9nZMkEQkZ9qOJP2XwHMYpGchyzhIkAnjamLNHcpB6bIzb8n30SSYRTSFa+A7avWTDHpl7+vD5NA1VJvSgzczPpwNduj8eXXvPu44rtxFJFbc2iHnVafJDRiYOGP/ib952xUD51LOqzh6kO5QPQmngIWFHbrL75m5m92hq5mm9+D0xteu7F6WtdTIjej49K5Q3suGd8nJ0zsXD6iTO86AjFEXo+U+vktqP90gamwJ8gwD/cayVbC5lXzTyEzJU7sK3YC3Xredm9igfpxTT1B7YmJUivKES0huqjx6NpMtumdPI/qNfCAGxGFlkBMGa4I8BjBGheN9QY7v3JXhXOrkuEoM92fMGqBdQO7p86S3iS06iIytT4M7Ox/6YmXh6fpPv7R2K/eFn1wMs7cLn4GHbvLwtn++SUp/WunYgC3SidmzLVrtBVeDL6Lwdj2z20L62HffPz8G32LwJgbSJCmzeFvIvy0mx5WrKUB3tsB4CdeTOTSZmhNpBE95BFZAeK5A7nvNPTVohLSstOBfhE8cKiuwBpKNxPKuWzRf2AYObE02KFukk7MUjkIKfvWCy2WrxI220Umc8WydQTeS3IIlXW7Yo6lkjnJUstLfkJOzygvAUfxaXoJkVGWypS7rHBjc1rmNZCPpwvv+EXLfB40td2TURX/Oo3nKzdeHvQAVy8pBEe8f++hXJg/EvIKjeKboEVtnl4euHP6ad6/oyH4Z25LDsCWpFnzY6V5zPZPfPgS6sHbedWiygsQtEeZ5u4Gxf+jigJWfr1LIHpWg8p/GLNk0k9wUfD39JJ6jzkDSmKBo3AbNTUPJSeePvyNT1GvvVGxEobCTJI3bMiPJ1BzBu2qnoKvrljR3wYkV1CLlrGv86/QZkcNg6poiLVQhHSg3UJGkb7DaPrsCnOoj6azCNd94ZHVilI3GJuVxcAR058df+xZlZwIWxAUJcPc7oQ0k9wasOFlJOuNakz1qUJcQC5xH7jVMFv7o/Cxo7KKskhfC5eD27+qxWVlJiAsalQks/eIvRvM9SiEw5YAUUxT35zNMsEdgzSp5YaPjC+BikLT76Fx3UczqGjntnoAhl+7xCme6tCzZnlseQUKQrSdWr1mFjVqQXWo1dCFLG9SPAH4/joWR8IOnYIKkQJqkaC66uBYzrZso+CGzTvDnY8AHhbqVAA0XpaZx1k24A45NwgUj6pCdQZh7wwmug515455gZ1GgEj7CIrQDxGKINuJ9DRxmI844kBRI65bIBfY/oY4CoobIeqSEgXtSfSQ8L+RD3M0FrmWUWIGCL+pD/UEeGFA0ZxI8bbSSI6xBnnX6McglfEhF2H+3awtc4JLCKryu2KBPzC+ZUoKh2+LQEoeGFlR20ldto6kyKE4seB5V5GOIE8SxCF+32moJ6zXYGkYg/REP+AS1eWolidhHXUWi/lW1Agfga9JU8RJMUBwtIpdQ04G4FkgCLgwVr3wGmSusABFUskHBXdce/XeN3IyfoXQoV3QYLYFbIR2IAo7unqgq4sC2F0y6HsYA1Cq2vjfdSLi2VQ4rWSjZZHOuwaeA64YrG605um/Ln/g4HnFXIA6pDvwEhdOeisyFPDkK1+UrIQiuMq3o2T3pEGhYYrcA3zCveU1QSZz6eWczLM2VPqC1PwtIXD3eBToCiRdMNm/hCh9RKK5gATadBbdce4PgsHjwl5wU2XEJta6slQSfe5esmvr5sjkgScTp6A5cVtAOivwNVDP/suOLvCsvRgjURq8oc/SvOi/UDtQjymEs6ftUq5X41xykN0jCPY5fhb6S88oRSJepmX/RwTh5Leq/OgzogippCgv/kqOkyZIjBduo/hy9maodFW9Q/UtOUwvncQWaSPB5451IZF4J9WUXGYrkaXiThESEvGiSe91tSDiYAj5ZaEmgDVei/g0piEJsJeKCODIjfUtKxrukOoBkEnUR73ASpnYrBrz6NWsY6rt6LAnEobKMITOi0vfecKsE0rcyv6L1/Vob+1ij0iSS1lbm3icyljqDQ0vlSvRtKcowSkLpHei7Q+MKhpquXTN9c5hlkkT28Qz1N8JyjUz+TlR/RfKaNaNjf0mTtVnvsJBGvysTy3L9zWDi9RdE47bZrl9P/K2Zmh30DhRWUDggnBUAAHBMAJ0BKrQAtAA+bTSUR6QjIicnW5nw4A2JajNiseDKUdAovlfd9piDQBqUiYuH0I/c/ld7Xtz/z34y51pIfcd/A+6r5t/7L/Ye1zzAP1P/Wv1pf1V97f7jeob9Yf+1/dfe19D39z/YD3AP5v/mese9AD9hPTG/ab4K/6r/r/21+A/+ff4z/3+wB/5PUA0Zn2j8Kf0j3CfbT467z/z/Wc0M9jO15u7YBO95mQfZWoB5U97D+A/4HsAfzP+0esX/l/tF53Pqj/3f6f4CP1p9NT2B/uB///dQ/Y3/2sNVgnjPQezGGBR/kP/XSIJ9NcP3s9w593HSb0z1WCAkMu0ckq269Yvt/LI4ZsJ/iNV+BnGURnnWwU5JgPHzmJo1aGW1SaClXPJ52Q0gVqeKOtJh+p/e0ZS8J4ufqqICpgWbsm9KTwm+ObxtAcVZnzJ1/SjDus1xbQy4OMSevCAfaCqzaqjCzZc+LwL8wkAHPiHVa/rIRnH9UZlnLC9u/ZcT6m4FkNyuUMNtfv/4TkIk3oDsKWhr9h4sLlO9I68g/vePl4JBL/dVv7Yw9OO749e/c5//+8//8SeDyTtqTxmvbvyJROSsTWGCZBFhpXh09FhcVL+iajn2SZqeA8B5EIBkvAH5KWRGVorX72sXnmlTn4973LItuGEIL//yFj3SPRygMJw08Ze+cw1PEz/aEWx2R5aZx3fNQBnlZBThl0LuDMoWrG7Dslvl+9JLmN7Ggz7CyS8p6pQpuk54tirclBosMZ/RZ4NK9zol+bLvTizXwnTSHHRTUkvOKT+aHpcaohznYQ19+GrP478r6b74FrmgAP7+BtBF3ZkSumkFXyQIZcALG5j0mKKsoR/1ciM+n7I+6wolumfQ2r/DKfFZvAgqL6gkLng45lBueEzhJPc4EbZPwLT7aeonTdtyHn+Tenl18hzGqTJthrHfuEHiK4ZKexx9KXcGxgP5sLMGJEwdvwuPosoIMNrD23UDmJXXWETWpQxwyPd8WaaDj2YIjLznidnyXUrPxOrGteSLvwf3Vbo4ONe0gIySN2/6hFyaKqi3iZyw6q4rTNVH+GvW1YL5RmPw6xjEzk+fzcOJqMvM2KUGdBKYl/WBR8ouu3r/MJe/8M8NsTi16Kh3KGHlcLcBdFUefXa6tYQUD6QpIh8fFOJvG+g4qfoDAKUDKxTOdH82YbvkvpGJBNj04zHH/t8Q2tZJ0qvpglFkatyL2w20wUD6pEs/itqE7qFY5M1B8Z3l1hAHqU7VPFMKO8L0oYXaqt4FSZbMBpiJ8KX58RepJTh7SbR0b7beGr+5OtGdtbReDLtorGgz4fVe1B03Z9SD3Vy6BGlahFe30HSaEzrhXETZbzruQsFlMAlQqWzxidOOxtVt5ary8ufWvt6kG6QsF3AliatZGemAcb0d6E8TfuVvq4jAtbMihR2WMqyUMdlYOmG2En27IZas/AUtvk0XK1l5h4TL7Idknt+8cNb0dDQzpK0wBuT78nEoK9T/Ba7L2k4JgDQruC+ye35DaAILAbw5XfWb698WKenpXXU8aOS+A5Es4nk++NvX3reaKJr9qexB8D8Q+uj/Z/5/4Ivgrzs4/eIN/gJBuQ0uBKSnmRoJLT43mLR5H0bVO/hG3q7vM2mJJWM4kK+z0wDtIAvnJy41F2OUnC6txveRjMY1cmkXHATEVy8DTvlsVQNv+agMJefRm1GRnznHsBuW9cjBzfl6FFg8tD+qUUeOd2hkXskwX99QDdpgc5QJl5y5HZpZ2IovpPQHCAvp6CSTWJowCT4GCDpulQrQimosrdU+2fO5mvpPPRw3uGN8A8B8A8casKwtP1/X6vvM6x5qktemJabcrkoCkaKmKX2qym6MihLEL6St622mHu0f+aQmn+to4YxnNv6E1m+AhifFOvhYgikqEZeAEps4NID8Eqp9PjKnuPX+EE6yX+Xdz7FOnl5TR6ouKMoFvYUj8n3GAIFH+oPxgDMhxTx+dgVX3excKxrJVqSgfig5JwNDOGHYfMAYvGOP+7mkKLDtzMK730muuI6an1H8v1R4B6k8bDPee7NlQAg/icwAFdRKvkUBFypeNc03CdWTSfUCEcsYa5rmAFeufwXp4dTg2k1ExomrkP2uli3a9psZEGQh9omrDqaS8Nb6uLDHgsm9ZacREjozPCoQUmSYVdwE5f09Pb0ei0Hi6AC9xnTFRm8I7ar/iS8h0cMeDGjnBPQ6+PvOr+YE2ZSFo+JO7892pugnZVpp3ZhtjbpQnCSTYcucNumUmlUXNYS9IhPa5nnNlpsgXF0+OE+9GDBQeqGWfvrYPq+GPsxt2Qv2mBqHyJ38giv6xgogxf/h87gPvAJLeUFglLLgBFWSsucYeub7I9G4PUVIuAMpyR73Ik4F2AAAh+lbYkyGrPXgcUkhRPw0uA6SHzGRcxZVqRBa5lcp8/bs6QFvLkIJoT5jt1sZj+TXYGcbNOcbfk9Ip/6ThLd3+J0b/lsCtfmB2DqbutZGHNPMicqNsAhICLSjdAI9gcyKhwzg6wAc4ThMVBVZjkXkcWiF5XWPyA0Zv0oa46hTi123kZawG+1aooCCbxiQQx5+rFJiRhycsuN+r0s//zupNKP6OxWrXQFp8iMo3NzdJteAoVqJ/zLR3gtPRhxNIDdSE2Sce0cHgldQxiKLdVwK1k8oNgf66oPhcWg+r1Ow/zheELy5KnZZFT2i279LKmsVH8XEFXWCTp3sRJPu7hXMoFuRiZItKbEa/EhNCpoo9JXAammzm7+4tqOFTtsSt9rj0tlqmRaQ5dZ9oaoU3tT/M2rRHcf+2PLeSDttK+fKi9LVN6yr9D5AyjiMnyRhmZJDVXUqG/FtVzBc9p3OnYDaRmfxkktyCMchlYwjMCHonbraizoAgTLGKY6kVJgR5dx2XAyZVEbJSiCx6WIMs8Jsy2sKGh8KXXGSqSIs5G2VXEdiVO5icunHLjCybWxRi0WRlKEhJ8ANaisBBDPrDlo8ls4Tif391YcDy47n1vqh6wj05oKJZC6U+ljbO9qJh19WUemmEc3RXV56NmkoHrVzP85heg4BF8fQLk9d2mrFbqxzvziGV0juwa5jHerFI53XrZ9YUoxkW01f9Bwa3/0bdxVy4Q3WbpbqReKuqdXX+vLE4jqQ3mtS5s3Di+G9wTX0HVCAwJhqu9f+ohlpRbbUar/CgLOAFIdW35zYHPYEIhyGrd0ybBxX9s87eiwOUXm9K/ovWwmCAPS0hJvhMhGNQGeNix0d6G+Sl+h5JpiYWb5T6WMUg1PalYqkTPZKOEfZAODgW00/zhvBZhkX5auIlOf+Zz661sJeUcwU2MiCq5eM8aOcw5YNw/X6eWjHd0Q4KroFTj7hXhfovNP8cX3A6RYsQ+0PbSeEYVQpPb/PjQecQ998mgk/QV2YggUacKgArGBGXzCc3oGQqKQ54NEL0lEnl85FeShJsC/V/96Jdo5KmXPEo6jnFtQhT6c0aubrTnE0bvlkooZDXR8v93cV8QuAQ7ycmDr+1l9CTX80dTFB5xoemVBTPblzyXd5Floza86YVwOpd2hVbiKK1hb0fV6zdiCPPHsjl/4/Ot++TqHzOc//f/5Fg/VRBQkFF1yuoqLxr9+9sdqdVx+x9S5Sxac/dnHS5l/eXxFJSu9tvvGad4lra0+23UPG/fCZJzX0mPZBbJltTF5TplDVTN/nCbUKGdwg7w2KxiVSNoY98wJHdz9B0SmfClPrx3bfWVaEumRf6/UqmRK5t9Kme+Zxb0injpLAZ8PeDC89xHP77Hpi9nG2tS9W7PCqPSpa+G9xnt+mAM16OepIPxIhcUUcv5OT6KoGbuNQ/HViZ+7umA/E2Y4thIBNBVLHXr++45Zvb6aoUNYZ3sGROwO4/t4y0JJpHNtVPziFieSOsHICjlgdx/bxh3LcHOClv5d8ScdsOjhT8/qHbM5m8xlVa6kQiL1lqljZNl+VACr8fiewITRmlGaTdkWqArFCaXIhse3eGc6c2oRKcZ+FZFGjtd3VtfHcMmr31/8xH9r0+sUKfnP6FejEJbq3mkoCdDz7o97nUOdTgDtM/l+q1ZrotAiv/whA7LF0vOVff2pJGOziUdCqP4UAqE4ZhnHf/f38PVV1UIz1GRvMBSGFTo7X28DdiyfgWM1UrYDcQauziv7dKd5JM10XpdK5itMj98aJsQOOLOKQYa5+UYre2izIV/yCI+1oO4CR/xcba+KttGm49/4TS0bJu3BI3CVQUV8f5bxdfxfqWZIsEcAc22BMajxlGwr9LEJjLKhI3yq6E/tUQ3fcOy8Fl9KfIAGOKrMbrVe2ICwgCxE+NB2X5zNCFN6Jm1iqC3zHOlRbhzGo0NJduxzCY29ws3NAWJP0v6sdiXBlrw123hf8DHyfX9wWqW/w0LYFytVQoBRg0E7SHsWGf8kSm49FAAet+PzH/swpotl1BkBpyhg3f1k3e+YjhY1CEExKWtCd/66ku/S49KLrGnLKGu6/8fqEA87SV8Cv/fT1lbxFl8E2p1bd97Y6HXle8jI+Mn5JuXB9cNpQugc/960gWlqlKxd4Oq9SoiEJ6gdRBQVC4KFe/n9Bw88GZFHvX5nDAqf2Kv/0MKjJAToqX0HJ9Wz4p9rvJHiXSq3XyNo4soRA1qNuwh5WR2uhDRWPHhPiJvXkod/wp2g253N+EhTKuNY0Ce9Cd0orCTwwOnbtsmir8eplUCcgN3DRQ6ZgT8wItU0Zlf1DTkaB72DP5EahjjFkxwmstaEo9b77ORpE4e7XC6k7G9um9HZQ05NydGjiSAxv/J55yTOhlKsXx8nSVvPGpWp0GaOf0g/5+/oH8H2XsZwbuIoekbV+eFU9SbQu9YzfrBuLWNYAOTrIWut4dlwA+0H3bMyDFsP87e+80ViYEqM9NV+icPj1Q2v4BDYT+RRd9rN9J2Fkp+66ohwXkFFPM5SKrw3QFeP+WC+8stK0fZHtvO74hNt0rbEmy6mEC41U1HeptROPCX3tiF9gG2s+XNfd1J4sn7+Co7fB0kjYHPXXViZcoKXrlXgSwMdEfCLFvVJJwLJYnMwdEFGmN5iGqh3O3DSp94Ikfo0qj2XveS/iM+fA2BP/BVNKEleZTL/KZWqSJHDWXhg4uwNRrqOnbA2AGexnKYOHU/87la4nhNzyRZ2PRI9Jl4gP7kjY+s2DuxzE7F4/IDofLb6z3CZk+jAFQ8jde8nej3ZtX4wp6fMEJibIurL43gzLv2lxU8Jeinrjb4XTUkheui16/ffHS4tZqXJw1N9vgjInMyxck+CbCE8M52SvxCy6RZXvLfcoiEFkweafFUVdspYJZxUWui1cVTrtM9OTXlaZjJJHRbAZi5upru+YgA51OfbSaAWE2KlliWjjI93dOML65huTY051RaQbDHdzckzKGnXQNmnYYar34DsADKFGt6JVsg+Lpldjf14HYDu5t7Eq2x8xr33Sv4nuqep4kExbF/pQX63+xwHWDiasc2E6BLXSiB3NSLgg9h50JFDG7pnvAbAgBm9hFTMsRgvOIz2Rmm/WpVuC3r1eqfVPppNrvL9QJkbvZYeenHL7OGHyUKK4ZWlbVub0VN/Lvq5rb+7kP0E6eJyCPqQOtQwlImQbG2J4UL/ZawPdrfAg5UCvfbWoXUMNYb/Sw8EWiQoqaR0/XwuF/PbTBlKA6nNHGjW6MQK3aYIbQqzp/nw6SRkmi04wwkW7lTbEZVRBiibwezIPT/cAc9McDcs8DoTEnv0UcyoHRib/eWuq174ZUYvQw1i5ltB12YPAJ0hVsz9S7LTS1IH6FcDm2YTCIkC4eYkqQL8KgEYXFR6caUBXq4wvGw9wpmovBpjSD8WyAMx+tfoQnavVdUxkE3yAYEbdJ7WillACQLiQgIH4XLNQhfpTXjsBosomlb2BtCycLhdpW+Iqck+j6Og4cmujKqyxvMtZUxqZPBTjmb//UDmYH6ZIaf4Sk3e97ZpJHl9FCh0WxAds6oTkthVmxm/KLfytdP4C336IdJOyMqyEK5vlfyHXSV6kwPReMtMbZ9chVRItXcuVzs2EVm0R8LMxsoylM9D4lAfx4+HxW/4kN0O5pztDPfn0CN5S9+PDjgv9pNdz14+MdDwmbNAlkm4S0bmGsug38DFw/0rHWIe38yy4G9Zrm9wu7gspJ8Ynbet8CF2OIzn4DAEQceYPsK6+3CwoIK8EnXbV39uN/Ws99dMNsEE1LOzyAKkHBJPgRGw8pHyRyPGaoQAAKL/pWwbW5kiyU418XJpayqwYS2gregHSFxXiHXnifsLPGx8HT351Q+haZCN51cWtYawqvTZYxhN8EcVgq50McIADHevU3qp52UtBZYvzmCR1NGL/6wz5LtLwUEDPz4XuQL+D5Im83AFx8m4XgzWuMXPBK08N8p0MHjrSAlfGDUrd/5QywZA1mYTNKMdhP73q/fMDneLY+tiVZT6mmF/pptDk8/P+wbg0vQqRfcPO1+CWBX5lTFbBw/SM9DcdX8tMm5xOSaBoX/+OUwxvJytgYcB5/KmzkJJBCRieEWl61x2QdAGRv7iHGfcfRGhlwieiAvbFtW/9v9jLPX87kUxAiV/Vhd+TN3yjc2c2RPHerfd6bQ3EYpBbrUAAv+RmD3FNMTx4F7qNLYppNTavWYVTuv+8RbyS4P6ceHlJeHx6t4w8E0Rv2HR7ANl2J9gLI621b3GSshH2RywBh9PzGqBDM+9b5+6mFFI8tRn08gIER9Jv5moFXc/65XwiO2BP8dljp6BZL4pGEsy8HWGii/3CwWb4yEZmZdX7MZFVm/e8pQAdgy3KE7WoHjoKXCow/nQF/b5PT5MKKFHgXUTneYIn7R42tYbYAmDyJZD5Lltug4SWbZjODHssLJVR2GsejDvnl2uLxyKmIwxm5LC14gdsYbGa5X+gfItgpf7qZdxqfBpcofyKP5BOHHxt0flnrFFy2MvTJ7thKJ2l5UBnUINfVXYRdnf81uLFGTp1lhhZNMKRAVP3SK7J73ufQY+oK+EbS7DejgkZB0EWye97n0GPqCj23AN/s327lwfU6E/8DxdQ8CbtvBlMzTI9BfwV1Qis9oTQ4v6fLvT/tkArFPIto/pRNmE6rXNvPYEa7r7l+j/cPL9wqRH8H/54tAWmos2Ey6zHAoOdqH8iAgAAAXyn3BFd/fsDyX1MHAz39zbwKm/+Jpuff3iOd38yobb4s1RX1s9yN9kdH1WN0lyP5kU2I+/1/f/gAJes5idzOYnc8rS3UoCtPt1Ox8DhYRX1P6NTzhREcLSbSBtPzVlP3yoHF5+hzcuDTNaRLfyZ9x8rtTk/hqn9fODR8l4TBjdASdq7aZZQMB6+HgD/kYtaPIn1WgH0lFl8NXIqjCco1QAAAAAAAA==") center / 100% 100% no-repeat;
+  }
+
+  @media (max-width: 820px), (pointer: coarse) {
+    .hand-3d-rig { transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1); }
+    .hand-3d-img { filter: none !important; }
+    .hand-3d-float::before { content: ""; position: absolute; inset: 17% 15%; border-radius: 26%; box-shadow: 0 24px 38px rgba(15, 23, 42, 0.3), 0 6px 16px rgba(30, 69, 214, 0.18); }
+    .hand-3d-shadow, .wallet-3d-aura, .mf-holo-coin-face::before { filter: none !important; }
+    .circuit-path, .circuit-path.active { transition: none; filter: none; }
+    .touch-orb, .touch-orb.mf-mascot-landed { transition: transform 0.35s ease; }
+    .orb-pill, .touch-orb { -webkit-backdrop-filter: none; backdrop-filter: none; }
+    .orb-pill { transition: none; }
+    .mf-bot-3d { filter: none !important; }
+    .wallet-side-left, .wallet-side-right, .radar-sat, .radar-center-ico, .page-3d-orb img, .ledger-wallet-hub img, .lock-3d-shield { filter: drop-shadow(0 8px 8px rgba(30, 69, 214, 0.2)) !important; }
+  }
+  @media (max-width: 600px) { .nav-right { flex-wrap: wrap; justify-content: center; max-width: 100%; } }
+  /* Đủ 5 đồng xu 3D như máy tính, thu nhỏ và đặt ở mép để không che chữ */
+  @media (max-width: 900px) {
+    .mf-hc-1 { top: 1.5%; left: 3%; }
+    .mf-hc-2 { top: 1%; right: 3%; }
+    .mf-hc-3, .mf-hc-4, .mf-hc-5 { display: block; opacity: 0.8; }
+    .mf-hc-3 { --sz: 38px; bottom: 21%; left: 1.5%; }
+    .mf-hc-4 { --sz: 42px; bottom: 20%; right: 1.5%; }
+    .mf-hc-5 { --sz: 34px; top: 47%; left: 3%; }
+  }
+</style>
+<style id="mf-qr-plan-style">
+  /* Hai mã QR theo gói ở trang Gói dịch vụ; nền trắng để luôn quét được khi bật giao diện tối */
+  #payQrImg, #qrZoomImg, .qr-two img { background: #fff; padding: 8px; box-sizing: border-box; }
+  .qr-two { display: flex; flex-direction: column; gap: 10px; }
+  .qr-two.is-locked img { filter: blur(7px); cursor: pointer; }
+  .qr-two figure { margin: 0; text-align: center; }
+  .qr-two figcaption { margin-top: 5px; font-size: 0.78rem; font-weight: 700; color: var(--ink); }
+  @media (max-width: 820px) { .qr-two { flex-direction: row; justify-content: center; } }
+</style>
 </head>
 <body>
 <div id="v28StaffBanner" class="v28-staff-banner" role="status" aria-live="polite">
@@ -7053,9 +7094,6 @@ html[data-theme="dark"] body .toast { background: #1e293b !important; color: #f8
 </dialog>
 
 <main>
-  <!-- Trang chủ app trên điện thoại, nội dung do app-mobile.js vẽ -->
-  <section id="page-app" class="page-view"></section>
-  <section id="page-me" class="page-view"></section>
   <!-- ========== 1. TRANG CHỦ ========== -->
   <section id="page-home" class="page-view active">
     <div class="hero-editorial">
@@ -7168,18 +7206,6 @@ html[data-theme="dark"] body .toast { background: #1e293b !important; color: #f8
             <path id="beam-tr" class="circuit-path" d="M 420 220 C 530 215, 585 135, 685 112" />
             <path id="beam-bl" class="circuit-path" d="M 420 220 C 310 235, 255 315, 165 332" />
             <path id="beam-br" class="circuit-path" d="M 420 220 C 530 235, 585 315, 675 332" />
-            <circle class="circuit-pulse" r="4.5" fill="#2563eb">
-              <animateMotion dur="3.4s" repeatCount="indefinite" path="M 420 220 C 310 215, 255 135, 155 112" />
-            </circle>
-            <circle class="circuit-pulse" r="4.5" fill="#10b981">
-              <animateMotion dur="3.8s" repeatCount="indefinite" begin="0.8s" path="M 420 220 C 530 215, 585 135, 685 112" />
-            </circle>
-            <circle class="circuit-pulse" r="4.5" fill="#6366f1">
-              <animateMotion dur="4.1s" repeatCount="indefinite" begin="1.5s" path="M 420 220 C 310 235, 255 315, 165 332" />
-            </circle>
-            <circle class="circuit-pulse" r="4.5" fill="#f59e0b">
-              <animateMotion dur="3.6s" repeatCount="indefinite" begin="2.1s" path="M 420 220 C 530 235, 585 315, 675 332" />
-            </circle>
           </svg>
 
           <!-- 4 Cục 3D tài chính được bàn tay chạm & kích hoạt -->
@@ -8858,8 +8884,11 @@ function renderAll() {
   renderCharts(totalIn, totalOut);
 }
 
+// Chỉ vẽ biểu đồ ở trang đang mở; goToPage() gọi renderAll() nên mở trang nào thì biểu đồ trang đó được vẽ mới
+const chartOnPage = (id) => typeof Chart !== "undefined" && !!document.getElementById(id)?.closest(".page-view.active");
+
 function renderCharts(totalIn, totalOut) {
-  if (typeof Chart === "undefined") return;
+  if (!chartOnPage("pieChart")) return;
   if (pieChart) pieChart.destroy();
   pieChart = new Chart(document.getElementById("pieChart"), {
     type: "doughnut",
@@ -8904,7 +8933,7 @@ function renderForecastChart() {
     : neg >= 0 ? "Tuần " + (neg + 1) + " có thể thiếu khoảng " + formatVND(Math.round(-f.weeks[neg]))
     : "Theo nhịp thu chi hiện tại, 4 tuần tới chưa thấy thiếu tiền.";
   document.getElementById("fcTip").textContent = "Cách tính: trung bình thu trừ chi mỗi ngày trong 30 ngày qua (" + formatVND(Math.round(f.net)) + "/ngày), kéo dài thêm 4 tuần. Chưa tính mùa vụ.";
-  if (typeof Chart === "undefined") return;
+  if (!chartOnPage("forecastChart")) return;
   if (forecastChart) forecastChart.destroy();
   forecastChart = new Chart(document.getElementById("forecastChart"), {
     type: "line",
@@ -8986,11 +9015,16 @@ goToPage(location.hash.slice(1));
     let autoIndex = 0;
     let autoTimer = null;
 
+    const isTouch = window.matchMedia("(hover: none)").matches;
+    const stageEl = document.getElementById("hero3dStage");
     const activateOrb = (orb) => {
       activeOrb = orb;
       orbs.forEach((o) => o.classList.toggle("touched", o === orb));
       beams.forEach((b) => b.classList.toggle("active", orb && b.id === orb.dataset.beam));
 
+      setTimeout(() => {
+        if (isTouch) handRig.style.transform = `translate3d(${targetTX}px, ${targetTY}px, 0) rotateX(${targetRX}deg) rotateY(${targetRY}deg)`;
+      });
       if (orb) {
         handRig.classList.add("is-touching");
         targetTX = parseFloat(orb.dataset.reachX || "0");
@@ -9007,7 +9041,7 @@ goToPage(location.hash.slice(1));
     const startAutoTouch = () => {
       clearInterval(autoTimer);
       autoTimer = setInterval(() => {
-        if (manualHover) return;
+        if (manualHover || document.hidden || stageEl?.classList.contains("mf-off")) return;
         activateOrb(orbs[autoIndex % orbs.length]);
         autoIndex++;
       }, 2500);
@@ -9017,6 +9051,7 @@ goToPage(location.hash.slice(1));
       orb.addEventListener("mouseenter", () => {
         manualHover = true;
         activateOrb(orb);
+        if (isTouch) setTimeout(() => { manualHover = false; }, 2500); // chạm xong thì nhịp tự động chạy tiếp
       });
       orb.addEventListener("mouseleave", () => {
         manualHover = false;
@@ -9046,10 +9081,10 @@ goToPage(location.hash.slice(1));
     setTimeout(() => { if (!manualHover) activateOrb(orbs[0]); autoIndex = 1; }, 600);
     startAutoTouch();
 
-    const isTouchMobile = window.matchMedia("(pointer: coarse)").matches;
+    const isTouchMobile = isTouch;
     const homePageEl = document.getElementById("page-home");
     const animateHero = () => {
-      if (isTouchMobile) return; // Mobile không dùng nghiêng chuột 3D để giữ 60fps mượt
+      if (isTouchMobile) return; // Điện thoại nghiêng bằng transition trong activateOrb
       if (document.hidden || (homePageEl && !homePageEl.classList.contains("active"))) {
         setTimeout(() => requestAnimationFrame(animateHero), 350);
         return;
@@ -9066,7 +9101,7 @@ goToPage(location.hash.slice(1));
   }
 
   // Hiệu ứng 3D Tilt + Spotlight phản chiếu cho các thẻ (.tilt-3d)
-  document.querySelectorAll(".tilt-3d").forEach((card) => {
+  if (window.matchMedia("(hover: hover)").matches) document.querySelectorAll(".tilt-3d").forEach((card) => {
     card.addEventListener("mousemove", (e) => {
       const rect = card.getBoundingClientRect();
       const px = (e.clientX - rect.left) / rect.width;
@@ -9541,6 +9576,28 @@ goToPage(location.hash.slice(1));
 })();
 </script>
 
+<script>
+// Tách chi tiết đang cử động trong hình SVG (tay, mắt, tia sáng) thành lớp riêng để GPU tự chạy, không phải vẽ lại cả hình
+window.mfLiftSvg = (svg, sels) => {
+  if (!svg) return;
+  const parts = sels.map((s) => svg.querySelector(":scope > " + s)).filter(Boolean);
+  if (!parts.length) return;
+  const vb = svg.viewBox.baseVal, stack = document.createElement("span");
+  const layer = (cls) => { const n = svg.cloneNode(false); n.removeAttribute("id"); n.setAttribute("class", "mf-svg-layer " + cls); stack.appendChild(n); return n; };
+  const boxes = new Map(parts.map((p) => { const b = p.getBBox(); return [p, `${((b.x + b.width / 2 - vb.x) / vb.width) * 100}% ${((b.y + b.height / 2 - vb.y) / vb.height) * 100}%`]; }));
+  stack.className = "mf-svg-stack";
+  let base = null;
+  [...svg.childNodes].forEach((n) => {
+    if (boxes.has(n)) {
+      const l = layer(n.getAttribute("class"));
+      l.style.setProperty("--o", boxes.get(n));
+      n.removeAttribute("class"); l.appendChild(n); base = null;
+    } else { if (!base && n.nodeType === 1) base = layer(""); base?.appendChild(n); }
+  });
+  svg.replaceWith(stack);
+};
+</script>
+
 <!-- CHATBOT 3D TRỢ LÝ MEKONGFLOW -->
 <div class="mf-bot-launcher" id="mfBotLauncher">
   <div class="mf-bot-tip" id="mfBotTip">Hỏi trợ lý MekongFlow</div>
@@ -9679,7 +9736,10 @@ goToPage(location.hash.slice(1));
   };
 
   const setMood = (mood) => {
-    if (floatAv) floatAv.innerHTML = renderBotSVG(mood, "f");
+    if (floatAv) {
+      floatAv.innerHTML = renderBotSVG(mood, "f");
+      window.mfLiftSvg(floatAv.firstElementChild, [".mf-bot-eyes", ".mf-bot-spark"]);
+    }
     if (headAv) headAv.innerHTML = renderBotSVG(mood, "h");
   };
   setMood("happy");
@@ -9688,7 +9748,7 @@ goToPage(location.hash.slice(1));
   const idleMoods = ["happy", "excited", "cool", "grin", "thinking"];
   let idleIdx = 0;
   setInterval(() => {
-    if (!win.classList.contains("is-open") && !toggleBtn.matches(":hover")) {
+    if (!document.hidden && !win.classList.contains("is-open") && !(window.matchMedia("(hover: hover)").matches && toggleBtn.matches(":hover"))) {
       idleIdx = (idleIdx + 1) % idleMoods.length;
       setMood(idleMoods[idleIdx]);
     }
@@ -10377,7 +10437,7 @@ goToPage(location.hash.slice(1));
       : `Khả thi: Số dư cuối Tuần 4 ước đạt ${formatVND(Math.round(endSim))}. Kịch bản nằm trong ngưỡng chịu đựng an toàn của dòng tiền hiện tại.`;
 
     const canvas = document.getElementById("whatIfChart");
-    if (!canvas || typeof Chart === "undefined") return;
+    if (!canvas || !chartOnPage("whatIfChart")) return;
     if (whatIfChart) whatIfChart.destroy();
     whatIfChart = new Chart(canvas, {
       type: "line",
@@ -10667,7 +10727,7 @@ goToPage(location.hash.slice(1));
         : `Phân tích chuyên sâu (${horizonDays} ngày): Ngay cả ở kịch bản Thận trọng, số dư tiền mặt vẫn duy trì dương (${formatVND(endStress)}). Điểm hòa vốn hằng ngày hiện ở mức ${formatVND(dailyBreakeven)}/ngày.`;
     }
 
-    if (typeof Chart === "undefined") return;
+    if (!chartOnPage("v21DeepChart")) return;
     if (deepChart) deepChart.destroy();
     deepChart = new Chart(canvas, {
       type: "line",
@@ -10991,322 +11051,187 @@ goToPage(location.hash.slice(1));
     animEnabled = !animEnabled;
     localStorage.setItem(ANIM_KEY, animEnabled ? "1" : "0");
     applyAnimState();
+    animListeners.forEach((f) => f());
     showToast(animEnabled ? "Đã bật hiệu ứng chuyển động 3D" : "Đã tạm dừng hiệu ứng chuyển động 3D");
   });
 
-  // ===== 1. LOGO 12333 (60Hz Zero-Reflow Cached Geometry + Viewport Pause) =====
+  // Chuyển động được tính sẵn thành khung hình rồi giao cho GPU chạy (Web Animations),
+  // nên không còn JavaScript chạy trong từng khung hình và vẫn mượt khi trang đang bận.
+  const bake = (el, ms, fn, opts) => {
+    const n = Math.max(2, Math.ceil(ms / 32));
+    return el.animate(Array.from({ length: n + 1 }, (_, i) => fn((i / n) * ms)), { duration: ms, fill: "both", ...opts });
+  };
+  const watch = (el, fn) => {
+    if ("IntersectionObserver" in window) new IntersectionObserver((es) => fn(es[es.length - 1].isIntersecting), { rootMargin: "80px" }).observe(el);
+  };
+  const animListeners = [];
+
+  // ===== 1. LOGO 12333 =====
   function initLogo12333(logoEl) {
     const letters = Array.from(logoEl.querySelectorAll(".l3d"));
     if (!letters.length || logoEl.querySelector(".mf-dot-12333")) return;
 
-    const clipWrap = document.createElement("span");
-    clipWrap.className = "mf-logo-word-clip";
-    letters.forEach((el) => clipWrap.appendChild(el));
-    logoEl.appendChild(clipWrap);
-
+    // Khung ngoài trượt trái, chữ bên trong trượt bù phải: cho cùng hình ảnh "kéo chữ vào chấm" mà không phải vẽ lại
+    const clip = document.createElement("span");
+    clip.className = "mf-logo-word-clip";
+    const word = document.createElement("span");
+    word.className = "mf-logo-word";
+    letters.forEach((el) => word.appendChild(el));
+    clip.appendChild(word);
+    logoEl.appendChild(clip);
     const dot = document.createElement("span");
     dot.className = "mf-dot-12333";
     dot.setAttribute("aria-hidden", "true");
     logoEl.appendChild(dot);
 
-    const OPEN_HOLD_MS = 3200;
-    const RETRACT_MS   = 680;
-    const CLOSED_MS    = 380;
-    const PULL_OUT_MS  = 860;
-
-    let phase = "open";
-    let t0 = performance.now();
-    let isVisible = true;
-    let metrics = null;
-
-    const measure = () => {
-      const box = logoEl.getBoundingClientRect();
-      const wordBox = clipWrap.getBoundingClientRect();
-      if (!box.width || !wordBox.width) return;
-      const wRect = letters[letters.length - 1].getBoundingClientRect();
-      const wordLeft = wordBox.left - box.left;
-      const wordW = wordBox.width;
-      metrics = {
-        wordLeft,
-        wordW,
-        startX: Math.max(0, wordLeft - 2),
-        restX: wordLeft + wordW + 5,
-        dotY: (wRect.top - box.top) + wRect.height * 0.54 - 7
-      };
-    };
-
-    if ("ResizeObserver" in window) {
-      const ro = new ResizeObserver(() => measure());
-      ro.observe(logoEl);
-    }
-    window.addEventListener("resize", measure, { passive: true });
-    if ("IntersectionObserver" in window) {
-      const io = new IntersectionObserver((entries) => {
-        isVisible = entries[0]?.isIntersecting ?? true;
-        if (isVisible) measure();
-      }, { threshold: 0.05 });
-      io.observe(logoEl);
-    }
-
+    const OPEN = 3200, RETRACT = 680, CLOSED = 380, PULL = 860, TOTAL = OPEN + RETRACT + CLOSED + PULL;
     const easeInOutCubic = (x) => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
-    const easeOutBack = (x) => {
-      const c1 = 1.35;
-      const c3 = c1 + 1;
-      return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2);
+    const easeOutBack = (x) => 1 + 2.35 * Math.pow(x - 1, 3) + 1.35 * Math.pow(x - 1, 2);
+    let anims = [], visible = true, size = "";
+
+    const build = () => {
+      const key = `${logoEl.offsetWidth}x${logoEl.offsetHeight}x${word.offsetWidth}`;
+      if (!word.offsetWidth || (key === size && anims.length)) return;
+      size = key;
+      const at = anims[0]?.currentTime || 0;
+      anims.forEach((a) => a.cancel());
+      anims = [];
+      const box = logoEl.getBoundingClientRect(), w = word.getBoundingClientRect(), last = letters[letters.length - 1].getBoundingClientRect();
+      const left = w.left - box.left, W = w.width, start = Math.max(0, left - 2), rest = left + W + 5;
+      const y = last.top - box.top + last.height * 0.54 - 7;
+      const hop = (x, sx, sy) => `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) scale(${sx.toFixed(3)}, ${sy.toFixed(3)})`;
+      dot.style.transform = hop(rest, 1, 1);
+      if (!animEnabled) return;
+
+      const state = (t) => {
+        if (t < OPEN) { const s = 1 + Math.sin(t * 0.0045) * 0.08 * Math.min(1, (OPEN - t) / 200); return { cut: 0, shift: 0, op: 1, dot: hop(rest, s, s) }; }
+        t -= OPEN;
+        if (t < RETRACT) {
+          const p = t / RETRACT, e = easeInOutCubic(p), x = rest - (rest - start) * e, b = Math.sin(p * Math.PI);
+          return { cut: Math.max(0, W - Math.max(0, x + 6 - left)) + 6, shift: -e * 10, op: p > 0.92 ? Math.max(0, (1 - p) / 0.08) : 1, dot: hop(x, 1 + b * 0.26, 1 - b * 0.16) };
+        }
+        t -= RETRACT;
+        if (t < CLOSED) { const s = 1 + Math.sin((t / CLOSED) * Math.PI) * 0.16; return { cut: W + 14, shift: -10, op: 0, dot: hop(start, s, 2 - s) }; }
+        const p = Math.min(1, (t - CLOSED) / PULL), x = start + (rest - start) * easeOutBack(p), b = p < 0.85 ? Math.sin(p * Math.PI) : 0;
+        return { cut: p >= 1 ? 0 : Math.max(0, W - Math.max(0, Math.min(W + 6, x + 6 - left))) + 6, shift: -(1 - Math.min(1, p * 1.15)) * 12, op: 1, dot: hop(x, 1 + b * 0.28, 1 - b * 0.16) };
+      };
+      const loop = { iterations: Infinity };
+      anims = [
+        bake(clip, TOTAL, (t) => { const s = state(t); return { transform: `translate3d(${(s.shift - s.cut).toFixed(1)}px, 0, 0)`, opacity: s.op }; }, loop),
+        bake(word, TOTAL, (t) => ({ transform: `translate3d(${state(t).cut.toFixed(1)}px, 0, 0)` }), loop),
+        bake(dot, TOTAL, (t) => ({ transform: state(t).dot }), loop)
+      ];
+      anims.forEach((a) => { a.currentTime = at; if (!visible) a.pause(); });
     };
 
-    function tick(now) {
-      if (document.hidden || !isVisible) {
-        setTimeout(() => requestAnimationFrame(tick), 250);
-        return;
-      }
-      if (!metrics) measure();
-      if (!metrics) { requestAnimationFrame(tick); return; }
-
-      const { wordLeft, wordW, startX, restX, dotY } = metrics;
-
-      if (!animEnabled) {
-        clipWrap.style.clipPath = "none";
-        clipWrap.style.transform = "translate3d(0,0,0)";
-        clipWrap.style.opacity = "1";
-        dot.style.transform = `translate3d(${restX.toFixed(1)}px, ${dotY.toFixed(1)}px, 0) scale(1)`;
-        setTimeout(() => requestAnimationFrame(tick), 300);
-        return;
-      }
-
-      const elapsed = now - t0;
-
-      if (phase === "open") {
-        clipWrap.style.clipPath = "inset(-14px -6px -14px -6px)";
-        clipWrap.style.transform = "translate3d(0,0,0)";
-        clipWrap.style.opacity = "1";
-        const pulse = 1 + Math.sin(elapsed * 0.0045) * 0.08;
-        dot.style.transform = `translate3d(${restX.toFixed(1)}px, ${dotY.toFixed(1)}px, 0) scale(${pulse.toFixed(3)})`;
-        if (elapsed >= OPEN_HOLD_MS) {
-          phase = "retract";
-          t0 = now;
-        }
-      } else if (phase === "retract") {
-        const p = Math.min(1, elapsed / RETRACT_MS);
-        const e = easeInOutCubic(p);
-        const curX = restX - (restX - startX) * e;
-        const visibleW = Math.max(0, (curX + 6) - wordLeft);
-        const rightInset = Math.max(0, wordW - visibleW);
-        clipWrap.style.clipPath = `inset(-14px ${rightInset.toFixed(1)}px -14px -6px)`;
-        const pullShift = -e * 10;
-        clipWrap.style.transform = `translate3d(${pullShift.toFixed(1)}px, 0, 0)`;
-        clipWrap.style.opacity = p > 0.92 ? String(Math.max(0, (1 - p) / 0.08)) : "1";
-
-        const sx = 1 + Math.sin(p * Math.PI) * 0.26;
-        const sy = 1 - Math.sin(p * Math.PI) * 0.16;
-        dot.style.transform = `translate3d(${curX.toFixed(1)}px, ${dotY.toFixed(1)}px, 0) scale(${sx.toFixed(3)}, ${sy.toFixed(3)})`;
-
-        if (p >= 1) {
-          phase = "closed";
-          t0 = now;
-        }
-      } else if (phase === "closed") {
-        clipWrap.style.clipPath = `inset(-14px ${(wordW + 8).toFixed(1)}px -14px -6px)`;
-        clipWrap.style.opacity = "0";
-        const squash = 1 + Math.sin((elapsed / CLOSED_MS) * Math.PI) * 0.16;
-        dot.style.transform = `translate3d(${startX.toFixed(1)}px, ${dotY.toFixed(1)}px, 0) scale(${squash.toFixed(3)}, ${(2 - squash).toFixed(3)})`;
-        if (elapsed >= CLOSED_MS) {
-          phase = "pull";
-          t0 = now;
-        }
-      } else {
-        const p = Math.min(1, elapsed / PULL_OUT_MS);
-        const e = easeOutBack(p);
-        const curX = startX + (restX - startX) * e;
-        const clampedReveal = Math.max(0, Math.min(wordW + 6, (curX + 6) - wordLeft));
-        const rightInset = Math.max(0, wordW - clampedReveal);
-        clipWrap.style.clipPath = `inset(-14px ${rightInset.toFixed(1)}px -14px -6px)`;
-        const emergeShift = -(1 - Math.min(1, p * 1.15)) * 12;
-        clipWrap.style.transform = `translate3d(${emergeShift.toFixed(1)}px, 0, 0)`;
-        clipWrap.style.opacity = "1";
-
-        const sx = p < 0.85 ? 1 + Math.sin(p * Math.PI) * 0.28 : 1;
-        const sy = p < 0.85 ? 1 - Math.sin(p * Math.PI) * 0.16 : 1;
-        dot.style.transform = `translate3d(${curX.toFixed(1)}px, ${dotY.toFixed(1)}px, 0) scale(${sx.toFixed(3)}, ${sy.toFixed(3)})`;
-
-        if (p >= 1) {
-          phase = "open";
-          t0 = now;
-        }
-      }
-      requestAnimationFrame(tick);
-    }
-
-    logoEl.addEventListener("mouseenter", () => {
-      measure();
-      if (phase === "open") {
-        phase = "retract";
-        t0 = performance.now();
-      }
-    });
-
-    requestAnimationFrame(tick);
+    if ("ResizeObserver" in window) new ResizeObserver(build).observe(logoEl);
+    document.fonts?.ready.then(build);
+    watch(logoEl, (v) => { visible = v; if (v) build(); anims.forEach((a) => (v ? a.play() : a.pause())); });
+    animListeners.push(() => { size = ""; build(); });
+    logoEl.addEventListener("mouseenter", () => { if (anims.length && anims[0].currentTime % TOTAL < OPEN) anims.forEach((a) => { a.currentTime = OPEN; }); });
+    build();
   }
   document.querySelectorAll(".logo-text-3d").forEach(initLogo12333);
 
-  // ===== 2. DEDICATED MASCOT JUMPING (60Hz Zero-Reflow Cached Targets + Viewport Pause) =====
+  // ===== 2. NHÂN VẬT NHẢY GIỮA CÁC KHỐI 3D + CHẤM SÁNG TRÊN ĐƯỜNG NỐI =====
   function initHeroJumpingMascot() {
     const stage = document.getElementById("hero3dStage");
     const mascot = document.getElementById("mfStageMascot");
-    const homePage = document.getElementById("page-home");
     if (!stage || !mascot) return;
+    window.mfLiftSvg?.(mascot.querySelector("svg"), [".ms-arm-l", ".ms-arm-r", ".ms-eyes"]);
 
-    let cachedTargets = null;
-    let isStageVisible = true;
+    const IDLE = 1250, JUMP = 760;
+    const orbs = [".orb-tl", null, ".orb-tr", ".orb-br", ".orb-bl"].map((s) => s && stage.querySelector(s));
+    let targets = null, cur = 0, next = 1, queued = null, anim = null, state = "idle", visible = true, landed = null;
 
-    const measureTargets = () => {
-      const sRect = stage.getBoundingClientRect();
-      if (!sRect.width || !sRect.height) return;
-      const orbTL = stage.querySelector(".orb-tl");
-      const orbTR = stage.querySelector(".orb-tr");
-      const orbBR = stage.querySelector(".orb-br");
-      const orbBL = stage.querySelector(".orb-bl");
-      const centerEl = stage.querySelector(".hero-hand-wrap") || stage.querySelector(".hand-glass-card");
-      const mW = mascot.offsetWidth || 56;
-
-      const toPos = (el, fallbackX, fallbackY, yOffset = -44) => {
-        if (!el) return { x: fallbackX, y: fallbackY, el: null };
-        const r = el.getBoundingClientRect();
-        return {
-          x: r.left - sRect.left + r.width / 2 - mW / 2,
-          y: r.top - sRect.top + yOffset,
-          el
-        };
-      };
-
-      cachedTargets = [
-        toPos(orbTL, sRect.width * 0.18, sRect.height * 0.15, -42),
-        toPos(centerEl, sRect.width * 0.5 - mW / 2, sRect.height * 0.22, -44),
-        toPos(orbTR, sRect.width * 0.80, sRect.height * 0.15, -42),
-        toPos(orbBR, sRect.width * 0.78, sRect.height * 0.62, -42),
-        toPos(orbBL, sRect.width * 0.20, sRect.height * 0.62, -42)
-      ];
+    const measure = () => {
+      const s = stage.getBoundingClientRect();
+      if (!s.width || !s.height) return (targets = null);
+      const mW = mascot.offsetWidth || 56, center = stage.querySelector(".hero-hand-wrap") || stage.querySelector(".hand-glass-card");
+      const pos = (el, x, y, dy) => { if (!el) return { x, y }; const r = el.getBoundingClientRect(); return { x: r.left - s.left + r.width / 2 - mW / 2, y: r.top - s.top + dy }; };
+      targets = [pos(orbs[0], s.width * 0.18, s.height * 0.15, -42), pos(center, s.width * 0.5 - mW / 2, s.height * 0.22, -44), pos(orbs[2], s.width * 0.8, s.height * 0.15, -42), pos(orbs[3], s.width * 0.78, s.height * 0.62, -42), pos(orbs[4], s.width * 0.2, s.height * 0.62, -42)];
+    };
+    const tf = (x, y, r, sx, sy) => ({ transform: `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) rotate(${r.toFixed(1)}deg) scale(${sx.toFixed(3)}, ${sy.toFixed(3)})` });
+    const play = (ms, fn, done) => {
+      const old = anim;
+      anim = bake(mascot, ms, fn);
+      anim.onfinish = done;
+      if (old) { old.onfinish = null; old.cancel(); }
+      if (!visible) anim.pause();
+    };
+    const idle = () => {
+      state = "idle";
+      mascot.classList.remove("is-airborne");
+      const p = targets[cur];
+      play(IDLE, (t) => {
+        const l = t < 180 ? Math.sin((t / 180) * Math.PI) : 0, end = Math.min(1, (IDLE - t) / 200);
+        return tf(p.x, p.y + Math.sin(t * 0.008) * 3.5 * end, Math.sin(t * 0.005) * 4 * end, 1 + l * 0.22, 1 - l * 0.2);
+      }, () => { next = queued ?? (cur + 1) % targets.length; queued = null; jump(); });
+    };
+    const jump = () => {
+      state = "jump";
+      mascot.classList.add("is-airborne");
+      const a = targets[cur], b = targets[next], arc = Math.min(115, Math.max(58, Math.hypot(b.x - a.x, b.y - a.y) * 0.32)), dir = b.x >= a.x ? 1 : -1;
+      play(JUMP, (t) => {
+        const p = t / JUMP, e = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2, s = Math.sin(p * Math.PI);
+        return tf(a.x + (b.x - a.x) * e, a.y + (b.y - a.y) * e - s * arc, dir * s * 16, 1 - s * 0.1, 1 + s * 0.14);
+      }, () => {
+        cur = next;
+        landed?.classList.remove("mf-mascot-landed");
+        landed = orbs[cur];
+        landed?.classList.add("mf-mascot-landed");
+        idle();
+      });
     };
 
-    if ("ResizeObserver" in window) {
-      const ro = new ResizeObserver(() => measureTargets());
-      ro.observe(stage);
-    }
-    window.addEventListener("resize", measureTargets, { passive: true });
-    if ("IntersectionObserver" in window) {
-      const io = new IntersectionObserver((entries) => {
-        isStageVisible = entries[0]?.isIntersecting ?? true;
-        if (isStageVisible) measureTargets();
-      }, { threshold: 0.05 });
-      io.observe(stage);
-    }
+    // Chấm sáng chạy dọc 4 đường nối
+    const svg = stage.querySelector(".circuit-path")?.ownerSVGElement;
+    const beams = [["beam-tl", "#3b82f6", 3400, 0], ["beam-tr", "#10b981", 3800, 800], ["beam-bl", "#6366f1", 4100, 1500], ["beam-br", "#f59e0b", 3600, 2100]];
+    let pulses = [];
+    const buildPulses = () => {
+      pulses.forEach((a) => { a.effect.target.remove(); a.cancel(); });
+      pulses = [];
+      const m = svg?.getScreenCTM(), host = svg?.parentElement;
+      if (!m || !animEnabled) return;
+      const h = host.getBoundingClientRect();
+      beams.forEach(([id, color, ms, delay]) => {
+        const path = document.getElementById(id);
+        if (!path?.getTotalLength) return;
+        const len = path.getTotalLength(), s = document.createElement("span");
+        s.className = "mf-pulse"; s.setAttribute("aria-hidden", "true"); s.style.background = color;
+        svg.after(s);
+        const pt = (f) => { const q = path.getPointAtLength(len * f).matrixTransform(m); return { transform: `translate3d(${(q.x - h.left).toFixed(1)}px, ${(q.y - h.top).toFixed(1)}px, 0)` }; };
+        s.style.transform = pt(0).transform;
+        const a = s.animate(Array.from({ length: 25 }, (_, i) => pt(i / 24)), { duration: ms, delay, iterations: Infinity });
+        if (!visible) a.pause();
+        pulses.push(a);
+      });
+    };
 
-    let curIdx = 0;
-    let nextIdx = 1;
-    let queuedIdx = null;
-    let state = "idle";
-    let t0 = performance.now();
-    const IDLE_MS = 1250;
-    const JUMP_MS = 760;
-    let lastLandedEl = null;
-
-    function highlightTarget(el) {
-      if (lastLandedEl && lastLandedEl !== el) lastLandedEl.classList.remove("mf-mascot-landed");
-      if (el && el.classList.contains("touch-orb")) {
-        el.classList.add("mf-mascot-landed");
-        lastLandedEl = el;
-      }
-    }
-
-    const orbSelectors = [".orb-tl", ".orb-tr", ".orb-br", ".orb-bl"];
-    const orbIdxMap = { ".orb-tl": 0, ".orb-tr": 2, ".orb-br": 3, ".orb-bl": 4 };
-    orbSelectors.forEach((sel) => {
-      const el = stage.querySelector(sel);
-      if (el) {
-        el.addEventListener("pointerenter", () => {
-          const targetI = orbIdxMap[sel];
-          if (targetI !== curIdx) {
-            queuedIdx = targetI;
-            if (state === "idle") {
-              nextIdx = targetI;
-              queuedIdx = null;
-              state = "jump";
-              t0 = performance.now();
-            }
-          }
-        }, { passive: true });
-      }
-    });
-
-    function tick(now) {
-      if (document.hidden || !isStageVisible || (homePage && !homePage.classList.contains("active"))) {
-        setTimeout(() => requestAnimationFrame(tick), 280);
-        return;
-      }
-      if (!cachedTargets) measureTargets();
-      if (!cachedTargets) { requestAnimationFrame(tick); return; }
-      if (!mascot.classList.contains("is-ready")) mascot.classList.add("is-ready");
-
-      if (!animEnabled) {
-        const pt = cachedTargets[curIdx];
-        mascot.classList.remove("is-airborne");
-        mascot.style.transform = `translate3d(${pt.x.toFixed(1)}px, ${pt.y.toFixed(1)}px, 0)`;
-        setTimeout(() => requestAnimationFrame(tick), 300);
-        return;
-      }
-
-      const elapsed = now - t0;
-      if (state === "idle") {
-        const pt = cachedTargets[curIdx];
-        mascot.classList.remove("is-airborne");
-        const bob = Math.sin(elapsed * 0.008) * 3.5;
-        const tilt = Math.sin(elapsed * 0.005) * 4;
-        let sx = 1, sy = 1;
-        if (elapsed < 180) {
-          const lp = elapsed / 180;
-          sx = 1 + Math.sin(lp * Math.PI) * 0.22;
-          sy = 1 - Math.sin(lp * Math.PI) * 0.2;
-        }
-        mascot.style.transform = `translate3d(${pt.x.toFixed(1)}px, ${(pt.y + bob).toFixed(1)}px, 0) rotate(${tilt.toFixed(1)}deg) scale(${sx.toFixed(3)}, ${sy.toFixed(3)})`;
-
-        if (elapsed >= IDLE_MS) {
-          nextIdx = queuedIdx !== null ? queuedIdx : (curIdx + 1) % cachedTargets.length;
-          queuedIdx = null;
-          state = "jump";
-          t0 = now;
-        }
-      } else {
-        const from = cachedTargets[curIdx];
-        const to = cachedTargets[nextIdx];
-        const p = Math.min(1, elapsed / JUMP_MS);
-        mascot.classList.add("is-airborne");
-
-        const ease = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
-        const x = from.x + (to.x - from.x) * ease;
-        const linearY = from.y + (to.y - from.y) * ease;
-        const dist = Math.hypot(to.x - from.x, to.y - from.y);
-        const arcH = Math.min(115, Math.max(58, dist * 0.32));
-        const y = linearY - Math.sin(p * Math.PI) * arcH;
-
-        const dir = to.x >= from.x ? 1 : -1;
-        const rot = dir * Math.sin(p * Math.PI) * 16;
-        const sx = 1 - Math.sin(p * Math.PI) * 0.1;
-        const sy = 1 + Math.sin(p * Math.PI) * 0.14;
-        mascot.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) rotate(${rot.toFixed(1)}deg) scale(${sx.toFixed(3)}, ${sy.toFixed(3)})`;
-
-        if (p >= 1) {
-          curIdx = nextIdx;
-          state = "idle";
-          t0 = now;
-          highlightTarget(cachedTargets[curIdx].el);
-        }
-      }
-      requestAnimationFrame(tick);
-    }
-
-    requestAnimationFrame(tick);
+    const reset = () => {
+      measure();
+      if (!targets) return;
+      mascot.classList.add("is-ready");
+      buildPulses();
+      if (animEnabled) return idle();
+      if (anim) { anim.onfinish = null; anim.cancel(); anim = null; }
+      mascot.classList.remove("is-airborne");
+      mascot.style.transform = tf(targets[cur].x, targets[cur].y, 0, 1, 1).transform;
+    };
+    let w = 0;
+    new ResizeObserver(() => { if (stage.offsetWidth && stage.offsetWidth !== w) { w = stage.offsetWidth; reset(); } }).observe(stage);
+    watch(stage, (v) => { visible = v; [anim, ...pulses].forEach((a) => a && (v ? a.play() : a.pause())); });
+    animListeners.push(reset);
+    orbs.forEach((el, i) => el?.addEventListener("pointerenter", () => {
+      if (i === cur || !targets || !animEnabled) return;
+      if (state === "idle") { next = i; jump(); } else queued = i;
+    }, { passive: true }));
   }
   initHeroJumpingMascot();
+
+  // Hiệu ứng ở phần đang ngoài màn hình thì tạm dừng, cuộn tới mới chạy tiếp
+  document.querySelectorAll(".hero-3d-stage, .mf-holo-coins-layer, .marquee-wrap, .phone-frame, .wallet-3d-stage, .ledger-wallet-hub, .radar-visual-stage, .page-3d-orb, .lock-box").forEach((el) =>
+    watch(el, (v) => el.classList.toggle("mf-off", !v)));
 
   // ===== 3. SUBTLE MOUSE PARALLAX FOR HOLOGRAPHIC COINS =====
   const heroEl = document.querySelector(".hero-editorial");
@@ -12791,6 +12716,5 @@ goToPage(location.hash.slice(1));
 })();
 </script>
 <script src="qrcode.js"></script>
-<script src="app-mobile.js"></script>
 </body>
 </html>

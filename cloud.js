@@ -162,14 +162,38 @@ const SUPABASE_KEY = "sb_publishable_Z259HvuSXwVQuhroQ8MZ9w_f8iV081n";
     }, 5000);
   };
 
+  // Mã dự phòng vẽ ngay trên máy theo chuẩn VietQR (thư viện qrcode.js)
+  const tlv = (id, v) => id + String(v.length).padStart(2, "0") + v;
+  const crc = (s) => {
+    let c = 0xffff;
+    for (const ch of s) { c ^= ch.charCodeAt(0) << 8; for (let i = 0; i < 8; i++) c = (c & 0x8000 ? (c << 1) ^ 0x1021 : c << 1) & 0xffff; }
+    return c.toString(16).toUpperCase().padStart(4, "0");
+  };
+  const vietQrText = (bin, stk, amount, memo) => {
+    const s = tlv("00", "01") + tlv("01", amount ? "12" : "11") +
+      tlv("38", tlv("00", "A000000727") + tlv("01", tlv("00", bin) + tlv("01", stk)) + tlv("02", "QRIBFTTA")) +
+      tlv("53", "704") + (amount ? tlv("54", String(amount)) : "") + tlv("58", "VN") + (memo ? tlv("62", tlv("08", memo)) : "") + "6304";
+    return s + crc(s);
+  };
+  const qrOf = (text) => { const q = qrcode(0, "M"); q.addData(text); q.make(); return q; };
+  const qrCanvas = (text, lines) => {
+    const q = qrOf(text), n = q.getModuleCount(), c = document.createElement("canvas"), g = c.getContext("2d");
+    c.width = 720; c.height = 900; g.fillStyle = "#fff"; g.fillRect(0, 0, 720, 900); g.fillStyle = "#000";
+    const u = Math.floor(560 / n), o = Math.round((720 - u * n) / 2);
+    for (let r = 0; r < n; r++) for (let i = 0; i < n; i++) if (q.isDark(r, i)) g.fillRect(o + i * u, 70 + r * u, u, u);
+    g.textAlign = "center"; g.fillStyle = "#111827";
+    lines.forEach((t, i) => { g.font = (i ? "500 30px" : "700 50px") + " system-ui, sans-serif"; g.fillText(t, 360, 720 + (i ? 14 + i * 46 : 0)); });
+    return c;
+  };
+
   // Ảnh VietQR đúng mẫu, điền sẵn giá gói. Không tải được ảnh (mất mạng, bị chặn) thì tự vẽ mã ngay trên máy.
   const showVietQR = (img, plan, memo = "") => {
     const { name, price, amount } = PLANS[plan];
     img.alt = `VietQR gói ${name} ${price}`;
     img.onerror = () => {
       img.onerror = null;
-      const draw = () => { if (window.mfQrPng) img.src = window.mfQrPng(window.mfVietQR("970432", "0911142446", amount, memo), [price, "VPBank · 0911142446", "NGO LY HUYNH PHAT", memo || `Gói ${name} 1 tháng`]); };
-      window.mfQrPng ? draw() : window.addEventListener("load", draw, { once: true });
+      const draw = () => { if (window.qrcode) img.src = qrCanvas(vietQrText("970432", "0911142446", amount, memo), [price, "VPBank · 0911142446", "NGO LY HUYNH PHAT", memo || `Gói ${name} 1 tháng`]).toDataURL("image/png"); };
+      window.qrcode ? draw() : window.addEventListener("load", draw, { once: true });
     };
     const url = `https://img.vietqr.io/image/970432-0911142446-compact2.svg?amount=${amount}${memo ? "&addInfo=" + encodeURIComponent(memo) : ""}&accountName=NGO%20LY%20HUYNH%20PHAT`;
     if (img.src !== url) img.src = url; // VietQR giới hạn số lần gọi, không tải lại ảnh đang có
