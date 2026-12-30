@@ -1,6 +1,16 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
+    <script>
+      // GitHub hay làm phẳng thư mục khi tải lên: ảnh không có ở chỗ này thì tự tìm ở chỗ kia (ngoài cùng <-> assets <-> assets/icons)
+      addEventListener("error", (e) => {
+        const i = e.target; if (i.tagName !== "IMG" || i.dataset.triedAlt === "done") return;
+        const src = i.getAttribute("src") || "", f = src.split("/").pop(); if (!/^[\w-]+\.(webp|png|jpg)$/.test(f) || /^(https?:|data:)/.test(src)) return;
+        const all = [f, "assets/" + f, "assets/icons/" + f], n = Number(i.dataset.triedAlt || 0);
+        if (n >= all.length) { i.dataset.triedAlt = "done"; return; }
+        i.dataset.triedAlt = n + 1; i.src = all[n];
+      }, true);
+    </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Sổ thu chi miễn phí cho hộ kinh doanh – MekongFlow</title>
@@ -8,7 +18,7 @@
     <meta property="og:description" content="Ghi thu chi, xem dự báo số dư, xuất báo cáo ngay trên điện thoại." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://mekongflow-web.vercel.app/" />
-    <meta property="og:image" content="https://mekongflow-web.vercel.app/assets/og-image.jpg" />
+    <meta property="og:image" content="https://mekongflow-web.vercel.app/og-image.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:locale" content="vi_VN" />
@@ -7219,25 +7229,25 @@ html[data-theme="dark"] body .toast { background: #1e293b !important; color: #f8
           <!-- 4 Cục 3D tài chính được bàn tay chạm & kích hoạt -->
           <button type="button" class="touch-orb orb-tl" data-beam="beam-tl" data-reach-x="-26" data-reach-y="-16" data-rot-y="-18" data-rot-x="14" data-go="overview">
             <span class="touch-ripple" aria-hidden="true"></span>
-            <img src="assets/3d-growth.webp" alt="Tăng trưởng dòng tiền 3D" />
+            <img src="3d-growth.webp" alt="Tăng trưởng dòng tiền 3D" />
             <span class="orb-pill">Tăng trưởng +10.7%</span>
           </button>
 
           <button type="button" class="touch-orb orb-tr" data-beam="beam-tr" data-reach-x="26" data-reach-y="-16" data-rot-y="18" data-rot-x="14" data-go="stats">
             <span class="touch-ripple" aria-hidden="true"></span>
-            <img src="assets/3d-candlestick.webp" alt="Biểu đồ nến 3D" />
+            <img src="3d-candlestick.webp" alt="Biểu đồ nến 3D" />
             <span class="orb-pill">Thống kê thu/chi</span>
           </button>
 
           <button type="button" class="touch-orb orb-bl" data-beam="beam-bl" data-reach-x="-24" data-reach-y="16" data-rot-y="-16" data-rot-x="-14" data-go="ledger">
             <span class="touch-ripple" aria-hidden="true"></span>
-            <img src="assets/3d-report.webp" alt="Sổ thu chi 3D" />
+            <img src="3d-report.webp" alt="Sổ thu chi 3D" />
             <span class="orb-pill">Sổ thu/chi nhanh</span>
           </button>
 
           <button type="button" class="touch-orb orb-br" data-beam="beam-br" data-reach-x="24" data-reach-y="16" data-rot-y="16" data-rot-x="-14" data-go="forecast">
             <span class="touch-ripple" aria-hidden="true"></span>
-            <img src="assets/3d-target.webp" alt="Dự báo mục tiêu 3D" />
+            <img src="3d-target.webp" alt="Dự báo mục tiêu 3D" />
             <span class="orb-pill">Mục tiêu & Dự báo</span>
           </button>
 
@@ -7245,7 +7255,7 @@ html[data-theme="dark"] body .toast { background: #1e293b !important; color: #f8
           <div class="hand-3d-rig" id="hand3dRig" title="Chạm vào các khối 3D xung quanh">
             <div class="hand-3d-float">
               <div class="hand-touch-wave" aria-hidden="true"></div>
-              <img src="assets/3d-hand-hero.webp" alt="Bàn tay 3D quản lý tài chính MekongFlow" class="hand-3d-img" />
+              <img src="3d-hand-hero.webp" alt="Bàn tay 3D quản lý tài chính MekongFlow" class="hand-3d-img" />
             </div>
           </div>
 
@@ -7257,54 +7267,54 @@ html[data-theme="dark"] body .toast { background: #1e293b !important; color: #f8
       <div class="marquee-wrap">
         <div class="marquee-track">
           <div class="strip-card card-dark">
-            <img src="assets/3d-report.webp" class="strip-3d-ico" alt="" /><span class="strip-num">01</span>
+            <img src="3d-report.webp" class="strip-3d-ico" alt="" /><span class="strip-num">01</span>
             <h3>Ghi chép nhanh</h3>
             <p>Nói một câu hoặc điền vài ô là xong một khoản.</p>
           </div>
           <div class="strip-card card-cobalt">
-            <img src="assets/3d-shield.webp" class="strip-3d-ico" alt="" /><span class="strip-num">02</span>
+            <img src="3d-shield.webp" class="strip-3d-ico" alt="" /><span class="strip-num">02</span>
             <h3>Tách ví rõ ràng</h3>
             <p>Phân biệt rạch ròi tiền buôn bán và tiền gia đình.</p>
           </div>
           <div class="strip-card card-light">
-            <img src="assets/3d-target.webp" class="strip-3d-ico" alt="" /><span class="strip-num">03</span>
+            <img src="3d-target.webp" class="strip-3d-ico" alt="" /><span class="strip-num">03</span>
             <h3>Mốc thuế 1 tỷ</h3>
             <p>Theo dõi doanh thu lũy kế theo quy định tự kê khai 2026.</p>
           </div>
           <div class="strip-card card-amber">
-            <img src="assets/3d-candlestick.webp" class="strip-3d-ico" alt="" /><span class="strip-num">04</span>
+            <img src="3d-candlestick.webp" class="strip-3d-ico" alt="" /><span class="strip-num">04</span>
             <h3>Dự báo 30 ngày</h3>
             <p>Cảnh báo sớm tuần thiếu vốn nhập hàng theo mùa vụ ĐBSCL.</p>
           </div>
           <div class="strip-card card-slate">
-            <img src="assets/3d-growth.webp" class="strip-3d-ico" alt="" /><span class="strip-num">05</span>
+            <img src="3d-growth.webp" class="strip-3d-ico" alt="" /><span class="strip-num">05</span>
             <h3>Hồ sơ vay vốn</h3>
             <p>Xuất báo cáo 6–12 tháng minh bạch để làm việc với ngân hàng.</p>
           </div>
 
           <!-- Bản sao nối đuôi để trượt vô tận mượt mà -->
           <div class="strip-card card-dark" aria-hidden="true">
-            <img src="assets/3d-report.webp" class="strip-3d-ico" alt="" /><span class="strip-num">01</span>
+            <img src="3d-report.webp" class="strip-3d-ico" alt="" /><span class="strip-num">01</span>
             <h3>Ghi chép nhanh</h3>
             <p>Nói một câu hoặc điền vài ô là xong một khoản.</p>
           </div>
           <div class="strip-card card-cobalt" aria-hidden="true">
-            <img src="assets/3d-shield.webp" class="strip-3d-ico" alt="" /><span class="strip-num">02</span>
+            <img src="3d-shield.webp" class="strip-3d-ico" alt="" /><span class="strip-num">02</span>
             <h3>Tách ví rõ ràng</h3>
             <p>Phân biệt rạch ròi tiền buôn bán và tiền gia đình.</p>
           </div>
           <div class="strip-card card-light" aria-hidden="true">
-            <img src="assets/3d-target.webp" class="strip-3d-ico" alt="" /><span class="strip-num">03</span>
+            <img src="3d-target.webp" class="strip-3d-ico" alt="" /><span class="strip-num">03</span>
             <h3>Mốc thuế 1 tỷ</h3>
             <p>Theo dõi doanh thu lũy kế theo quy định tự kê khai 2026.</p>
           </div>
           <div class="strip-card card-amber" aria-hidden="true">
-            <img src="assets/3d-candlestick.webp" class="strip-3d-ico" alt="" /><span class="strip-num">04</span>
+            <img src="3d-candlestick.webp" class="strip-3d-ico" alt="" /><span class="strip-num">04</span>
             <h3>Dự báo 30 ngày</h3>
             <p>Cảnh báo sớm tuần thiếu vốn nhập hàng theo mùa vụ ĐBSCL.</p>
           </div>
           <div class="strip-card card-slate" aria-hidden="true">
-            <img src="assets/3d-growth.webp" class="strip-3d-ico" alt="" /><span class="strip-num">05</span>
+            <img src="3d-growth.webp" class="strip-3d-ico" alt="" /><span class="strip-num">05</span>
             <h3>Hồ sơ vay vốn</h3>
             <p>Xuất báo cáo 6–12 tháng minh bạch để làm việc với ngân hàng.</p>
           </div>
@@ -7317,8 +7327,8 @@ html[data-theme="dark"] body .toast { background: #1e293b !important; color: #f8
       <div class="container">
         <h2 class="serif-title serif-white">Mọi dòng tiền, <em>trong túi bạn.</em></h2>
         <div class="cobalt-showcase">
-          <img src="assets/3d-shield.webp" class="cobalt-3d-deco cobalt-3d-left" alt="" aria-hidden="true" />
-          <img src="assets/3d-target.webp" class="cobalt-3d-deco cobalt-3d-right" alt="" aria-hidden="true" />
+          <img src="3d-shield.webp" class="cobalt-3d-deco cobalt-3d-left" alt="" aria-hidden="true" />
+          <img src="3d-target.webp" class="cobalt-3d-deco cobalt-3d-right" alt="" aria-hidden="true" />
           <div class="bg-grid-tiles">
             <div class="tile"><span>Doanh thu ngày</span><strong>+4.250.000đ</strong></div>
             <div class="tile"><span>Nhập hàng</span><strong>-1.370.000đ</strong></div>
@@ -7355,14 +7365,14 @@ html[data-theme="dark"] body .toast { background: #1e293b !important; color: #f8
       </div>
       <div class="split-cards">
         <div class="clean-card clickable tilt-3d" data-go="ledger">
-          <img src="assets/3d-report.webp" class="card-3d-badge" alt="Sổ thu chi 3D" />
+          <img src="3d-report.webp" class="card-3d-badge" alt="Sổ thu chi 3D" />
           <span class="mini-label">Gói FREE • 0đ/tháng</span>
           <h3>Đủ dùng để ghi sổ hằng ngày</h3>
           <p>Quản lý thu chi (Thêm – Sửa – Xóa), tìm kiếm, lọc theo tháng, lưu tự động và xem biểu đồ tròn/cột.</p>
           <span class="card-link">Vào Sổ thu/chi →</span>
         </div>
         <div class="clean-card clean-card-cobalt clickable tilt-3d" data-go="pricing">
-          <img src="assets/3d-target.webp" class="card-3d-badge" alt="Dự báo dòng tiền 3D" />
+          <img src="3d-target.webp" class="card-3d-badge" alt="Dự báo dòng tiền 3D" />
           <span class="mini-label label-white">Gói PRO • Dùng thử miễn phí 7 ngày</span>
           <h3>Biết trước ngày thiếu tiền</h3>
           <p>Mở khóa dự báo thiếu hụt 30 ngày, theo dõi sát mốc doanh thu 1 tỷ và xuất Hồ sơ dòng tiền ngân hàng.</p>
@@ -7681,7 +7691,7 @@ html[data-theme="dark"] body .toast { background: #1e293b !important; color: #f8
       <div class="sub-3d-banner">
         <div class="ledger-3d-deck">
           <div class="ledger-wallet-hub">
-            <img src="assets/3d-glass-wallet.webp" alt="Ví kính 3D MekongFlow" />
+            <img src="3d-glass-wallet.webp" alt="Ví kính 3D MekongFlow" />
           </div>
           <div>
             <p class="eyebrow">Thao tác nhanh 3D</p>
@@ -8119,7 +8129,7 @@ html[data-theme="dark"] body .toast { background: #1e293b !important; color: #f8
             <img src="assets/icons/ico-megaphone.png" class="radar-center-ico" alt="Radar dự báo 3D" />
             <img src="assets/icons/ico-bank.png" class="radar-sat radar-sat-1" alt="" aria-hidden="true" />
             <img src="assets/icons/ico-vault.png" class="radar-sat radar-sat-2" alt="" aria-hidden="true" />
-            <img src="assets/3d-target.webp" class="radar-sat radar-sat-3" alt="" aria-hidden="true" />
+            <img src="3d-target.webp" class="radar-sat radar-sat-3" alt="" aria-hidden="true" />
           </div>
           <div>
             <p class="eyebrow">Cảnh báo sớm thiếu tiền</p>
@@ -8344,7 +8354,7 @@ html[data-theme="dark"] body .toast { background: #1e293b !important; color: #f8
       <div class="pro-lock-wrap" id="proLockWrap">
         <div class="pro-overlay">
           <div class="lock-box">
-            <img src="assets/3d-shield.webp" class="lock-3d-shield" alt="MekongFlow Pro 3D" />
+            <img src="3d-shield.webp" class="lock-3d-shield" alt="MekongFlow Pro 3D" />
             <p class="eyebrow">MekongFlow Pro</p>
             <h2 class="serif-title serif-sm">Mở khóa dự báo dòng tiền</h2>
             <p class="muted" id="lockText" style="margin:0.75rem 0 1.25rem;"></p>
