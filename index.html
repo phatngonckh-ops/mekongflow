@@ -3,9 +3,17 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>MekongFlow – Quản lý dòng tiền hộ kinh doanh ĐBSCL</title>
+    <title>Sổ thu chi miễn phí cho hộ kinh doanh – MekongFlow</title>
     <meta property="og:title" content="MekongFlow – Sổ thu chi cho hộ kinh doanh" />
     <meta property="og:description" content="Ghi thu chi, xem dự báo số dư, xuất báo cáo ngay trên điện thoại." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://mekongflow-web.vercel.app/" />
+    <meta property="og:image" content="https://mekongflow-web.vercel.app/assets/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="vi_VN" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://mekongflow-web.vercel.app/" />
     <meta name="theme-color" content="#1e45d6" />
     <link rel="manifest" href="manifest.json" />
     <link rel="icon" href="icon.svg" type="image/svg+xml" />
@@ -6868,7 +6876,7 @@ html[data-theme="dark"] body .toast { background: #1e293b !important; color: #f8
         <span class="auth-badge-mini hidden" id="authHeaderBadge">FREE</span>
       </button>
       <button type="button" class="admin-nav-btn hidden" id="adminHeaderBtn">Duyệt PRO</button>
-      <button class="cloud-trial-btn" data-go="pricing" id="headerPlanBtn" aria-label="Dùng thử miễn phí">
+      <button class="cloud-trial-btn" data-go="pricing" data-trial id="headerPlanBtn" aria-label="Dùng thử miễn phí">
         <span class="cloud-btn-core">
           <span class="cloud-spark">✦</span>
           <span id="headerPlanText">FREE TRIAL</span>
@@ -6959,7 +6967,7 @@ html[data-theme="dark"] body .toast { background: #1e293b !important; color: #f8
           <li>
             <button type="button" class="mega-link" id="megaAccountingBtn">
               <span>Bảng CĐKT & Lưu chuyển tiền tệ</span>
-              <span class="mega-soon" style="background:rgba(30,69,214,0.14);color:#1e45d6;">Pro AI</span>
+              <span class="mega-soon" style="background:rgba(30,69,214,0.14);color:#1e45d6;">Pro</span>
             </button>
           </li>
           <li>
@@ -7211,25 +7219,25 @@ html[data-theme="dark"] body .toast { background: #1e293b !important; color: #f8
           <!-- 4 Cục 3D tài chính được bàn tay chạm & kích hoạt -->
           <button type="button" class="touch-orb orb-tl" data-beam="beam-tl" data-reach-x="-26" data-reach-y="-16" data-rot-y="-18" data-rot-x="14" data-go="overview">
             <span class="touch-ripple" aria-hidden="true"></span>
-            <img src="assets/3d-growth.png" alt="Tăng trưởng dòng tiền 3D" />
+            <img src="assets/3d-growth.webp" alt="Tăng trưởng dòng tiền 3D" />
             <span class="orb-pill">Tăng trưởng +10.7%</span>
           </button>
 
           <button type="button" class="touch-orb orb-tr" data-beam="beam-tr" data-reach-x="26" data-reach-y="-16" data-rot-y="18" data-rot-x="14" data-go="stats">
             <span class="touch-ripple" aria-hidden="true"></span>
-            <img src="assets/3d-candlestick.png" alt="Biểu đồ nến 3D" />
+            <img src="assets/3d-candlestick.webp" alt="Biểu đồ nến 3D" />
             <span class="orb-pill">Thống kê thu/chi</span>
           </button>
 
           <button type="button" class="touch-orb orb-bl" data-beam="beam-bl" data-reach-x="-24" data-reach-y="16" data-rot-y="-16" data-rot-x="-14" data-go="ledger">
             <span class="touch-ripple" aria-hidden="true"></span>
-            <img src="assets/3d-report.png" alt="Sổ thu chi 3D" />
+            <img src="assets/3d-report.webp" alt="Sổ thu chi 3D" />
             <span class="orb-pill">Sổ thu/chi nhanh</span>
           </button>
 
           <button type="button" class="touch-orb orb-br" data-beam="beam-br" data-reach-x="24" data-reach-y="16" data-rot-y="16" data-rot-x="-14" data-go="forecast">
             <span class="touch-ripple" aria-hidden="true"></span>
-            <img src="assets/3d-target.png" alt="Dự báo mục tiêu 3D" />
+            <img src="assets/3d-target.webp" alt="Dự báo mục tiêu 3D" />
             <span class="orb-pill">Mục tiêu & Dự báo</span>
           </button>
 
@@ -7237,7 +7245,7 @@ html[data-theme="dark"] body .toast { background: #1e293b !important; color: #f8
           <div class="hand-3d-rig" id="hand3dRig" title="Chạm vào các khối 3D xung quanh">
             <div class="hand-3d-float">
               <div class="hand-touch-wave" aria-hidden="true"></div>
-              <img src="assets/3d-hand-hero.png" alt="Bàn tay 3D quản lý tài chính MekongFlow" class="hand-3d-img" />
+              <img src="assets/3d-hand-hero.webp" alt="Bàn tay 3D quản lý tài chính MekongFlow" class="hand-3d-img" />
             </div>
           </div>
 
@@ -7249,54 +7257,54 @@ html[data-theme="dark"] body .toast { background: #1e293b !important; color: #f8
       <div class="marquee-wrap">
         <div class="marquee-track">
           <div class="strip-card card-dark">
-            <img src="assets/3d-report.png" class="strip-3d-ico" alt="" /><span class="strip-num">01</span>
+            <img src="assets/3d-report.webp" class="strip-3d-ico" alt="" /><span class="strip-num">01</span>
             <h3>Ghi chép nhanh</h3>
-            <p>Nhập bằng câu nói, ảnh hóa đơn hoặc form chuẩn CRUD.</p>
+            <p>Nói một câu hoặc điền vài ô là xong một khoản.</p>
           </div>
           <div class="strip-card card-cobalt">
-            <img src="assets/3d-shield.png" class="strip-3d-ico" alt="" /><span class="strip-num">02</span>
+            <img src="assets/3d-shield.webp" class="strip-3d-ico" alt="" /><span class="strip-num">02</span>
             <h3>Tách ví rõ ràng</h3>
             <p>Phân biệt rạch ròi tiền buôn bán và tiền gia đình.</p>
           </div>
           <div class="strip-card card-light">
-            <img src="assets/3d-target.png" class="strip-3d-ico" alt="" /><span class="strip-num">03</span>
+            <img src="assets/3d-target.webp" class="strip-3d-ico" alt="" /><span class="strip-num">03</span>
             <h3>Mốc thuế 1 tỷ</h3>
             <p>Theo dõi doanh thu lũy kế theo quy định tự kê khai 2026.</p>
           </div>
           <div class="strip-card card-amber">
-            <img src="assets/3d-candlestick.png" class="strip-3d-ico" alt="" /><span class="strip-num">04</span>
+            <img src="assets/3d-candlestick.webp" class="strip-3d-ico" alt="" /><span class="strip-num">04</span>
             <h3>Dự báo 30 ngày</h3>
             <p>Cảnh báo sớm tuần thiếu vốn nhập hàng theo mùa vụ ĐBSCL.</p>
           </div>
           <div class="strip-card card-slate">
-            <img src="assets/3d-growth.png" class="strip-3d-ico" alt="" /><span class="strip-num">05</span>
+            <img src="assets/3d-growth.webp" class="strip-3d-ico" alt="" /><span class="strip-num">05</span>
             <h3>Hồ sơ vay vốn</h3>
             <p>Xuất báo cáo 6–12 tháng minh bạch để làm việc với ngân hàng.</p>
           </div>
 
           <!-- Bản sao nối đuôi để trượt vô tận mượt mà -->
           <div class="strip-card card-dark" aria-hidden="true">
-            <img src="assets/3d-report.png" class="strip-3d-ico" alt="" /><span class="strip-num">01</span>
+            <img src="assets/3d-report.webp" class="strip-3d-ico" alt="" /><span class="strip-num">01</span>
             <h3>Ghi chép nhanh</h3>
-            <p>Nhập bằng câu nói, ảnh hóa đơn hoặc form chuẩn CRUD.</p>
+            <p>Nói một câu hoặc điền vài ô là xong một khoản.</p>
           </div>
           <div class="strip-card card-cobalt" aria-hidden="true">
-            <img src="assets/3d-shield.png" class="strip-3d-ico" alt="" /><span class="strip-num">02</span>
+            <img src="assets/3d-shield.webp" class="strip-3d-ico" alt="" /><span class="strip-num">02</span>
             <h3>Tách ví rõ ràng</h3>
             <p>Phân biệt rạch ròi tiền buôn bán và tiền gia đình.</p>
           </div>
           <div class="strip-card card-light" aria-hidden="true">
-            <img src="assets/3d-target.png" class="strip-3d-ico" alt="" /><span class="strip-num">03</span>
+            <img src="assets/3d-target.webp" class="strip-3d-ico" alt="" /><span class="strip-num">03</span>
             <h3>Mốc thuế 1 tỷ</h3>
             <p>Theo dõi doanh thu lũy kế theo quy định tự kê khai 2026.</p>
           </div>
           <div class="strip-card card-amber" aria-hidden="true">
-            <img src="assets/3d-candlestick.png" class="strip-3d-ico" alt="" /><span class="strip-num">04</span>
+            <img src="assets/3d-candlestick.webp" class="strip-3d-ico" alt="" /><span class="strip-num">04</span>
             <h3>Dự báo 30 ngày</h3>
             <p>Cảnh báo sớm tuần thiếu vốn nhập hàng theo mùa vụ ĐBSCL.</p>
           </div>
           <div class="strip-card card-slate" aria-hidden="true">
-            <img src="assets/3d-growth.png" class="strip-3d-ico" alt="" /><span class="strip-num">05</span>
+            <img src="assets/3d-growth.webp" class="strip-3d-ico" alt="" /><span class="strip-num">05</span>
             <h3>Hồ sơ vay vốn</h3>
             <p>Xuất báo cáo 6–12 tháng minh bạch để làm việc với ngân hàng.</p>
           </div>
@@ -7309,12 +7317,12 @@ html[data-theme="dark"] body .toast { background: #1e293b !important; color: #f8
       <div class="container">
         <h2 class="serif-title serif-white">Mọi dòng tiền, <em>trong túi bạn.</em></h2>
         <div class="cobalt-showcase">
-          <img src="assets/3d-shield.png" class="cobalt-3d-deco cobalt-3d-left" alt="" aria-hidden="true" />
-          <img src="assets/3d-target.png" class="cobalt-3d-deco cobalt-3d-right" alt="" aria-hidden="true" />
+          <img src="assets/3d-shield.webp" class="cobalt-3d-deco cobalt-3d-left" alt="" aria-hidden="true" />
+          <img src="assets/3d-target.webp" class="cobalt-3d-deco cobalt-3d-right" alt="" aria-hidden="true" />
           <div class="bg-grid-tiles">
             <div class="tile"><span>Doanh thu ngày</span><strong>+4.250.000đ</strong></div>
             <div class="tile"><span>Nhập hàng</span><strong>-1.370.000đ</strong></div>
-            <div class="tile"><span>Lãi ước tính</span><strong>+2.880.000đ</strong></div>
+            <div class="tile"><span>Chênh lệch thu – chi</span><strong>+2.880.000đ</strong></div>
             <div class="tile"><span>Cảnh báo sớm</span><strong>Tuần 3 -8,5tr</strong></div>
           </div>
 
@@ -7347,16 +7355,16 @@ html[data-theme="dark"] body .toast { background: #1e293b !important; color: #f8
       </div>
       <div class="split-cards">
         <div class="clean-card clickable tilt-3d" data-go="ledger">
-          <img src="assets/3d-report.png" class="card-3d-badge" alt="Sổ thu chi 3D" />
+          <img src="assets/3d-report.webp" class="card-3d-badge" alt="Sổ thu chi 3D" />
           <span class="mini-label">Gói FREE • 0đ/tháng</span>
           <h3>Đủ dùng để ghi sổ hằng ngày</h3>
           <p>Quản lý thu chi (Thêm – Sửa – Xóa), tìm kiếm, lọc theo tháng, lưu tự động và xem biểu đồ tròn/cột.</p>
           <span class="card-link">Vào Sổ thu/chi →</span>
         </div>
         <div class="clean-card clean-card-cobalt clickable tilt-3d" data-go="pricing">
-          <img src="assets/3d-target.png" class="card-3d-badge" alt="Dự báo dòng tiền 3D" />
-          <span class="mini-label label-white">Gói PRO • 59.000đ/tháng • Student 29.000đ</span>
-          <h3>Quản trị & Dự báo dòng tiền AI</h3>
+          <img src="assets/3d-target.webp" class="card-3d-badge" alt="Dự báo dòng tiền 3D" />
+          <span class="mini-label label-white">Gói PRO • Dùng thử miễn phí 7 ngày</span>
+          <h3>Biết trước ngày thiếu tiền</h3>
           <p>Mở khóa dự báo thiếu hụt 30 ngày, theo dõi sát mốc doanh thu 1 tỷ và xuất Hồ sơ dòng tiền ngân hàng.</p>
           <span class="card-link link-white">Xem bảng so sánh →</span>
         </div>
@@ -7365,7 +7373,7 @@ html[data-theme="dark"] body .toast { background: #1e293b !important; color: #f8
 
     <!-- Đánh giá của khách hàng -->
     <div class="container reviews-wrap">
-      <h2 class="serif-title serif-md">Khách hàng <em>nói gì?</em></h2>
+      <h2 class="serif-title serif-md" id="reviewHeading">Góp ý cho <em>MekongFlow</em></h2>
       <div class="reviews-grid">
         <form id="reviewForm" class="clean-card review-form">
           <label for="reviewName">Tên của bạn</label>
@@ -7390,7 +7398,7 @@ html[data-theme="dark"] body .toast { background: #1e293b !important; color: #f8
         <div>
           <p id="reviewSummary" class="review-summary hidden"></p>
           <ul id="reviewList" class="review-list"></ul>
-          <p id="reviewEmptyMsg" class="muted">Chưa có đánh giá nào. Hãy là người đầu tiên!</p>
+          <p id="reviewEmptyMsg" class="muted">Bạn dùng thử thấy sao? Một câu góp ý thật giúp nhóm sửa đúng chỗ bạn cần.</p>
         </div>
       </div>
     </div>
@@ -7408,6 +7416,10 @@ html[data-theme="dark"] body .toast { background: #1e293b !important; color: #f8
           </div>
         </div>
         <span class="status-pill">● Đăng nhập Google để lưu trên cloud</span>
+      </div>
+      <div class="demo-note hidden" role="status">
+        <p><strong>Bạn đang xem số liệu mẫu.</strong> Ghi khoản đầu tiên, số liệu mẫu sẽ tự biến mất.</p>
+        <button type="button" class="btn-outline" data-clear-demo>Bắt đầu sổ của tôi</button>
       </div>
 
       <!-- Sân khấu Ví 3D mở nắp & Các thẻ VISA xoay vòng tròn 3D -->
@@ -7537,7 +7549,7 @@ html[data-theme="dark"] body .toast { background: #1e293b !important; color: #f8
           <p class="muted" id="v20HealthAdvice" style="margin:0.4rem 0 0;font-size:0.9rem;">Dòng tiền đang dương. Duy trì thói quen ghi sổ đều đặn để tăng độ chính xác dự báo 30 ngày.</p>
           <div class="v20-health-metrics">
             <div class="v20-hm-pill"><small>Tỷ lệ giữ lại (Tiết kiệm)</small><strong id="v20HmSave">0%</strong></div>
-            <div class="v20-hm-pill"><small>Dự phòng ước tính (Runway)</small><strong id="v20HmRunway">0 ngày</strong></div>
+            <div class="v20-hm-pill"><small>Đủ chi trong khoảng</small><strong id="v20HmRunway">0 ngày</strong></div>
             <div class="v20-hm-pill"><small>Phân tách Ví hiện có</small><strong id="v20HmWallets">KD 0 • CN 0</strong></div>
           </div>
         </div>
@@ -7586,7 +7598,7 @@ html[data-theme="dark"] body .toast { background: #1e293b !important; color: #f8
             </div>
             <div class="progress-track light-track"><div class="progress-fill" id="ovTaxBar" style="width:68%"></div></div>
           </div>
-          <button class="btn-cobalt full-btn" data-go="pricing" id="ovCtaBtn">Nâng cấp Pro để mở Dự báo 30 ngày →</button>
+          <button class="btn-cobalt full-btn" data-go="pricing" data-trial id="ovCtaBtn">Nâng cấp Pro để mở Dự báo 30 ngày →</button>
         </div>
       </div>
     </div>
@@ -7606,11 +7618,70 @@ html[data-theme="dark"] body .toast { background: #1e293b !important; color: #f8
         <button class="btn-outline" data-go="stats">Xem biểu đồ →</button>
       </div>
 
+      <div class="demo-note hidden" role="status">
+        <p><strong>Bạn đang xem số liệu mẫu.</strong> Ghi khoản đầu tiên, số liệu mẫu sẽ tự biến mất.</p>
+        <button type="button" class="btn-outline" data-clear-demo>Bắt đầu sổ của tôi</button>
+      </div>
+      <div class="clean-card" id="addTxCard" style="margin-bottom:1.5rem;">
+        <h3 id="formHeading" style="margin-bottom:1rem;">Thêm khoản thu / chi mới</h3>
+        <p class="v28-staff-only-note">Chế độ Thu ngân đang bật: Bạn có thể ghi nhận nhanh các khoản thu/chi phát sinh hôm nay (bằng form, giọng nói hoặc Ctrl+K). Lịch sử ngày trước và báo cáo lợi nhuận đã được ẩn.</p>
+        <form id="form-chi-tieu" class="tx-form">
+          <input type="hidden" id="editId" value="" />
+          <div class="field">
+            <label>Ngày</label>
+            <input type="date" id="txDate" required />
+          </div>
+          <div class="field field-grow">
+            <label>Mô tả khoản mục</label>
+            <input type="text" id="txDesc" placeholder="VD: Bán 3 bao gạo, Nhập nước ngọt..." required />
+          </div>
+          <div class="field">
+            <label>Loại</label>
+            <select id="txType">
+              <option value="thu">Thu</option>
+              <option value="chi">Chi</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Danh mục</label>
+            <select id="txCat">
+              <option value="Bán hàng">Bán hàng</option>
+              <option value="Nhập hàng">Nhập hàng</option>
+              <option value="Tiền nhà">Tiền nhà</option>
+              <option value="Điện nước">Điện nước</option>
+              <option value="Khác">Khác</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Ví nguồn tiền</label>
+            <select id="txWallet">
+              <option value="business">Ví Kinh doanh</option>
+              <option value="personal">Ví Cá nhân / Gia đình</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Số tiền (VNĐ)</label>
+            <input type="number" id="txAmount" min="1000" step="1000" placeholder="900000" required />
+          </div>
+          <div class="form-btns">
+            <button type="submit" id="submitBtn" class="btn-cobalt">Thêm +</button>
+            <button type="button" id="cancelEditBtn" class="btn-outline hidden">Hủy sửa</button>
+          </div>
+        </form>
+        <div class="tools" style="margin:1rem 0 0;">
+          <button type="button" class="btn-outline" id="csvOut">Tải sổ (Excel/CSV)</button>
+          <button type="button" class="btn-outline" id="csvIn">Nhập từ CSV</button>
+          <button type="button" class="btn-outline" id="priorBtn">Doanh thu trước khi dùng app</button>
+          <button type="button" class="btn-outline" id="wipeBtn">Xóa toàn bộ sổ</button>
+          <input type="file" id="csvFile" accept=".csv" hidden />
+        </div>
+      </div>
+
       <!-- Sân khấu 3D Sổ thu/chi & Lọc nhanh -->
       <div class="sub-3d-banner">
         <div class="ledger-3d-deck">
           <div class="ledger-wallet-hub">
-            <img src="assets/3d-glass-wallet.png" alt="Ví kính 3D MekongFlow" />
+            <img src="assets/3d-glass-wallet.webp" alt="Ví kính 3D MekongFlow" />
           </div>
           <div>
             <p class="eyebrow">Thao tác nhanh 3D</p>
@@ -7859,10 +7930,10 @@ html[data-theme="dark"] body .toast { background: #1e293b !important; color: #f8
             </div>
             <div class="v26-field"><label>Ngưỡng miễn thuế tham chiếu</label>
               <select id="v28TaxThreshold">
-                <option value="100000000">100 triệu/năm (TT 40/2021)</option>
+                <option value="100000000">100 triệu/năm (quy định cũ)</option>
                 <option value="200000000">200 triệu/năm</option>
                 <option value="500000000">500 triệu/năm</option>
-                <option value="1000000000">1 tỷ/năm (Mốc MekongFlow)</option>
+                <option value="1000000000" selected>1 tỷ/năm (từ 2026, NĐ 141/2026)</option>
                 <option value="0">0đ (Tính toàn bộ doanh thu)</option>
               </select>
             </div>
@@ -7892,60 +7963,6 @@ html[data-theme="dark"] body .toast { background: #1e293b !important; color: #f8
         </div>
       </div>
 
-      <div class="clean-card">
-        <h3 id="formHeading" style="margin-bottom:1rem;">Thêm khoản thu / chi mới</h3>
-        <div class="tools">
-          <button type="button" class="btn-outline" id="csvOut">Tải sổ (Excel/CSV)</button>
-          <button type="button" class="btn-outline" id="csvIn">Nhập từ CSV</button>
-          <button type="button" class="btn-outline" id="priorBtn">Doanh thu trước khi dùng app</button>
-          <button type="button" class="btn-outline" id="wipeBtn">Xóa toàn bộ sổ</button>
-          <input type="file" id="csvFile" accept=".csv" hidden />
-        </div>
-        <p class="v28-staff-only-note">Chế độ Thu ngân đang bật: Bạn có thể ghi nhận nhanh các khoản thu/chi phát sinh hôm nay (bằng form, giọng nói hoặc Ctrl+K). Lịch sử ngày trước và báo cáo lợi nhuận đã được ẩn.</p>
-        <form id="form-chi-tieu" class="tx-form">
-          <input type="hidden" id="editId" value="" />
-          <div class="field">
-            <label>Ngày</label>
-            <input type="date" id="txDate" required />
-          </div>
-          <div class="field field-grow">
-            <label>Mô tả khoản mục</label>
-            <input type="text" id="txDesc" placeholder="VD: Bán 3 bao gạo, Nhập nước ngọt..." required />
-          </div>
-          <div class="field">
-            <label>Loại</label>
-            <select id="txType">
-              <option value="thu">Thu</option>
-              <option value="chi">Chi</option>
-            </select>
-          </div>
-          <div class="field">
-            <label>Danh mục</label>
-            <select id="txCat">
-              <option value="Bán hàng">Bán hàng</option>
-              <option value="Nhập hàng">Nhập hàng</option>
-              <option value="Tiền nhà">Tiền nhà</option>
-              <option value="Điện nước">Điện nước</option>
-              <option value="Khác">Khác</option>
-            </select>
-          </div>
-          <div class="field">
-            <label>Ví nguồn tiền</label>
-            <select id="txWallet">
-              <option value="business">Ví Kinh doanh</option>
-              <option value="personal">Ví Cá nhân / Gia đình</option>
-            </select>
-          </div>
-          <div class="field">
-            <label>Số tiền (VNĐ)</label>
-            <input type="number" id="txAmount" min="1000" step="1000" placeholder="900000" required />
-          </div>
-          <div class="form-btns">
-            <button type="submit" id="submitBtn" class="btn-cobalt">Thêm +</button>
-            <button type="button" id="cancelEditBtn" class="btn-outline hidden">Hủy sửa</button>
-          </div>
-        </form>
-      </div>
 
       <div class="clean-card" style="margin-top:1.5rem;">
         <div class="v20-ledger-bar">
@@ -8026,7 +8043,7 @@ html[data-theme="dark"] body .toast { background: #1e293b !important; color: #f8
             <h1 class="serif-title serif-md">Biểu đồ <em>thống kê</em></h1>
           </div>
         </div>
-        <span class="status-pill">Chart.js</span>
+        <button class="btn-outline" data-go="ledger">Ghi thêm khoản →</button>
       </div>
 
       <!-- Bệ trưng bày 3D Phân tích dữ liệu -->
@@ -8035,7 +8052,7 @@ html[data-theme="dark"] body .toast { background: #1e293b !important; color: #f8
           <div class="stat-pedestal tilt-3d">
             <div class="pedestal-ico-wrap"><img src="assets/icons/ico-pie-chart.png" alt="" /></div>
             <div>
-              <small>Biên lợi nhuận gộp</small>
+              <small>Còn lại sau chi / tổng thu</small>
               <strong id="statsMarginText">67.8%</strong>
             </div>
           </div>
@@ -8102,10 +8119,10 @@ html[data-theme="dark"] body .toast { background: #1e293b !important; color: #f8
             <img src="assets/icons/ico-megaphone.png" class="radar-center-ico" alt="Radar dự báo 3D" />
             <img src="assets/icons/ico-bank.png" class="radar-sat radar-sat-1" alt="" aria-hidden="true" />
             <img src="assets/icons/ico-vault.png" class="radar-sat radar-sat-2" alt="" aria-hidden="true" />
-            <img src="assets/3d-target.png" class="radar-sat radar-sat-3" alt="" aria-hidden="true" />
+            <img src="assets/3d-target.webp" class="radar-sat radar-sat-3" alt="" aria-hidden="true" />
           </div>
           <div>
-            <p class="eyebrow">Hệ thống cảnh báo sớm AI</p>
+            <p class="eyebrow">Cảnh báo sớm thiếu tiền</p>
             <div class="forecast-3d-pills">
               <div class="fc-pill-card tilt-3d">
                 <small>Tầm nhìn dòng tiền</small>
@@ -8121,7 +8138,7 @@ html[data-theme="dark"] body .toast { background: #1e293b !important; color: #f8
               </div>
               <div class="fc-pill-card tilt-3d">
                 <small>Bảo mật dữ liệu</small>
-                <strong>Lưu cục bộ 100%</strong>
+                <strong>Mỗi người một sổ riêng</strong>
               </div>
             </div>
           </div>
@@ -8133,7 +8150,7 @@ html[data-theme="dark"] body .toast { background: #1e293b !important; color: #f8
         <div class="v20-whatif-head">
           <div>
             <p class="eyebrow" style="margin-bottom:0.2rem;">Khác biệt độc quyền trên máy tính • Tương tác thời gian thực</p>
-            <h2 class="serif-title serif-sm" style="margin:0;">Phòng giả lập kịch bản <em>"Nếu – Thì"</em> (What-If Simulator)</h2>
+            <h2 class="serif-title serif-sm" style="margin:0;">Phòng giả lập kịch bản <em>"Nếu – Thì"</em></h2>
           </div>
           <span class="v20-whatif-badge">● Đang mở dùng thử trực tiếp</span>
         </div>
@@ -8165,7 +8182,7 @@ html[data-theme="dark"] body .toast { background: #1e293b !important; color: #f8
             <div class="v20-whatif-kpis">
               <div class="v20-wkpi" id="wiKpiBalBox"><small>Số dư sau 4 tuần (Giả lập)</small><strong id="wiKpiBal">0đ</strong></div>
               <div class="v20-wkpi" id="wiKpiDiffBox"><small>Chênh lệch so với hiện tại</small><strong id="wiKpiDiff">0đ</strong></div>
-              <div class="v20-wkpi" id="wiKpiRunwayBox"><small>Sức trụ dòng tiền (Runway)</small><strong id="wiKpiRunway">An toàn</strong></div>
+              <div class="v20-wkpi" id="wiKpiRunwayBox"><small>Khả năng cầm cự</small><strong id="wiKpiRunway">An toàn</strong></div>
             </div>
             <div class="v20-whatif-chart-wrap">
               <canvas id="whatIfChart"></canvas>
@@ -8231,7 +8248,7 @@ html[data-theme="dark"] body .toast { background: #1e293b !important; color: #f8
       <div class="v21-card" id="v21AccountingCard">
         <div class="v21-head">
           <div>
-            <p class="eyebrow" style="margin-bottom:0.2rem;">Tự động nhận diện & hạch toán chuẩn Thông tư 88 / 133</p>
+            <p class="eyebrow" style="margin-bottom:0.2rem;">Bảng tham khảo, tự tổng hợp từ sổ thu chi</p>
             <h2 class="serif-title serif-sm" style="margin:0;">Bảng Cân Đối Kế Toán &amp; <em>Lưu Chuyển Tiền Tệ</em></h2>
           </div>
           <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.55rem;">
@@ -8327,13 +8344,11 @@ html[data-theme="dark"] body .toast { background: #1e293b !important; color: #f8
       <div class="pro-lock-wrap" id="proLockWrap">
         <div class="pro-overlay">
           <div class="lock-box">
-            <img src="assets/3d-shield.png" class="lock-3d-shield" alt="MekongFlow Pro 3D" />
+            <img src="assets/3d-shield.webp" class="lock-3d-shield" alt="MekongFlow Pro 3D" />
             <p class="eyebrow">MekongFlow Pro</p>
-            <h2 class="serif-title serif-sm">Mở khóa dự báo dòng tiền AI</h2>
-            <p class="muted" style="margin:0.75rem 0 1.25rem;">
-              Bạn đang dùng tốt bản <strong>FREE</strong> để ghi sổ. Nâng cấp lên <strong>PRO (59.000đ/tháng, sinh viên 29.000đ/tháng)</strong> để thấy trước tuần thiếu hụt tiền mặt, theo dõi mốc thuế 1 tỷ và xuất Hồ sơ dòng tiền gửi ngân hàng.
-            </p>
-            <button class="btn-cobalt btn-lg" data-go="pricing">Xem gói Pro & Nâng cấp →</button>
+            <h2 class="serif-title serif-sm">Mở khóa dự báo dòng tiền</h2>
+            <p class="muted" id="lockText" style="margin:0.75rem 0 1.25rem;"></p>
+            <button class="btn-cobalt btn-lg" data-go="pricing" data-trial id="lockBtn"></button>
           </div>
         </div>
 
@@ -8371,12 +8386,13 @@ html[data-theme="dark"] body .toast { background: #1e293b !important; color: #f8
         <span class="status-pill" id="pricingCurrentBadge">Bạn đang dùng: Gói FREE</span>
       </div>
 
+      <div class="demo-note" data-pay-off role="status"><p><strong>MekongFlow đang tạm dừng thu phí.</strong> Bạn dùng thử PRO miễn phí 7 ngày, không cần chuyển khoản. Giá bên dưới là giá dự kiến.</p></div>
       <div class="grid-3">
         <div class="clean-card price-card tilt-3d">
           <span class="mini-label">Gói Cơ bản</span>
           <div class="price-big">0đ <span>/ tháng</span></div>
           <ul>
-            <li>Ghi thu chi đầy đủ (CRUD)</li>
+            <li>Ghi, sửa, xóa thu chi không giới hạn</li>
             <li>Lưu trên cloud khi đăng nhập</li>
             <li>Tìm kiếm, lọc theo tháng/loại</li>
             <li>Biểu đồ tròn & cột cơ bản</li>
@@ -8393,9 +8409,9 @@ html[data-theme="dark"] body .toast { background: #1e293b !important; color: #f8
             <li>Đầy đủ tính năng gói PRO</li>
             <li>Dự báo & cảnh báo thiếu hụt 30 ngày</li>
             <li>Xuất Hồ sơ dòng tiền 6–12 tháng</li>
-            <li>Cần xác minh thẻ sinh viên qua Zalo</li>
+            <li data-pay-on>Cần xác minh thẻ sinh viên qua Zalo</li>
           </ul>
-          <button id="openStudentModalBtn" class="btn-cobalt full-btn">Đăng ký gói Student →</button>
+          <button data-trial id="openStudentModalBtn" class="btn-cobalt full-btn">Đăng ký gói Student →</button>
         </div>
 
         <div class="clean-card clean-card-cobalt price-card tilt-3d">
@@ -8408,13 +8424,13 @@ html[data-theme="dark"] body .toast { background: #1e293b !important; color: #f8
             <li>Xuất Hồ sơ dòng tiền 6–12 tháng</li>
             <li>Hỗ trợ ưu tiên qua Zalo / Hotline</li>
           </ul>
-          <button id="openPayModalBtn" class="btn-white full-btn">Đăng ký nâng cấp Pro →</button>
+          <button data-trial id="openPayModalBtn" class="btn-white full-btn">Đăng ký nâng cấp Pro →</button>
         </div>
 
       </div>
       <!-- Công khai thông tin chuyển khoản PRO & Mã QR Zalo -->
       <div class="public-qr-grid">
-        <div class="qr-showcase-card">
+        <div class="qr-showcase-card" data-pay-on>
           <div class="qr-two">
             <figure><img data-plan-qr="pro" alt="VietQR gói PRO 59.000đ" class="qr-thumb-img zoomable-qr" title="Bấm để phóng to mã QR gói PRO" /><figcaption>PRO 59.000đ</figcaption></figure>
             <figure><img data-plan-qr="student" alt="VietQR gói Student 29.000đ" class="qr-thumb-img zoomable-qr" title="Bấm để phóng to mã QR gói Student" /><figcaption>Student 29.000đ</figcaption></figure>
@@ -8438,10 +8454,11 @@ html[data-theme="dark"] body .toast { background: #1e293b !important; color: #f8
         <div class="qr-showcase-card">
           <img src="assets/qr-zalo.jpg" alt="QR Zalo Phát Huỳnh Ngô Lý" class="qr-thumb-img zoomable-qr" title="Bấm để phóng to mã QR Zalo" />
           <div>
-            <span class="mini-label">Hỗ trợ trực tiếp & Duyệt PRO</span>
+            <span class="mini-label">Hỗ trợ trực tiếp</span>
             <h3 style="margin-bottom:0.35rem;">Zalo: Phát Huỳnh Ngô Lý</h3>
             <p class="muted" style="font-size:0.84rem;">SĐT / Zalo: <strong>0911142446</strong><br>Email: <strong>phatngo.31251570367@st.ueh.edu.vn</strong></p>
-            <p class="muted" style="font-size:0.82rem; margin-top:0.5rem;">Sau khi chuyển khoản, bạn có thể gửi ảnh biên lai qua Zalo để được duyệt PRO.</p>
+            <p class="muted" data-pay-off style="font-size:0.82rem; margin-top:0.5rem;">Hết 7 ngày dùng thử mà muốn dùng tiếp, bạn nhắn Zalo cho nhóm.</p>
+            <p class="muted" data-pay-on style="font-size:0.82rem; margin-top:0.5rem;">Sau khi chuyển khoản, bạn có thể gửi ảnh biên lai qua Zalo để được duyệt PRO.</p>
           </div>
         </div>
       </div>
@@ -8467,12 +8484,15 @@ html[data-theme="dark"] body .toast { background: #1e293b !important; color: #f8
       <p class="muted" style="margin-top:0.65rem;">Nền tảng quản lý dòng tiền thông minh cho hộ kinh doanh tại Đồng bằng sông Cửu Long.</p>
       <p style="margin-top:0.55rem; font-size:0.86rem;"><strong>Email:</strong> <a href="mailto:phatngo.31251570367@st.ueh.edu.vn" style="color:var(--cobalt); text-decoration:none;">phatngo.31251570367@st.ueh.edu.vn</a></p>
       <p style="font-size:0.86rem;"><strong>SĐT / Zalo:</strong> <a href="tel:0911142446" style="color:var(--cobalt); text-decoration:none; font-weight:700;">0911142446</a></p>
+      <p style="font-size:0.86rem;margin-top:0.55rem;"><a href="chinh-sach.html" style="color:var(--cobalt);">Quyền riêng tư và điều khoản</a></p>
+      <button type="button" class="btn-outline" id="shareBtn" style="margin-top:0.7rem;">Gửi cho người quen</button>
     </div>
     <div>
       <h4>Nhóm thực hiện</h4>
       <p>• Ngô Lý Huỳnh Phát</p>
       <p>• Phạm Chí Trung</p>
       <p>• Nguyễn Minh Anh</p>
+      <p>• Nguyễn Tấn Phú</p>
     </div>
     <div>
       <h4>Người hướng dẫn</h4>
@@ -8484,7 +8504,7 @@ html[data-theme="dark"] body .toast { background: #1e293b !important; color: #f8
         <img src="assets/qr-zalo.jpg" alt="QR Zalo Phát Huỳnh Ngô Lý" class="zoomable-qr" title="Bấm để phóng to mã QR Zalo" />
         <div>
           <strong style="display:block; font-size:0.86rem; color:var(--ink);">Phát Huỳnh Ngô Lý</strong>
-          <small class="muted">Quét mã QR Zalo hoặc gọi 0911142446 để được hỗ trợ & duyệt PRO nhanh.</small>
+          <small class="muted">Quét mã QR Zalo hoặc gọi 0911142446 để được hỗ trợ nhanh.</small>
         </div>
       </div>
     </div>
@@ -8568,7 +8588,7 @@ html[data-theme="dark"] body .toast { background: #1e293b !important; color: #f8
         <p><strong>Trạng thái gói:</strong> <span id="profilePlanText" style="font-weight:700; color:var(--cobalt);"></span></p>
       </div>
       <div style="display:flex; flex-direction:column; gap:0.55rem;">
-        <button type="button" class="btn-cobalt full-btn" id="profileUpgradeBtn">Nâng cấp PRO →</button>
+        <button type="button" class="btn-cobalt full-btn" id="profileUpgradeBtn" data-trial>Nâng cấp PRO →</button>
         <button type="button" class="admin-nav-btn full-btn hidden" id="profileAdminBtn">Mở bảng Admin duyệt PRO</button>
         <button type="button" class="btn-outline full-btn" id="logoutBtn">Đăng xuất</button>
       </div>
@@ -8635,6 +8655,15 @@ html[data-theme="dark"] body .toast { background: #1e293b !important; color: #f8
 
 <div id="toast" class="toast hidden"></div>
 
+<style>
+  .demo-note { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.7rem 1rem; padding:0.85rem 1.1rem; margin-bottom:1.1rem; border:1px solid var(--border); border-radius:18px; background:var(--cobalt-soft); color:var(--ink); }
+  #proLockWrap { scroll-margin-top:135px; }
+  .demo-note.hidden { display:none; }
+  .demo-note p { margin:0; font-size:0.92rem; }
+  html[data-theme="dark"] .demo-note { background:rgba(59,99,246,0.16); border-color:rgba(255,255,255,0.14); }
+  .mf-bot-tip { animation:mfTipOut 0.4s ease 7s forwards; }
+  @keyframes mfTipOut { to { opacity:0; visibility:hidden; } }
+</style>
 <script>
 const STORAGE_KEY = "mekongflow_halvo_complete_v1";
 const defaultData = [
@@ -8647,10 +8676,18 @@ const defaultData = [
 let danhSach = JSON.parse(localStorage.getItem(STORAGE_KEY)) || defaultData.slice();
 const esc = (t) => String(t).replace(/[&<>"']/g, (c) => "&#" + c.charCodeAt(0) + ";");
 const today = () => new Date().toLocaleDateString("en-CA");
-const save = () => { localStorage.setItem(STORAGE_KEY, JSON.stringify(danhSach)); window.mfSync?.(); };
+const save = () => { if (danhSach.some((i) => !isDemo(i))) danhSach = danhSach.filter((i) => !isDemo(i)); localStorage.setItem(STORAGE_KEY, JSON.stringify(danhSach)); window.mfSync?.(); };
 let isPro = false;
 let deleteTargetId = null;
 let pieChart = null, barChart = null, forecastChart = null;
+
+// Số liệu mẫu chỉ để xem thử: tự bỏ khi khách ghi khoản đầu tiên
+const demoKeys = new Set(defaultData.map((i) => JSON.stringify(i)));
+const isDemo = (i) => demoKeys.has(JSON.stringify(i));
+const paintDemoNote = () => { const on = danhSach.length > 0 && danhSach.every(isDemo); document.querySelectorAll(".demo-note:not([data-pay-off])").forEach((n) => n.classList.toggle("hidden", !on)); };
+document.querySelectorAll("[data-clear-demo]").forEach((b) => b.addEventListener("click", () => {
+  danhSach = danhSach.filter((i) => !isDemo(i)); save(); renderAll(); goToPage("ledger"); document.getElementById("txDesc").focus();
+}));
 
 const formatVND = (n) => Number(n).toLocaleString("vi-VN") + "đ";
 document.getElementById("txDate").value = today();
@@ -8694,23 +8731,65 @@ function showToast(msg) {
   window._t = setTimeout(() => t.classList.add("hidden"), 2500);
 }
 
-// FREE / PRO
+// ===== THANH TOÁN & DÙNG THỬ =====
+// Thanh toán đang TẠM TẮT. Muốn thu phí lại: đổi false thành true rồi tải file này lên GitHub.
+const PAY_ON = false;
+const TRIAL_DAYS = 7, TRIAL_KEY = "mf_trial_start", ZALO_URL = "https://zalo.me/0911142446";
+
+// Số ngày dùng thử còn lại: null = chưa bắt đầu, 0 = đã hết. Tính theo từng máy, không cần đăng nhập.
+const trialLeft = () => {
+  const start = Number(localStorage.getItem(TRIAL_KEY));
+  if (!start) return null;
+  const days = TRIAL_DAYS - (Date.now() - start) / 864e5;
+  return days > TRIAL_DAYS + 1 ? 0 : Math.max(0, Math.ceil(days)); // đồng hồ máy bị chỉnh lùi thì coi như hết
+};
+let paidPro = false;
+
+// FREE / PRO: pro = được duyệt thật; khách đang dùng thử cũng được mở khóa
 function setPlan(pro) {
-  isPro = pro;
+  paidPro = pro;
   localStorage.setItem("mf_pro", pro ? "1" : "");
-  const _pt = document.getElementById("headerPlanText"); if (_pt) _pt.textContent = pro ? "PRO ACTIVE ★" : "FREE TRIAL";
-  document.getElementById("proLockWrap").classList.toggle("unlocked", pro);
-  document.getElementById("forecastStatusBadge").textContent = pro ? "✓ Đã mở khóa (Gói Pro)" : "Đang khóa (Cần gói Pro)";
-  document.getElementById("pricingCurrentBadge").textContent = pro ? "Bạn đang dùng: Gói PRO" : "Bạn đang dùng: Gói FREE";
-  document.getElementById("ovCtaBtn").textContent = pro
-    ? "Xem Dự báo 30 ngày & Xuất hồ sơ →"
-    : "Nâng cấp Pro để mở Dự báo 30 ngày →";
+  const left = trialLeft(), trial = !pro && left > 0, fresh = !pro && left === null;
+  isPro = pro || trial;
+  const put = (id, t) => { const el = document.getElementById(id); if (el) el.textContent = t; };
+  put("headerPlanText", pro ? "PRO ACTIVE ★" : trial ? `PRO: CÒN ${left} NGÀY` : fresh ? "FREE TRIAL" : "XEM CÁC GÓI");
+  document.getElementById("proLockWrap").classList.toggle("unlocked", isPro);
+  put("forecastStatusBadge", pro ? "✓ Đã mở khóa (Gói Pro)" : trial ? `✓ Đang dùng thử, còn ${left} ngày` : "Đang khóa (Cần gói Pro)");
+  put("pricingCurrentBadge", pro ? "Bạn đang dùng: Gói PRO" : trial ? `Dùng thử PRO: còn ${left} ngày` : "Bạn đang dùng: Gói FREE");
+  put("ovCtaBtn", isPro ? "Xem Dự báo 30 ngày & Xuất hồ sơ →" : fresh ? `Dùng thử Dự báo miễn phí ${TRIAL_DAYS} ngày →` : "Mở lại Dự báo 30 ngày →");
+  document.getElementById("ovCtaBtn").dataset.go = isPro ? "forecast" : "pricing";
+  const next = PAY_ON ? "Xem gói Pro & Nâng cấp →" : "Nhắn Zalo để dùng tiếp →";
+  put("lockBtn", fresh ? `Dùng thử miễn phí ${TRIAL_DAYS} ngày →` : next);
+  put("lockText", fresh
+    ? `Bấm là dùng được ngay trong ${TRIAL_DAYS} ngày: thấy trước tuần có thể thiếu tiền và xuất hồ sơ dòng tiền. Không cần thẻ, không tự trừ tiền.`
+    : PAY_ON ? "Thời gian dùng thử đã hết. Sổ thu chi của bạn vẫn còn nguyên và dùng miễn phí. Nâng cấp PRO để mở lại dự báo và hồ sơ dòng tiền."
+    : `Đã hết ${TRIAL_DAYS} ngày dùng thử. Sổ thu chi của bạn vẫn còn nguyên và dùng miễn phí. MekongFlow đang tạm dừng thu phí, bạn nhắn Zalo cho nhóm nếu muốn dùng tiếp phần dự báo.`);
+  const buy = (id, label) => { put(id, trial ? "Vào Dự báo 30 ngày →" : pro ? "Bạn đang dùng PRO ✓" : fresh ? `Dùng thử miễn phí ${TRIAL_DAYS} ngày →` : PAY_ON ? label : "Nhắn Zalo để dùng tiếp →"); };
+  buy("openPayModalBtn", "Đăng ký nâng cấp Pro →"); buy("openStudentModalBtn", "Đăng ký gói Student →"); buy("profileUpgradeBtn", "Nâng cấp PRO →");
   renderForecastChart();
 }
 
+const toForecast = () => setTimeout(() => document.getElementById("proLockWrap").scrollIntoView({ behavior: "smooth", block: "start" }), 120); // tới thẳng phần vừa mở khóa
+// Các nút data-trial: chưa thử thì mở dùng thử ngay; đang thử thì vào Dự báo; hết hạn mà chưa thu phí thì sang Zalo
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-trial]");
+  if (!b || paidPro) return;
+  const left = trialLeft(), stop = () => { e.preventDefault(); e.stopImmediatePropagation(); document.getElementById("authModal")?.classList.add("hidden"); };
+  if (left === null) {
+    stop(); localStorage.setItem(TRIAL_KEY, Date.now()); setPlan(false); goToPage("forecast");
+    showToast(`✓ Đã mở PRO dùng thử ${TRIAL_DAYS} ngày!`); toForecast();
+  } else if (left > 0) { stop(); goToPage("forecast"); toForecast(); }
+  else if (!PAY_ON && b.id !== "headerPlanBtn" && b.id !== "ovCtaBtn") { stop(); window.open(ZALO_URL, "_blank", "noopener"); }
+}, true);
+document.querySelectorAll("[data-pay-on]").forEach((el) => el.classList.toggle("hidden", !PAY_ON));
+document.querySelectorAll("[data-pay-off]").forEach((el) => el.classList.toggle("hidden", PAY_ON));
+// Trang mở qua đêm: cập nhật số ngày còn lại
+const tickTrial = () => { if (!paidPro && trialLeft() !== null) setPlan(false); };
+document.addEventListener("visibilitychange", () => { if (!document.hidden) tickTrial(); });
+setInterval(tickTrial, 36e5);
+
 document.getElementById("chooseFreeBtn").addEventListener("click", () => {
-  setPlan(false);
-  showToast("Đã chuyển về gói FREE");
+  goToPage("ledger");
 });
 
 const payModal = document.getElementById("payModal");
@@ -8727,6 +8806,13 @@ document.getElementById("exportProfileBtn").addEventListener("click", () => {
   w.document.write(`<meta charset="utf-8"><title>Hồ sơ dòng tiền</title><style>body{font-family:sans-serif;padding:24px}table{border-collapse:collapse;width:100%}td,th{border:1px solid #999;padding:6px;text-align:right}</style><h2>Hồ sơ dòng tiền MekongFlow</h2><p>Lập ngày ${today()}. Số liệu do chủ hộ tự ghi.</p><table><tr><th>Tháng</th><th>Thu</th><th>Chi</th><th>Chênh lệch</th></tr>${rows}</table>`);
   w.document.close();
   w.print();
+});
+
+// Gửi link cho người quen (Zalo, Messenger... trên điện thoại; máy tính thì chép link)
+document.getElementById("shareBtn").addEventListener("click", async () => {
+  const url = location.origin + "/", data = { title: "MekongFlow", text: "Sổ thu chi miễn phí cho hộ kinh doanh, dùng ngay trên điện thoại:", url };
+  try { if (navigator.share) await navigator.share(data); else { await navigator.clipboard.writeText(url); showToast("✓ Đã chép link, bạn dán vào Zalo để gửi nhé!"); } }
+  catch (e) { if (e.name !== "AbortError") showToast("Link: " + url); }
 });
 
 // CRUD Sổ thu / chi
@@ -8811,6 +8897,7 @@ document.getElementById("clearFilterBtn").addEventListener("click", () => {
 
 // Render toàn bộ trang
 function renderAll() {
+  paintDemoNote();
   let totalIn = 0, totalOut = 0;
   danhSach.forEach((i) => (i.type === "thu" ? (totalIn += i.amount) : (totalOut += i.amount)));
   const balance = totalIn - totalOut;
@@ -9767,7 +9854,7 @@ window.mfLiftSvg = (svg, sels) => {
     if (/(gia|phi|bao nhieu|pro|free|student|sinh vien|goi|nang cap|59|29)/.test(q)) {
       return {
         mood: "cool",
-        text: "MekongFlow có 3 gói rất nhẹ túi cho hộ kinh doanh & sinh viên:<br>• <b>Gói Cơ bản (0đ trọn đời):</b> Ghi thu/chi, biểu đồ, nhập/xuất Excel-CSV, lưu đám mây.<br>• <b>Gói Student (29.000đ/tháng):</b> Đầy đủ tính năng Pro ưu đãi cho sinh viên.<br>• <b>Gói Pro (59.000đ/tháng hoặc 590k/năm):</b> Thêm dự báo thiếu hụt 30 ngày, theo dõi mốc thuế 1 tỷ & xuất Hồ sơ dòng tiền PDF.",
+        text: (PAY_ON ? "" : "<b>Hiện MekongFlow tạm dừng thu phí</b>, bạn dùng thử PRO miễn phí 7 ngày, không cần chuyển khoản. Giá dự kiến khi mở lại:<br>") + "MekongFlow có 3 gói rất nhẹ túi cho hộ kinh doanh & sinh viên:<br>• <b>Gói Cơ bản (0đ trọn đời):</b> Ghi thu/chi, biểu đồ, nhập/xuất Excel-CSV, lưu đám mây.<br>• <b>Gói Student (29.000đ/tháng):</b> Đầy đủ tính năng Pro ưu đãi cho sinh viên.<br>• <b>Gói Pro (59.000đ/tháng hoặc 590k/năm):</b> Thêm dự báo thiếu hụt 30 ngày, theo dõi mốc thuế 1 tỷ & xuất Hồ sơ dòng tiền PDF.",
         actions: [{ label: "Xem bảng giá chi tiết", page: "pricing" }]
       };
     }
@@ -9805,7 +9892,7 @@ window.mfLiftSvg = (svg, sels) => {
     if (/(lien he|zalo|hotline|so dien thoai|sdt|ho tro|nhom|ai lam|tac gia|ueh)/.test(q)) {
       return {
         mood: "excited",
-        text: "MekongFlow là dự án của nhóm sinh viên <b>UEH Mekong</b> (Ngô Lý Huỳnh Phát, Phạm Chí Trung, Nguyễn Minh Anh; GVHD: Cô Bùi Lệ Vi).<br>Cần hỗ trợ cài đặt hoặc giải đáp trực tiếp, bạn nhắn Zalo hoặc gọi <b>0911 142 446</b> nhé!",
+        text: "MekongFlow là dự án của nhóm sinh viên <b>UEH Mekong</b> (Ngô Lý Huỳnh Phát, Phạm Chí Trung, Nguyễn Minh Anh, Nguyễn Tấn Phú; GVHD: Cô Bùi Lệ Vi).<br>Cần hỗ trợ cài đặt hoặc giải đáp trực tiếp, bạn nhắn Zalo hoặc gọi <b>0911 142 446</b> nhé!",
         actions: [
           { label: "Nhắn Zalo ngay", href: "https://zalo.me/0911142446" },
           { label: "Gọi 0911 142 446", href: "tel:0911142446" }
@@ -12540,20 +12627,22 @@ window.mfLiftSvg = (svg, sels) => {
   // =========================================================
   // 3. TỰ TÍNH THUẾ HỘ KINH DOANH THEO NGÀNH NGHỀ (TT 40/2021/TT-BTC)
   // =========================================================
-  const taxCfg = loadJ(TAX_CFG_KEY, { sector: "1|0.5", scope: "business", threshold: 100000000, method: "full" });
+  const taxCfg = loadJ(TAX_CFG_KEY, { sector: "1|0.5", scope: "business", threshold: 1000000000, method: "full" });
+  // Bản trước mặc định 100 triệu (quy định cũ): chuyển một lần sang mốc 1 tỷ
+  if (!localStorage.getItem("mf_tax_1ty")) { if (Number(taxCfg.threshold) === 100000000) taxCfg.threshold = 1000000000; localStorage.setItem("mf_tax_1ty", "1"); }
   const elSector = document.getElementById("v28TaxSector");
   const elScope = document.getElementById("v28TaxScope");
   const elThresh = document.getElementById("v28TaxThreshold");
   const elMethod = document.getElementById("v28TaxMethod");
   if (elSector) elSector.value = taxCfg.sector || "1|0.5";
   if (elScope) elScope.value = taxCfg.scope || "business";
-  if (elThresh) elThresh.value = String(taxCfg.threshold ?? 100000000);
+  if (elThresh) elThresh.value = String(taxCfg.threshold ?? 1000000000);
   if (elMethod) elMethod.value = taxCfg.method || "full";
 
   function computeTaxEstimate() {
     const [vatRate, pitRate] = (elSector?.value || "1|0.5").split("|").map(Number);
     const scope = elScope?.value || "business";
-    const threshold = Number(elThresh?.value ?? 100000000);
+    const threshold = Number(elThresh?.value ?? 1000000000);
     const method = elMethod?.value || "full";
     const curYear = today().slice(0, 4);
     const prior = Number(localStorage.getItem("mf_prior") || 0);

@@ -67,6 +67,9 @@ revoke all on public.transactions, public.user_settings, public.pro_members,
 grant select, insert, update, delete on public.transactions, public.user_settings,
   public.pro_members, public.pro_requests, public.reviews to authenticated;
 grant select on public.reviews to anon;
+-- Hàm sepay-webhook tự duyệt PRO chạy bằng service_role, cần quyền ghi vào 2 bảng này
+grant usage on schema public to service_role;
+grant select, insert, update, delete on public.pro_members, public.pro_requests to service_role;
 grant insert (name, rating, comment) on public.reviews to anon;
 do $$
 declare s text := pg_get_serial_sequence('public.reviews', 'id');

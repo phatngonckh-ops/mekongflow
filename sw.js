@@ -1,5 +1,5 @@
 // Ưu tiên mạng để luôn có bản mới, mất mạng thì dùng bản đã lưu trên máy
-const CACHE = "mf-v30";
+const CACHE = "mf-v32";
 const SHELL = ["./", "cloud.js", "qrcode.js", "manifest.json", "icon-192.png",
   ...["bank", "bar-chart", "folder-chart", "megaphone", "phone-pay", "pie-chart", "receipt", "scale", "search-doc", "vault", "wallet-card", "wallet-coin"].map((n) => `assets/icons/ico-${n}.png`)];
 

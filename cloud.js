@@ -119,15 +119,16 @@ const SUPABASE_KEY = "sb_publishable_Z259HvuSXwVQuhroQ8MZ9w_f8iV081n";
   let payPlan = "pro";
   let payPollTimer = null;
 
-  // Nội dung chuyển khoản: mã gói + Gmail + 4 số kiểm tra. Ngân hàng không nhận @ và dấu chấm nên đổi thành khoảng trắng;
-  // VietQR nhận tối đa 50 ký tự. Đổi cách tạo mã ở đây thì đổi cả trong sepay-webhook-template.ts.
-  const makeOrderCode = (email, prefix) => {
+  // Nội dung chuyển khoản: mã gói + 4 số kiểm tra + Gmail. Ngân hàng không nhận @ và dấu chấm nên đổi thành khoảng trắng.
+  // Nhiều ngân hàng cắt phần sau 40 ký tự nên 4 số đứng trước. Đổi cách tính 4 số thì đổi cả trong sepay-webhook-template.ts.
+  const payPin = (email, prefix) => {
     const src = email + ":" + prefix;
     let h = 0;
     for (let i = 0; i < src.length; i++) h = ((h * 31) + src.charCodeAt(i)) % 9000;
-    const mail = email.replace(/[^a-z0-9]+/g, " ").trim().slice(0, 45 - prefix.length - 1).trim();
-    return `${prefix} ${mail} ${1000 + h}`;
+    return String(1000 + h);
   };
+  const makeOrderCode = (email, prefix) =>
+    `${prefix} ${payPin(email, prefix)} ${email.replace(/[^a-z0-9]+/g, " ").trim()}`.slice(0, 40).trim();
 
   const stopPayPolling = () => {
     if (payPollTimer) { clearInterval(payPollTimer); payPollTimer = null; }
@@ -199,6 +200,7 @@ const SUPABASE_KEY = "sb_publishable_Z259HvuSXwVQuhroQ8MZ9w_f8iV081n";
     if (img.src !== url) img.src = url; // VietQR giới hạn số lần gọi, không tải lại ảnh đang có
   };
   const syncPayPlan = () => {
+    if (!PAY_ON) return; // đang tắt thanh toán: không tạo mã QR
     const codeOf = (plan) => (user ? makeOrderCode(user.email, PLANS[plan].prefix) : "");
     const { name, price } = PLANS[payPlan];
     // Trang giá: mỗi gói một mã riêng có sẵn Gmail; chưa đăng nhập thì làm mờ để không ai chuyển tiền thiếu Gmail
@@ -229,7 +231,7 @@ const SUPABASE_KEY = "sb_publishable_Z259HvuSXwVQuhroQ8MZ9w_f8iV081n";
     if (badge) {
       badge.classList.remove("is-pro", "is-admin");
       badge.classList.toggle("hidden", !user);
-      badge.textContent = admin ? "ADMIN" : pro ? "PRO" : "FREE";
+      badge.textContent = admin ? "ADMIN" : pro ? "PRO" : trialLeft() > 0 ? "DÙNG THỬ" : "FREE";
       if (admin) badge.classList.add("is-admin"); else if (pro) badge.classList.add("is-pro");
     }
     document.getElementById("adminHeaderBtn")?.classList.toggle("hidden", !admin);
@@ -244,11 +246,11 @@ const SUPABASE_KEY = "sb_publishable_Z259HvuSXwVQuhroQ8MZ9w_f8iV081n";
         : pro
         ? (() => {
             const since = localStorage.getItem("mf_pro_since_" + user.email);
-            if (!since) return "Gói PRO (Đã duyệt)";
+            if (!since || !PAY_ON) return "Gói PRO (Đã duyệt)";
             const left = Math.max(0, 30 - Math.floor((Date.now() - new Date(since).getTime()) / 86400000));
             return `Gói PRO (Còn ${left} ngày${left <= 3 ? " • Sắp gia hạn" : ""})`;
           })()
-        : "Gói FREE";
+        : trialLeft() > 0 ? `Dùng thử PRO (còn ${trialLeft()} ngày)` : "Gói FREE";
     }
     setPlan(pro);
   };
@@ -298,6 +300,8 @@ const SUPABASE_KEY = "sb_publishable_Z259HvuSXwVQuhroQ8MZ9w_f8iV081n";
   });
 
   const openProUpgrade = (plan = "pro") => {
+    if (pro) return showToast("Tài khoản của bạn đã ở gói PRO!");
+    if (!PAY_ON) return showToast("MekongFlow đang tạm dừng thu phí, bạn không cần chuyển khoản.");
     if (!user) {
       showToast("Vui lòng đăng nhập Google trước khi đăng ký gói PRO!");
       authModal.classList.remove("hidden");
@@ -388,7 +392,7 @@ const SUPABASE_KEY = "sb_publishable_Z259HvuSXwVQuhroQ8MZ9w_f8iV081n";
   });
 
   document.getElementById("confirmPayBtn")?.addEventListener("click", async () => {
-    if (!user) return openProUpgrade(payPlan);
+    if (!PAY_ON || !user) return openProUpgrade(payPlan);
     if (pro) { payModal.classList.add("hidden"); return showToast("Tài khoản của bạn đã ở gói PRO!"); }
     if (!pendingReceiptData) {
       showToast("Vui lòng tải lên ảnh hóa đơn chuyển khoản trước khi gửi yêu cầu!");
@@ -424,6 +428,7 @@ const SUPABASE_KEY = "sb_publishable_Z259HvuSXwVQuhroQ8MZ9w_f8iV081n";
         <p>${esc(r.comment)}</p>
       </li>`).join("");
     document.getElementById("reviewEmptyMsg").classList.toggle("hidden", rows.length > 0);
+    if (rows.length) document.getElementById("reviewHeading").innerHTML = "Khách hàng <em>nói gì?</em>";
     const summary = document.getElementById("reviewSummary");
     const avg = rows.reduce((s, r) => s + Number(r.rating), 0) / (rows.length || 1);
     summary.textContent = "★ " + avg.toFixed(1).replace(".", ",") + " / 5 từ " + rows.length + " đánh giá gần nhất";
