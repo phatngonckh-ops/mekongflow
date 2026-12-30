@@ -6489,11 +6489,11 @@ html[data-theme="dark"] body .toast { background: #1e293b !important; color: #f8
 </style>
 
 <style id="mf-v28-complete-style">
-  /* =========================================================
+    /* =========================================================
      v28 COMPLETE SUITE
      1) Debt Ledger & VietQR/Zalo Reminder
      2) Vietnamese Voice Input (Web Speech API vi-VN)
-     3) Household Business Tax Calculator (TT 40/2021/TT-BTC)
+     3) Household Business Tax Calculator (2027 Revenue Estimate)
      4) Staff / Cashier Role Mode (PIN protected kiosk view)
      Zero emoji clutter — pure typography & minimalist SVG
      ========================================================= */
@@ -6994,7 +6994,7 @@ html[data-theme="dark"] body .toast { background: #1e293b !important; color: #f8
           </li>
           <li>
             <button type="button" class="mega-link" id="megaTaxBtn">
-              <span>Tính thuế HKD (TT 40/2021)</span>
+              <span>Ước tính thuế HKD</span>
             </button>
           </li>
           <li>
@@ -7719,258 +7719,267 @@ html[data-theme="dark"] body .toast { background: #1e293b !important; color: #f8
 
       <!-- ========== TRUNG TÂM TỰ ĐỘNG HÓA DESKTOP (v26) ========== -->
       <div class="v26-hub-card" id="v26AutomationHub">
-        <div class="v26-hub-head">
-          <div>
-            <p class="eyebrow" style="margin-bottom:0.15rem;">Thế mạnh vượt trội trên máy tính • Khác biệt MoMo &amp; App Ngân hàng</p>
-            <h2 class="serif-title serif-sm" style="margin:0;">Trung tâm <em>Tự động hóa</em> dòng tiền</h2>
-          </div>
-          <span class="v26-badge-live" id="v26AutoStatusBadge">● Đang bật tự động ghi định kỳ &amp; canh ngân sách</span>
-        </div>
-
-        <div class="v26-tabs" role="tablist" aria-label="Tính năng tự động hóa">
-          <button type="button" class="v26-tab-btn active" data-v26tab="multibank">Gộp sao kê đa NH</button>
-          <button type="button" class="v26-tab-btn" data-v26tab="rules">Quy tắc tự học <span class="v26-tab-count" id="v26RuleCount">0</span></button>
-          <button type="button" class="v26-tab-btn" data-v26tab="recurring">Khoản định kỳ <span class="v26-tab-count" id="v26RecCount">0</span></button>
-          <button type="button" class="v26-tab-btn" data-v26tab="budget">Trần ngân sách <span class="v26-tab-count" id="v26BudgetBadge">OK</span></button>
-          <button type="button" class="v26-tab-btn" data-v26tab="debts">Sổ công nợ <span class="v26-tab-count" id="v26DebtCount">0</span></button>
-          <button type="button" class="v26-tab-btn" data-v26tab="tax">Tính thuế HKD <span class="v28-badge-new">TT 40</span></button>
-        </div>
-
-        <!-- TAB 1: GỘP SAO KÊ ĐA NGÂN HÀNG + TỰ LỌC TRÙNG -->
-        <div id="v26Panel-multibank">
-          <div class="v26-dropzone" id="v26BankDropzone" role="button" tabindex="0">
-            <strong>Kéo-thả cùng lúc nhiều file sao kê (VCB, VPBank, MB, Techcombank, BIDV, MoMo...)</strong>
-            <small>Hỗ trợ file <strong>.CSV, .TSV, .TXT</strong> (và thử đọc .XLSX nếu có mạng) • Tự nhận diện cột Ngày/Nội dung/Thu/Chi • Tự lọc dòng trùng • Không cần mật khẩu ngân hàng</small>
-            <input type="file" id="v26BankFiles" accept=".csv,.tsv,.txt,.xlsx,.xls" multiple hidden />
-            <div class="v26-drop-actions">
-              <button type="button" class="btn-cobalt" id="v26PickBankFilesBtn">Chọn file sao kê từ máy</button>
-              <button type="button" class="btn-outline" id="v26LoadDemoBankBtn">Dùng thử 2 sao kê mẫu (VCB + MoMo)</button>
-            </div>
-          </div>
-
-          <details style="margin-top:0.75rem;">
-            <summary style="cursor:pointer;font-size:0.84rem;font-weight:700;color:var(--cobalt);">Hoặc dán trực tiếp bảng copy từ Excel / Google Sheets (không cần xuất file CSV)</summary>
-            <textarea id="v26ExcelPaste" class="v26-paste-box" placeholder="Ví dụ copy các dòng từ Excel rồi Ctrl+V vào đây:&#10;28/12/2026	Chuyển tiền nhập nước ngọt	-950000&#10;28/12/2026	Khách quét QR mua gạo	+1450000"></textarea>
-            <div style="display:flex;justify-content:flex-end;margin-top:0.45rem;gap:0.5rem;">
-              <button type="button" class="btn-cobalt" id="v26ParsePasteBtn" style="padding:0.42rem 0.9rem;font-size:0.82rem;">Phân tích dữ liệu đã dán →</button>
-            </div>
-          </details>
-
-          <div id="v26ImportPreviewWrap" class="hidden">
-            <div class="v26-kpi-row">
-              <div class="v26-kpi-mini"><small>Tổng dòng đọc được</small><strong id="v26ImpTotal">0</strong></div>
-              <div class="v26-kpi-mini"><small>Dòng mới hợp lệ</small><strong id="v26ImpNew" style="color:#059669;">0</strong></div>
-              <div class="v26-kpi-mini"><small>Trùng (tự bỏ qua)</small><strong id="v26ImpDup" style="color:#d97706;">0</strong></div>
-              <div class="v26-kpi-mini"><small>Tổng Thu phát hiện</small><strong id="v26ImpThu" style="color:var(--cobalt);">0đ</strong></div>
-              <div class="v26-kpi-mini"><small>Tổng Chi phát hiện</small><strong id="v26ImpChi" style="color:#e11d48;">0đ</strong></div>
-            </div>
-
-            <div class="v26-table-wrap">
-              <table class="v26-table">
-                <thead>
-                  <tr>
-                    <th style="width:36px;"><input type="checkbox" id="v26ImpCheckAll" title="Chọn tất cả" /></th>
-                    <th>Ngày &amp; Nguồn</th>
-                    <th>Mô tả giao dịch</th>
-                    <th>Số tiền</th>
-                    <th>Danh mục (Tự đoán)</th>
-                    <th>Ví</th>
-                    <th>Ghi nhớ</th>
-                  </tr>
-                </thead>
-                <tbody id="v26ImpBody"></tbody>
-              </table>
-            </div>
-
-            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.6rem;margin-top:0.85rem;">
-              <span class="muted" style="font-size:0.82rem;">Bấm <strong>Lưu quy tắc</strong> ở dòng nào để MekongFlow tự nhớ cho các lần nhập sau.</span>
-              <div style="display:flex;gap:0.5rem;">
-                <button type="button" class="btn-outline" id="v26ImpClearBtn">Hủy danh sách</button>
-                <button type="button" class="btn-cobalt" id="v26ImpCommitBtn">✓ Nhập các khoản đã chọn vào Sổ</button>
+          <div class="v26-hub-head">
+              <div>
+                  <p class="eyebrow" style="margin-bottom:0.15rem;">Thế mạnh vượt trội trên máy tính • Khác biệt MoMo &amp; App Ngân hàng</p>
+                  <h2 class="serif-title serif-sm" style="margin:0;">Trung tâm <em>Tự động hóa</em> dòng tiền</h2>
               </div>
-            </div>
+              <span class="v26-badge-live" id="v26AutoStatusBadge">● Đang bật tự động ghi định kỳ &amp; canh ngân sách</span>
           </div>
-        </div>
 
-        <!-- TAB 2: BỘ QUY TẮC TỰ HỌC -->
-        <div id="v26Panel-rules" class="hidden">
-          <p class="muted" style="font-size:0.84rem;margin:0 0 0.7rem;">Khi mô tả giao dịch (từ gộp sao kê hoặc <strong>Ctrl + K</strong>) chứa từ khóa bên dưới, hệ thống tự động xếp vào đúng Danh mục và Ví.</p>
-          <div class="v26-inline-form">
-            <div class="v26-field"><label>Từ khóa nhận diện (vd: grab, highland, evn...)</label><input type="text" id="v26RuleKw" placeholder="Nhập từ khóa..." /></div>
-            <div class="v26-field"><label>Áp dụng loại</label>
-              <select id="v26RuleType"><option value="any">Cả Thu &amp; Chi</option><option value="chi">Chỉ Chi</option><option value="thu">Chỉ Thu</option></select>
-            </div>
-            <div class="v26-field"><label>Danh mục đích</label>
-              <select id="v26RuleCat"><option>Bán hàng</option><option>Nhập hàng</option><option>Tiền nhà</option><option>Điện nước</option><option selected>Khác</option></select>
-            </div>
-            <div class="v26-field"><label>Ví đích</label>
-              <select id="v26RuleWallet"><option value="personal">Cá nhân</option><option value="business">Kinh doanh</option></select>
-            </div>
-            <button type="button" class="btn-cobalt" id="v26AddRuleBtn" style="padding:0.46rem 0.9rem;font-size:0.82rem;">+ Thêm quy tắc</button>
+          <div class="v26-tabs" role="tablist" aria-label="Tính năng tự động hóa">
+              <button type="button" class="v26-tab-btn active" data-v26tab="multibank">Gộp sao kê đa NH</button>
+              <button type="button" class="v26-tab-btn" data-v26tab="rules">Quy tắc tự học <span class="v26-tab-count" id="v26RuleCount">0</span></button>
+              <button type="button" class="v26-tab-btn" data-v26tab="recurring">Khoản định kỳ <span class="v26-tab-count" id="v26RecCount">0</span></button>
+              <button type="button" class="v26-tab-btn" data-v26tab="budget">Trần ngân sách <span class="v26-tab-count" id="v26BudgetBadge">OK</span></button>
+              <button type="button" class="v26-tab-btn" data-v26tab="debts">Sổ công nợ <span class="v26-tab-count" id="v26DebtCount">0</span></button>
+              <button type="button" class="v26-tab-btn" data-v26tab="tax">Ước tính thuế HKD </button>
           </div>
-          <div style="display:flex;justify-content:flex-end;margin-bottom:0.65rem;">
-            <button type="button" class="btn-outline" id="v26ApplyRulesRetroBtn" style="padding:0.38rem 0.8rem;font-size:0.8rem;">Áp dụng quy tắc lên toàn bộ Sổ hiện có</button>
-          </div>
-          <div class="v26-table-wrap">
-            <table class="v26-table">
-              <thead><tr><th>Từ khóa</th><th>Loại</th><th>Danh mục</th><th>Ví</th><th>Nguồn</th><th style="width:70px;">Xóa</th></tr></thead>
-              <tbody id="v26RulesBody"></tbody>
-            </table>
-          </div>
-        </div>
 
-        <!-- TAB 3: TỰ ĐỘNG GHI NHẬN KHOẢN ĐỊNH KỲ -->
-        <div id="v26Panel-recurring" class="hidden">
-          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.5rem;margin-bottom:0.65rem;">
-            <p class="muted" style="font-size:0.84rem;margin:0;">Cài đặt 1 lần — đến kỳ hạn MekongFlow <strong>tự động ghi vào Sổ thu/chi</strong> và cập nhật Dự báo ngay khi bạn mở web.</p>
-            <button type="button" class="btn-outline" id="v26RunRecNowBtn" style="padding:0.36rem 0.8rem;font-size:0.8rem;">▶ Kiểm tra &amp; ghi khoản đến hạn</button>
-          </div>
-          <div class="v20-quick-chips" style="margin-bottom:0.75rem;">
-            <span class="muted" style="font-size:0.78rem;align-self:center;">Mẫu nhanh:</span>
-            <button type="button" class="v20-chip" data-rec-preset="rent">Tiền mặt bằng 5tr/tháng</button>
-            <button type="button" class="v20-chip" data-rec-preset="net">Internet VNPT 250k/tháng</button>
-            <button type="button" class="v20-chip" data-rec-preset="elec">Điện nước 600k/tháng</button>
-            <button type="button" class="v20-chip" data-rec-preset="inst">Trả góp laptop 1,5tr/tháng</button>
-            <button type="button" class="v20-chip" data-rec-preset="salary">Lương part-time 3tr/tháng</button>
-          </div>
-          <div class="v26-rec-form">
-            <div class="v26-field"><label>Mô tả khoản định kỳ</label><input type="text" id="v26RecDesc" placeholder="vd: Tiền mặt bằng tiệm" /></div>
-            <div class="v26-field"><label>Loại</label><select id="v26RecType"><option value="chi">Chi</option><option value="thu">Thu</option></select></div>
-            <div class="v26-field"><label>Danh mục</label><select id="v26RecCat"><option>Tiền nhà</option><option>Điện nước</option><option>Nhập hàng</option><option>Bán hàng</option><option>Khác</option></select></div>
-            <div class="v26-field"><label>Ví</label><select id="v26RecWallet"><option value="business">Kinh doanh</option><option value="personal">Cá nhân</option></select></div>
-            <div class="v26-field"><label>Số tiền (VNĐ)</label><input type="number" id="v26RecAmt" min="1000" step="1000" placeholder="500000" /></div>
-            <div class="v26-field"><label>Chu kỳ</label><select id="v26RecFreq"><option value="monthly">Hằng tháng</option><option value="weekly">Hằng tuần</option><option value="daily">Hằng ngày</option></select></div>
-            <div class="v26-field"><label>Ngày (1-28)</label><input type="number" id="v26RecDay" min="1" max="28" value="1" /></div>
-            <button type="button" class="btn-cobalt" id="v26AddRecBtn" style="padding:0.46rem 0.85rem;font-size:0.82rem;">+ Lưu lịch</button>
-          </div>
-          <div class="v26-table-wrap">
-            <table class="v26-table">
-              <thead><tr><th>Khoản định kỳ</th><th>Số tiền</th><th>Chu kỳ</th><th>Lần ghi gần nhất / Kế tiếp</th><th>Thao tác</th></tr></thead>
-              <tbody id="v26RecBody"></tbody>
-            </table>
-          </div>
-        </div>
-
-        <!-- TAB 4: TỰ ĐỘNG CANH TRẦN NGÂN SÁCH & BÁO CHI BẤT THƯỜNG -->
-        <div id="v26Panel-budget" class="hidden">
-          <p class="muted" style="font-size:0.84rem;margin:0 0 0.75rem;">Đặt hạn mức chi tiêu theo tháng hiện tại. Web tự đổi màu cảnh báo khi chạm <strong>80% (Sắp chạm trần)</strong>, <strong>100% (Vượt trần)</strong> và tự phát hiện khoản chi đột biến cao gấp ≥ 2,2 lần trung bình.</p>
-          <div class="v26-budget-grid" id="v26BudgetGrid"></div>
-          <div class="v26-anomaly-box is-safe" id="v26AnomalyBox">✓ Chưa phát hiện khoản chi đột biến bất thường nào.</div>
-        </div>
-
-        <!-- TAB 5: SỔ CÔNG NỢ & ĐÒI NỢ VĂN MINH QUA VIETQR / ZALO -->
-        <div id="v26Panel-debts" class="hidden">
-          <p class="muted" style="font-size:0.84rem;margin:0 0 0.7rem;">Quản lý khoản <strong>Phải thu</strong> (khách mua thiếu) và <strong>Phải trả</strong> (nợ nhà cung cấp). Khi bấm <strong>Đã thu / Đã trả</strong>, giao dịch tự động ghi vào Sổ thu/chi và đồng bộ với Bảng Cân Đối Kế Toán.</p>
-
-          <details style="margin-bottom:0.75rem;">
-            <summary style="cursor:pointer;font-size:0.82rem;font-weight:700;color:var(--cobalt);margin-bottom:0.5rem;">Cài đặt tài khoản nhận tiền VietQR của bạn (dùng khi gửi nhắc nợ)</summary>
-            <div class="v28-bank-cfg">
-              <div class="v26-field"><label>Ngân hàng</label>
-                <select id="v28DebtBank">
-                  <option value="">-- Chọn ngân hàng --</option>
-                  <option value="VPB">VPBank</option>
-                  <option value="VCB">Vietcombank</option>
-                  <option value="MB">MBBank</option>
-                  <option value="TCB">Techcombank</option>
-                  <option value="BIDV">BIDV</option>
-                  <option value="ICB">VietinBank</option>
-                  <option value="ACB">ACB</option>
-                  <option value="VBA">Agribank</option>
-                  <option value="STB">Sacombank</option>
-                  <option value="TPB">TPBank</option>
-                </select>
+          <!-- TAB 1: GỘP SAO KÊ ĐA NGÂN HÀNG + TỰ LỌC TRÙNG -->
+          <div id="v26Panel-multibank">
+              <div class="v26-dropzone" id="v26BankDropzone" role="button" tabindex="0">
+                  <strong>Kéo-thả cùng lúc nhiều file sao kê (VCB, VPBank, MB, Techcombank, BIDV, MoMo...)</strong>
+                  <small>Hỗ trợ file <strong>.CSV, .TSV, .TXT</strong> (và thử đọc .XLSX nếu có mạng) • Tự nhận diện cột Ngày/Nội dung/Thu/Chi • Tự lọc dòng trùng • Không cần mật khẩu ngân hàng</small>
+                  <input type="file" id="v26BankFiles" accept=".csv,.tsv,.txt,.xlsx,.xls" multiple hidden />
+                  <div class="v26-drop-actions">
+                      <button type="button" class="btn-cobalt" id="v26PickBankFilesBtn">Chọn file sao kê từ máy</button>
+                      <button type="button" class="btn-outline" id="v26LoadDemoBankBtn">Dùng thử 2 sao kê mẫu (VCB + MoMo)</button>
+                  </div>
               </div>
-              <div class="v26-field"><label>Số tài khoản nhận tiền</label><input type="text" id="v28DebtStk" placeholder="vd: 0912345678" /></div>
-              <div class="v26-field"><label>Tên chủ tài khoản (không dấu)</label><input type="text" id="v28DebtOwner" placeholder="vd: NGUYEN VAN A" /></div>
-              <button type="button" class="btn-cobalt" id="v28SaveBankBtn" style="padding:0.46rem 0.9rem;font-size:0.82rem;">Lưu TK</button>
-            </div>
-          </details>
 
-          <div class="v26-kpi-row" style="grid-template-columns:repeat(4, minmax(0, 1fr));margin-top:0;">
-            <div class="v26-kpi-mini"><small>Tổng Phải thu (khách nợ)</small><strong id="v28DebtArSum" style="color:var(--cobalt);">0đ</strong></div>
-            <div class="v26-kpi-mini"><small>Tổng Phải trả (nợ NCC)</small><strong id="v28DebtApSum" style="color:#e11d48;">0đ</strong></div>
-            <div class="v26-kpi-mini"><small>Số khoản quá hạn</small><strong id="v28DebtOverCnt" style="color:#d97706;">0 khoản</strong></div>
-            <div class="v26-kpi-mini"><small>Công nợ ròng (Thu - Trả)</small><strong id="v28DebtNetSum">0đ</strong></div>
+              <details style="margin-top:0.75rem;">
+                  <summary style="cursor:pointer;font-size:0.84rem;font-weight:700;color:var(--cobalt);">Hoặc dán trực tiếp bảng copy từ Excel / Google Sheets (không cần xuất file CSV)</summary>
+                  <textarea id="v26ExcelPaste" class="v26-paste-box" placeholder="Ví dụ copy các dòng từ Excel rồi Ctrl+V vào đây:&#10;28/12/2027	Chuyển tiền nhập nước ngọt	-950000&#10;28/12/2027	Khách quét QR mua gạo	+1450000"></textarea>
+                  <div style="display:flex;justify-content:flex-end;margin-top:0.45rem;gap:0.5rem;">
+                      <button type="button" class="btn-cobalt" id="v26ParsePasteBtn" style="padding:0.42rem 0.9rem;font-size:0.82rem;">Phân tích dữ liệu đã dán →</button>
+                  </div>
+              </details>
+
+              <div id="v26ImportPreviewWrap" class="hidden">
+                  <div class="v26-kpi-row">
+                      <div class="v26-kpi-mini"><small>Tổng dòng đọc được</small><strong id="v26ImpTotal">0</strong></div>
+                      <div class="v26-kpi-mini"><small>Dòng mới hợp lệ</small><strong id="v26ImpNew" style="color:#059669;">0</strong></div>
+                      <div class="v26-kpi-mini"><small>Trùng (tự bỏ qua)</small><strong id="v26ImpDup" style="color:#d97706;">0</strong></div>
+                      <div class="v26-kpi-mini"><small>Tổng Thu phát hiện</small><strong id="v26ImpThu" style="color:var(--cobalt);">0đ</strong></div>
+                      <div class="v26-kpi-mini"><small>Tổng Chi phát hiện</small><strong id="v26ImpChi" style="color:#e11d48;">0đ</strong></div>
+                  </div>
+
+                  <div class="v26-table-wrap">
+                      <table class="v26-table">
+                          <thead>
+                              <tr>
+                                  <th style="width:36px;"><input type="checkbox" id="v26ImpCheckAll" title="Chọn tất cả" /></th>
+                                  <th>Ngày &amp; Nguồn</th>
+                                  <th>Mô tả giao dịch</th>
+                                  <th>Số tiền</th>
+                                  <th>Danh mục (Tự đoán)</th>
+                                  <th>Ví</th>
+                                  <th>Ghi nhớ</th>
+                              </tr>
+                          </thead>
+                          <tbody id="v26ImpBody"></tbody>
+                      </table>
+                  </div>
+
+                  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.6rem;margin-top:0.85rem;">
+                      <span class="muted" style="font-size:0.82rem;">Bấm <strong>Lưu quy tắc</strong> ở dòng nào để MekongFlow tự nhớ cho các lần nhập sau.</span>
+                      <div style="display:flex;gap:0.5rem;">
+                          <button type="button" class="btn-outline" id="v26ImpClearBtn">Hủy danh sách</button>
+                          <button type="button" class="btn-cobalt" id="v26ImpCommitBtn">✓ Nhập các khoản đã chọn vào Sổ</button>
+                      </div>
+                  </div>
+              </div>
           </div>
 
-          <div class="v28-debt-form">
-            <div class="v26-field"><label>Loại công nợ</label>
-              <select id="v28DebtKind"><option value="ar">Phải thu (Khách nợ)</option><option value="ap">Phải trả (Nợ NCC)</option></select>
-            </div>
-            <div class="v26-field"><label>Tên khách / Nhà cung cấp</label><input type="text" id="v28DebtName" placeholder="vd: Chú Tư tạp hóa" /></div>
-            <div class="v26-field"><label>SĐT / Zalo (tùy chọn)</label><input type="tel" id="v28DebtPhone" placeholder="09xxxxxxxx" /></div>
-            <div class="v26-field"><label>Số tiền (VNĐ)</label><input type="number" id="v28DebtAmt" min="1000" step="1000" placeholder="500000" /></div>
-            <div class="v26-field"><label>Ngày hẹn trả</label><input type="date" id="v28DebtDue" /></div>
-            <div class="v26-field"><label>Ghi chú đơn hàng</label><input type="text" id="v28DebtNote" placeholder="vd: Tiền gạo 2 bao" /></div>
-            <button type="button" class="btn-cobalt" id="v28AddDebtBtn" style="padding:0.46rem 0.85rem;font-size:0.82rem;">+ Ghi nợ</button>
+          <!-- TAB 2: BỘ QUY TẮC TỰ HỌC -->
+          <div id="v26Panel-rules" class="hidden">
+              <p class="muted" style="font-size:0.84rem;margin:0 0 0.7rem;">Khi mô tả giao dịch (từ gộp sao kê hoặc <strong>Ctrl + K</strong>) chứa từ khóa bên dưới, hệ thống tự động xếp vào đúng Danh mục và Ví.</p>
+              <div class="v26-inline-form">
+                  <div class="v26-field"><label>Từ khóa nhận diện (vd: grab, highland, evn...)</label><input type="text" id="v26RuleKw" placeholder="Nhập từ khóa..." /></div>
+                  <div class="v26-field">
+                      <label>Áp dụng loại</label>
+                      <select id="v26RuleType"><option value="any">Cả Thu &amp; Chi</option><option value="chi">Chỉ Chi</option><option value="thu">Chỉ Thu</option></select>
+                  </div>
+                  <div class="v26-field">
+                      <label>Danh mục đích</label>
+                      <select id="v26RuleCat"><option>Bán hàng</option><option>Nhập hàng</option><option>Tiền nhà</option><option>Điện nước</option><option selected>Khác</option></select>
+                  </div>
+                  <div class="v26-field">
+                      <label>Ví đích</label>
+                      <select id="v26RuleWallet"><option value="personal">Cá nhân</option><option value="business">Kinh doanh</option></select>
+                  </div>
+                  <button type="button" class="btn-cobalt" id="v26AddRuleBtn" style="padding:0.46rem 0.9rem;font-size:0.82rem;">+ Thêm quy tắc</button>
+              </div>
+              <div style="display:flex;justify-content:flex-end;margin-bottom:0.65rem;">
+                  <button type="button" class="btn-outline" id="v26ApplyRulesRetroBtn" style="padding:0.38rem 0.8rem;font-size:0.8rem;">Áp dụng quy tắc lên toàn bộ Sổ hiện có</button>
+              </div>
+              <div class="v26-table-wrap">
+                  <table class="v26-table">
+                      <thead><tr><th>Từ khóa</th><th>Loại</th><th>Danh mục</th><th>Ví</th><th>Nguồn</th><th style="width:70px;">Xóa</th></tr></thead>
+                      <tbody id="v26RulesBody"></tbody>
+                  </table>
+              </div>
           </div>
 
-          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.55rem;">
-            <span class="muted" style="font-size:0.8rem;">Dữ liệu công nợ lưu ngay trên thiết bị, tự đồng bộ Bảng Cân Đối Kế Toán.</span>
-            <button type="button" class="btn-outline" id="v28LoadSampleDebtsBtn" style="padding:0.32rem 0.72rem;font-size:0.78rem;">Nạp 2 công nợ mẫu</button>
+          <!-- TAB 3: TỰ ĐỘNG GHI NHẬN KHOẢN ĐỊNH KỲ -->
+          <div id="v26Panel-recurring" class="hidden">
+              <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.5rem;margin-bottom:0.65rem;">
+                  <p class="muted" style="font-size:0.84rem;margin:0;">Cài đặt 1 lần — đến kỳ hạn MekongFlow <strong>tự động ghi vào Sổ thu/chi</strong> và cập nhật Dự báo ngay khi bạn mở web.</p>
+                  <button type="button" class="btn-outline" id="v26RunRecNowBtn" style="padding:0.36rem 0.8rem;font-size:0.8rem;">▶ Kiểm tra &amp; ghi khoản đến hạn</button>
+              </div>
+              <div class="v20-quick-chips" style="margin-bottom:0.75rem;">
+                  <span class="muted" style="font-size:0.78rem;align-self:center;">Mẫu nhanh:</span>
+                  <button type="button" class="v20-chip" data-rec-preset="rent">Tiền mặt bằng 5tr/tháng</button>
+                  <button type="button" class="v20-chip" data-rec-preset="net">Internet VNPT 250k/tháng</button>
+                  <button type="button" class="v20-chip" data-rec-preset="elec">Điện nước 600k/tháng</button>
+                  <button type="button" class="v20-chip" data-rec-preset="inst">Trả góp laptop 1,5tr/tháng</button>
+                  <button type="button" class="v20-chip" data-rec-preset="salary">Lương part-time 3tr/tháng</button>
+              </div>
+              <div class="v26-rec-form">
+                  <div class="v26-field"><label>Mô tả khoản định kỳ</label><input type="text" id="v26RecDesc" placeholder="vd: Tiền mặt bằng tiệm" /></div>
+                  <div class="v26-field"><label>Loại</label><select id="v26RecType"><option value="chi">Chi</option><option value="thu">Thu</option></select></div>
+                  <div class="v26-field"><label>Danh mục</label><select id="v26RecCat"><option>Tiền nhà</option><option>Điện nước</option><option>Nhập hàng</option><option>Bán hàng</option><option>Khác</option></select></div>
+                  <div class="v26-field"><label>Ví</label><select id="v26RecWallet"><option value="business">Kinh doanh</option><option value="personal">Cá nhân</option></select></div>
+                  <div class="v26-field"><label>Số tiền (VNĐ)</label><input type="number" id="v26RecAmt" min="1000" step="1000" placeholder="500000" /></div>
+                  <div class="v26-field"><label>Chu kỳ</label><select id="v26RecFreq"><option value="monthly">Hằng tháng</option><option value="weekly">Hằng tuần</option><option value="daily">Hằng ngày</option></select></div>
+                  <div class="v26-field"><label>Ngày (1-28)</label><input type="number" id="v26RecDay" min="1" max="28" value="1" /></div>
+                  <button type="button" class="btn-cobalt" id="v26AddRecBtn" style="padding:0.46rem 0.85rem;font-size:0.82rem;">+ Lưu lịch</button>
+              </div>
+              <div class="v26-table-wrap">
+                  <table class="v26-table">
+                      <thead><tr><th>Khoản định kỳ</th><th>Số tiền</th><th>Chu kỳ</th><th>Lần ghi gần nhất / Kế tiếp</th><th>Thao tác</th></tr></thead>
+                      <tbody id="v26RecBody"></tbody>
+                  </table>
+              </div>
           </div>
 
-          <div class="v26-table-wrap">
-            <table class="v26-table">
-              <thead><tr><th>Đối tác</th><th>Loại</th><th>Số tiền</th><th>Hẹn trả &amp; Trạng thái</th><th>Thao tác</th></tr></thead>
-              <tbody id="v28DebtsBody"></tbody>
-            </table>
-          </div>
-        </div>
-
-        <!-- TAB 6: TỰ TÍNH THUẾ HỘ KINH DOANH (TT 40/2021/TT-BTC) -->
-        <div id="v26Panel-tax" class="hidden">
-          <p class="muted" style="font-size:0.84rem;margin:0 0 0.7rem;">Ước tính nhanh thuế <strong>GTGT</strong> và <strong>TNCN</strong> theo nhóm ngành nghề tại Phụ lục I <strong>Thông tư 40/2021/TT-BTC</strong>, lấy tự động từ doanh thu lũy kế năm nay trên MekongFlow.</p>
-
-          <div class="v28-tax-form">
-            <div class="v26-field"><label>Nhóm ngành nghề kinh doanh</label>
-              <select id="v28TaxSector">
-                <option value="1|0.5">Phân phối, cung cấp hàng hóa (Bán lẻ, tạp hóa: GTGT 1% + TNCN 0,5% = 1,5%)</option>
-                <option value="3|1.5">Sản xuất, vận tải, dịch vụ gắn hàng hóa (Quán ăn, F&amp;B: GTGT 3% + TNCN 1,5% = 4,5%)</option>
-                <option value="5|2">Dịch vụ, xây dựng không bao thầu NVL (Làm đẹp, sửa chữa: GTGT 5% + TNCN 2% = 7%)</option>
-                <option value="5|5">Cho thuê tài sản (Nhà trọ, mặt bằng: GTGT 5% + TNCN 5% = 10%)</option>
-                <option value="2|1">Hoạt động kinh doanh khác (GTGT 2% + TNCN 1% = 3%)</option>
-              </select>
-            </div>
-            <div class="v26-field"><label>Nguồn doanh thu</label>
-              <select id="v28TaxScope">
-                <option value="business">Chỉ Ví Kinh doanh</option>
-                <option value="all">Toàn bộ khoản Thu</option>
-              </select>
-            </div>
-            <div class="v26-field"><label>Ngưỡng miễn thuế tham chiếu</label>
-              <select id="v28TaxThreshold">
-                <option value="100000000">100 triệu/năm (quy định cũ)</option>
-                <option value="200000000">200 triệu/năm</option>
-                <option value="500000000">500 triệu/năm</option>
-                <option value="1000000000" selected>1 tỷ/năm (từ 2026, NĐ 141/2026)</option>
-                <option value="0">0đ (Tính toàn bộ doanh thu)</option>
-              </select>
-            </div>
-            <div class="v26-field"><label>Phương thức khi vượt ngưỡng</label>
-              <select id="v28TaxMethod">
-                <option value="full">Tính trên toàn bộ doanh thu</option>
-                <option value="excess">Chỉ tính phần vượt ngưỡng</option>
-              </select>
-            </div>
+          <!-- TAB 4: TỰ ĐỘNG CANH TRẦN NGÂN SÁCH & BÁO CHI BẤT THƯỜNG -->
+          <div id="v26Panel-budget" class="hidden">
+              <p class="muted" style="font-size:0.84rem;margin:0 0 0.75rem;">Đặt hạn mức chi tiêu theo tháng hiện tại. Web tự đổi màu cảnh báo khi chạm <strong>80% (Sắp chạm trần)</strong>, <strong>100% (Vượt trần)</strong> và tự phát hiện khoản chi đột biến cao gấp ≥ 2,2 lần trung bình.</p>
+              <div class="v26-budget-grid" id="v26BudgetGrid"></div>
+              <div class="v26-anomaly-box is-safe" id="v26AnomalyBox">✓ Chưa phát hiện khoản chi đột biến bất thường nào.</div>
           </div>
 
-          <div class="v28-tax-kpis">
-            <div class="v28-tax-kpi"><small>Doanh thu lũy kế năm nay</small><strong id="v28TaxRev">0đ</strong></div>
-            <div class="v28-tax-kpi"><small>Thuế GTGT dự kiến</small><strong id="v28TaxVat" style="color:var(--cobalt);">0đ</strong></div>
-            <div class="v28-tax-kpi"><small>Thuế TNCN dự kiến</small><strong id="v28TaxPit" style="color:#d97706;">0đ</strong></div>
-            <div class="v28-tax-kpi"><small>Tổng thuế cần chuẩn bị</small><strong id="v28TaxTotal" style="color:#e11d48;">0đ</strong></div>
+          <!-- TAB 5: SỔ CÔNG NỢ & ĐÒI NỢ VĂN MINH QUA VIETQR / ZALO -->
+          <div id="v26Panel-debts" class="hidden">
+              <p class="muted" style="font-size:0.84rem;margin:0 0 0.7rem;">Quản lý khoản <strong>Phải thu</strong> (khách mua thiếu) và <strong>Phải trả</strong> (nợ nhà cung cấp). Khi bấm <strong>Đã thu / Đã trả</strong>, giao dịch tự động ghi vào Sổ thu/chi và đồng bộ với Bảng Cân Đối Kế Toán.</p>
+
+              <details style="margin-bottom:0.75rem;">
+                  <summary style="cursor:pointer;font-size:0.82rem;font-weight:700;color:var(--cobalt);margin-bottom:0.5rem;">Cài đặt tài khoản nhận tiền VietQR của bạn (dùng khi gửi nhắc nợ)</summary>
+                  <div class="v28-bank-cfg">
+                      <div class="v26-field">
+                          <label>Ngân hàng</label>
+                          <select id="v28DebtBank">
+                              <option value="">-- Chọn ngân hàng --</option>
+                              <option value="VPB">VPBank</option>
+                              <option value="VCB">Vietcombank</option>
+                              <option value="MB">MBBank</option>
+                              <option value="TCB">Techcombank</option>
+                              <option value="BIDV">BIDV</option>
+                              <option value="ICB">VietinBank</option>
+                              <option value="ACB">ACB</option>
+                              <option value="VBA">Agribank</option>
+                              <option value="STB">Sacombank</option>
+                              <option value="TPB">TPBank</option>
+                          </select>
+                      </div>
+                      <div class="v26-field"><label>Số tài khoản nhận tiền</label><input type="text" id="v28DebtStk" placeholder="vd: 0912345678" /></div>
+                      <div class="v26-field"><label>Tên chủ tài khoản (không dấu)</label><input type="text" id="v28DebtOwner" placeholder="vd: NGUYEN VAN A" /></div>
+                      <button type="button" class="btn-cobalt" id="v28SaveBankBtn" style="padding:0.46rem 0.9rem;font-size:0.82rem;">Lưu TK</button>
+                  </div>
+              </details>
+
+              <div class="v26-kpi-row" style="grid-template-columns:repeat(4, minmax(0, 1fr));margin-top:0;">
+                  <div class="v26-kpi-mini"><small>Tổng Phải thu (khách nợ)</small><strong id="v28DebtArSum" style="color:var(--cobalt);">0đ</strong></div>
+                  <div class="v26-kpi-mini"><small>Tổng Phải trả (nợ NCC)</small><strong id="v28DebtApSum" style="color:#e11d48;">0đ</strong></div>
+                  <div class="v26-kpi-mini"><small>Số khoản quá hạn</small><strong id="v28DebtOverCnt" style="color:#d97706;">0 khoản</strong></div>
+                  <div class="v26-kpi-mini"><small>Công nợ ròng (Thu - Trả)</small><strong id="v28DebtNetSum">0đ</strong></div>
+              </div>
+
+              <div class="v28-debt-form">
+                  <div class="v26-field">
+                      <label>Loại công nợ</label>
+                      <select id="v28DebtKind"><option value="ar">Phải thu (Khách nợ)</option><option value="ap">Phải trả (Nợ NCC)</option></select>
+                  </div>
+                  <div class="v26-field"><label>Tên khách / Nhà cung cấp</label><input type="text" id="v28DebtName" placeholder="vd: Chú Tư tạp hóa" /></div>
+                  <div class="v26-field"><label>SĐT / Zalo (tùy chọn)</label><input type="tel" id="v28DebtPhone" placeholder="09xxxxxxxx" /></div>
+                  <div class="v26-field"><label>Số tiền (VNĐ)</label><input type="number" id="v28DebtAmt" min="1000" step="1000" placeholder="500000" /></div>
+                  <div class="v26-field"><label>Ngày hẹn trả</label><input type="date" id="v28DebtDue" /></div>
+                  <div class="v26-field"><label>Ghi chú đơn hàng</label><input type="text" id="v28DebtNote" placeholder="vd: Tiền gạo 2 bao" /></div>
+                  <button type="button" class="btn-cobalt" id="v28AddDebtBtn" style="padding:0.46rem 0.85rem;font-size:0.82rem;">+ Ghi nợ</button>
+              </div>
+
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.55rem;">
+                  <span class="muted" style="font-size:0.8rem;">Dữ liệu công nợ lưu ngay trên thiết bị, tự đồng bộ Bảng Cân Đối Kế Toán.</span>
+                  <button type="button" class="btn-outline" id="v28LoadSampleDebtsBtn" style="padding:0.32rem 0.72rem;font-size:0.78rem;">Nạp 2 công nợ mẫu</button>
+              </div>
+
+              <div class="v26-table-wrap">
+                  <table class="v26-table">
+                      <thead><tr><th>Đối tác</th><th>Loại</th><th>Số tiền</th><th>Hẹn trả &amp; Trạng thái</th><th>Thao tác</th></tr></thead>
+                      <tbody id="v28DebtsBody"></tbody>
+                  </table>
+              </div>
           </div>
 
-          <div class="v28-tax-note" id="v28TaxAdvice">
-            Lưu ý: Số liệu chỉ mang tính ước tính tham khảo theo tỷ lệ thuế suất tại Phụ lục I Thông tư 40/2021/TT-BTC; ngưỡng miễn thuế và chính sách kê khai có thể thay đổi theo quy định hiện hành. Nên đối chiếu với cơ quan thuế địa phương trước khi nộp tờ khai chính thức.
-          </div>
+          <!-- TAB 6: ƯỚC TÍNH THUẾ HỘ KINH DOANH THEO DOANH THU 2026 -->
+          <div id="v26Panel-tax" class="hidden">
+              <p class="muted" style="font-size:0.84rem;margin:0 0 0.7rem;">Ước tính nhanh thuế <strong>GTGT</strong> và <strong>TNCN</strong> theo nhóm ngành nghề tại Phụ lục I <strong>Thông tư 40/2021/TT-BTC</strong>, lấy tự động từ doanh thu lũy kế năm nay trên MekongFlow.</p>
 
-          <div style="display:flex;flex-wrap:wrap;gap:0.55rem;margin-top:0.8rem;">
-            <button type="button" class="btn-cobalt" id="v28TaxAddReserveBtn">Tạo lịch trích Quỹ Thuế định kỳ</button>
-            <button type="button" class="btn-outline" id="v28TaxExportPdfBtn">Xuất bảng tính thuế (PDF)</button>
+              <div class="v28-tax-form">
+                  <div class="v26-field">
+                      <label>Nhóm ngành nghề kinh doanh</label>
+                      <select id="v28TaxSector">
+                          <option value="1|0.5">Phân phối, cung cấp hàng hóa (Bán lẻ, tạp hóa: GTGT 1% + TNCN 0,5% = 1,5%)</option>
+                          <option value="3|1.5">Sản xuất, vận tải, dịch vụ gắn hàng hóa (Quán ăn, F&amp;B: GTGT 3% + TNCN 1,5% = 4,5%)</option>
+                          <option value="5|2">Dịch vụ, xây dựng không bao thầu NVL (Làm đẹp, sửa chữa: GTGT 5% + TNCN 2% = 7%)</option>
+                          <option value="5|5">Cho thuê tài sản (Nhà trọ, mặt bằng: GTGT 5% + TNCN 5% = 10%)</option>
+                          <option value="2|1">Hoạt động kinh doanh khác (GTGT 2% + TNCN 1% = 3%)</option>
+                      </select>
+                  </div>
+                  <div class="v26-field">
+                      <label>Nguồn doanh thu</label>
+                      <select id="v28TaxScope">
+                          <option value="business">Chỉ Ví Kinh doanh</option>
+                          <option value="all">Toàn bộ khoản Thu</option>
+                      </select>
+                  </div>
+                  <div class="v26-field">
+                      <label>Ngưỡng miễn thuế tham chiếu</label>
+                      <select id="v28TaxThreshold">
+                          <option value="100000000">100 triệu/năm (quy định cũ)</option>
+                          <option value="200000000">200 triệu/năm</option>
+                          <option value="500000000">500 triệu/năm</option>
+                          <option value="1000000000" selected>1 tỷ/năm (từ 2026, NĐ 141/2026)</option>
+                          <option value="0">0đ (Tính toàn bộ doanh thu)</option>
+                      </select>
+                  </div>
+                  <div class="v26-field">
+                      <label>Phương thức khi vượt ngưỡng</label>
+                      <select id="v28TaxMethod">
+                          <option value="full">Tính trên toàn bộ doanh thu</option>
+                          <option value="excess">Chỉ tính phần vượt ngưỡng</option>
+                      </select>
+                  </div>
+              </div>
+
+              <div class="v28-tax-kpis">
+                  <div class="v28-tax-kpi"><small>Doanh thu lũy kế năm nay</small><strong id="v28TaxRev">0đ</strong></div>
+                  <div class="v28-tax-kpi"><small>Thuế GTGT dự kiến</small><strong id="v28TaxVat" style="color:var(--cobalt);">0đ</strong></div>
+                  <div class="v28-tax-kpi"><small>Thuế TNCN dự kiến</small><strong id="v28TaxPit" style="color:#d97706;">0đ</strong></div>
+                  <div class="v28-tax-kpi"><small>Tổng thuế cần chuẩn bị</small><strong id="v28TaxTotal" style="color:#e11d48;">0đ</strong></div>
+              </div>
+
+              <div class="v28-tax-note" id="v28TaxAdvice">
+                  Lưu ý: Số liệu chỉ mang tính ước tính tham khảo theo tỷ lệ thuế suất tại Phụ lục I Thông tư 40/2021/TT-BTC; ngưỡng miễn thuế và chính sách kê khai có thể thay đổi theo quy định hiện hành. Nên đối chiếu với cơ quan thuế địa phương trước khi nộp tờ khai chính thức.
+              </div>
+
+              <div style="display:flex;flex-wrap:wrap;gap:0.55rem;margin-top:0.8rem;">
+                  <button type="button" class="btn-cobalt" id="v28TaxAddReserveBtn">Tạo lịch trích Quỹ Thuế định kỳ</button>
+                  <button type="button" class="btn-outline" id="v28TaxExportPdfBtn">Xuất bảng tính thuế (PDF)</button>
+              </div>
           </div>
-        </div>
       </div>
 
 
@@ -12635,7 +12644,7 @@ window.mfLiftSvg = (svg, sels) => {
   });
 
   // =========================================================
-  // 3. TỰ TÍNH THUẾ HỘ KINH DOANH THEO NGÀNH NGHỀ (TT 40/2021/TT-BTC)
+    // 3. ƯỚC TÍNH THUẾ HỘ KINH DOANH THEO DOANH THU 2026
   // =========================================================
   const taxCfg = loadJ(TAX_CFG_KEY, { sector: "1|0.5", scope: "business", threshold: 1000000000, method: "full" });
   // Bản trước mặc định 100 triệu (quy định cũ): chuyển một lần sang mốc 1 tỷ
