@@ -8278,7 +8278,7 @@ html[data-theme="dark"] body .toast { background: #1e293b !important; color: #f8
             <h2 class="serif-title serif-sm" style="margin:0;">Bảng Cân Đối Kế Toán &amp; <em>Lưu Chuyển Tiền Tệ</em></h2>
           </div>
           <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.55rem;">
-            <span class="v21-balance-check" id="v21BalanceBadge">✓ Cân đối: Tài sản = Nguồn vốn</span>
+            <span class="v21-balance-check" id="v21BalanceBadge">Số liệu ước tính</span>
             <div class="v20-seg-group" id="v21AcctTabs" role="tablist">
               <button type="button" class="v20-seg-btn active" data-atab="bs">Cân đối kế toán</button>
               <button type="button" class="v20-seg-btn" data-atab="cf">Lưu chuyển tiền tệ</button>
@@ -8715,6 +8715,22 @@ document.querySelectorAll("[data-clear-demo]").forEach((b) => b.addEventListener
   danhSach = danhSach.filter((i) => !isDemo(i)); save(); renderAll(); goToPage("ledger"); document.getElementById("txDesc").focus();
 }));
 
+// Ví của một khoản: ưu tiên ví khách đã chọn, chưa chọn thì đoán theo mô tả. Sổ, phần sửa khoản và phần thuế đều dùng chung hàm này.
+const WALLET_MAP_KEY = "mf_wallet_map_v20";
+let walletRaw = null, walletCache = {};
+window.mfWalletMap = () => {
+  const raw = localStorage.getItem(WALLET_MAP_KEY) || "{}";
+  if (raw !== walletRaw) { walletRaw = raw; try { walletCache = JSON.parse(raw) || {}; } catch { walletCache = {}; } }
+  return walletCache;
+};
+window.mfWallet = (tx) => {
+  const chosen = window.mfWalletMap()[tx.id];
+  if (chosen) return chosen;
+  const txt = ((tx.desc || "") + " " + (tx.cat || "")).toLowerCase();
+  if (/nhập hàng|bán hàng|tạp hóa|doanh thu|khách|cửa hàng|sỉ|lẻ|mặt bằng/.test(txt)) return "business";
+  return /cafe|cà phê|(^|\s)(ăn|be)(?=$|\s)|grab|xăng|lương|học phí|netflix|mua sắm|gia đình|cá nhân/.test(txt) ? "personal" : "business";
+};
+
 const formatVND = (n) => Number(n).toLocaleString("vi-VN") + "đ";
 document.getElementById("txDate").value = today();
 
@@ -8857,12 +8873,15 @@ form.addEventListener("submit", (e) => {
   if (!desc || amount <= 0) return showToast("Vui lòng nhập mô tả và số tiền hợp lệ!");
 
   const editId = editIdInput.value;
+  const id = editId ? Number(editId) : Date.now();
+  // Lưu ví trước resetForm(), vì resetForm() đưa ô ví về "Kinh doanh"
+  localStorage.setItem(WALLET_MAP_KEY, JSON.stringify({ ...window.mfWalletMap(), [id]: document.getElementById("txWallet").value }));
   if (editId) {
-    const idx = danhSach.findIndex((i) => i.id == editId);
-    if (idx !== -1) danhSach[idx] = { id: Number(editId), date, desc, type, cat, amount };
+    const idx = danhSach.findIndex((i) => i.id === id);
+    if (idx !== -1) danhSach[idx] = { id, date, desc, type, cat, amount };
     showToast("✓ Đã cập nhật khoản mục!");
   } else {
-    danhSach.push({ id: Date.now(), date, desc, type, cat, amount });
+    danhSach.push({ id, date, desc, type, cat, amount });
     showToast("✓ Đã thêm khoản thu/chi mới!");
   }
   resetForm();
@@ -8889,13 +8908,7 @@ window.editItem = (id) => {
   document.getElementById("txType").value = item.type;
   document.getElementById("txCat").value = item.cat;
   document.getElementById("txAmount").value = item.amount;
-  const _wSel = document.getElementById("txWallet");
-  if (_wSel) {
-    try {
-      const _wm = JSON.parse(localStorage.getItem("mf_wallet_map_v20") || "{}");
-      _wSel.value = _wm[item.id] || (/nhập|bán|tạp hóa|doanh thu|khách|cửa hàng|sỉ|lẻ|mặt bằng/i.test((item.desc||"")+" "+(item.cat||"")) ? "business" : "personal");
-    } catch {}
-  }
+  document.getElementById("txWallet").value = window.mfWallet(item);
   document.getElementById("formHeading").textContent = "Chỉnh sửa khoản thu / chi";
   document.getElementById("submitBtn").textContent = "Lưu lại";
   document.getElementById("cancelEditBtn").classList.remove("hidden");
@@ -8918,7 +8931,7 @@ document.getElementById("confirmDeleteBtn").addEventListener("click", () => {
 const searchInput = document.getElementById("searchInput");
 const filterType = document.getElementById("filterType");
 const filterMonth = document.getElementById("filterMonth");
-[searchInput, filterType, filterMonth].forEach((el) => el.addEventListener("input", renderAll));
+[searchInput, filterType, filterMonth].forEach((el) => el.addEventListener("input", () => renderAll())); // gọi qua hàm để dùng bản renderAll mới nhất, có lọc ví và chế độ nhân viên
 document.getElementById("clearFilterBtn").addEventListener("click", () => {
   searchInput.value = ""; filterType.value = "all"; filterMonth.value = ""; renderAll();
 });
@@ -10219,14 +10232,7 @@ window.mfLiftSvg = (svg, sels) => {
   };
   const saveWalletMap = (m) => localStorage.setItem(WALLET_KEY, JSON.stringify(m));
 
-  const inferWallet = (tx) => {
-    const map = getWalletMap();
-    if (map[tx.id]) return map[tx.id];
-    const txt = ((tx.desc || "") + " " + (tx.cat || "")).toLowerCase();
-    if (/nhập hàng|bán hàng|tạp hóa|doanh thu|khách|cửa hàng|sỉ|lẻ|mặt bằng/.test(txt)) return "business";
-    if (/cafe|cà phê|ăn|grab|be|xăng|lương|học phí|netflix|mua sắm|gia đình|cá nhân/.test(txt)) return "personal";
-    return "business";
-  };
+  const inferWallet = window.mfWallet;
 
   let activeWallet = "all";
   let activeQuickChip = "all";
@@ -10234,30 +10240,13 @@ window.mfLiftSvg = (svg, sels) => {
   let calDate = new Date();
   let whatIfChart = null;
 
-  const txFormEl = document.getElementById("form-chi-tieu");
-  if (txFormEl) {
-    txFormEl.addEventListener("submit", () => {
-      const chosenW = document.getElementById("txWallet")?.value || "business";
-      const editingId = document.getElementById("editId")?.value || "";
-      setTimeout(() => {
-        if (Array.isArray(danhSach) && danhSach.length) {
-          const targetId = editingId ? Number(editingId) : danhSach.reduce((a, b) => (b.id > a.id ? b : a), danhSach[0]).id;
-          const map = getWalletMap();
-          map[targetId] = chosenW;
-          saveWalletMap(map);
-          applyV20Decorations();
-        }
-      }, 30);
-    });
-  }
-
   function parseNaturalCommand(raw) {
     const s = String(raw || "").trim();
     if (!s) return null;
     const low = s.toLowerCase();
 
     let type = "chi";
-    if (/^(thu|\+|nhận|lương|bán)\b/.test(low) || /\b(thu nhập|doanh thu|bán hàng|lương|thưởng)\b/.test(low)) {
+    if (/^(?:\+|(?:thu|nhận|lương|bán)(?=$|\s))/.test(low) || /\b(thu nhập|doanh thu|bán hàng|lương|thưởng)\b/.test(low)) {
       type = "thu";
     }
     if (/^(?:-|(?:chi|mua|trả|đóng|nạp)(?=$|\s))/.test(low)) { // \b không nhận chữ có dấu như "trả"
@@ -10801,8 +10790,7 @@ window.mfLiftSvg = (svg, sels) => {
     // Nguồn vốn
     const endDebt = Math.max(0, op.debt + debtIn - debtOut) + Number(openDebts.openAP || 0);
     const endCapital = opEquity + equityIn;
-    // Lợi nhuận chưa phân phối tự cân đối theo đúng phương trình kế toán:
-    // Retained Earnings = Doanh thu - Giá vốn xuất bán - Chi phí vận hành + chênh lệch thanh lý/công nợ
+    // Lợi nhuận là phần bù cho tài sản = nguồn vốn, nên không dùng để kiểm tra sổ đúng hay sai
     const retainedEarnings = totalAssets - endDebt - endCapital;
     const totalEquity = endCapital + retainedEarnings;
     const totalLiabAndEquity = endDebt + totalEquity;
@@ -10974,7 +10962,7 @@ window.mfLiftSvg = (svg, sels) => {
         <tr class="sec-row"><td>I. TÀI SẢN NGẮN HẠN</td><td>100</td><td class="num">${f(a.shortAssets)}</td></tr>
         <tr><td>1. Tiền và các khoản tương đương tiền</td><td>110</td><td class="num">${f(a.endCash)}</td></tr>
         <tr><td>2. Các khoản phải thu khách hàng${a.openAR > 0 ? " <small class=\"muted\">(gồm Sổ công nợ)</small>" : ""}</td><td>130</td><td class="num">${f(a.endAR)}</td></tr>
-        <tr><td>3. Hàng tồn kho (Ước tính cuối kỳ)</td><td>140</td><td class="num">${f(a.endInv)}</td></tr>
+        <tr><td>3. Hàng tồn kho (ước tính, gồm 30% tiền nhập hàng)</td><td>140</td><td class="num">${f(a.endInv)}</td></tr>
         <tr class="sec-row"><td>II. TÀI SẢN DÀI HẠN</td><td>200</td><td class="num">${f(a.endFixed)}</td></tr>
         <tr><td>1. Tài sản cố định &amp; Thiết bị kinh doanh</td><td>220</td><td class="num">${f(a.endFixed)}</td></tr>
         <tr class="total-row"><td>TỔNG CỘNG TÀI SẢN (100 + 200)</td><td>270</td><td class="num">${f(a.totalAssets)}</td></tr>
@@ -10988,16 +10976,16 @@ window.mfLiftSvg = (svg, sels) => {
         <tr><td>1. Vay và nợ phải trả NCC${a.openAP > 0 ? " <small class=\"muted\">(gồm Sổ công nợ)</small>" : ""}</td><td>310</td><td class="num">${f(a.endDebt)}</td></tr>
         <tr class="sec-row"><td>II. VỐN CHỦ SỞ HỮU</td><td>400</td><td class="num">${f(a.totalEquity)}</td></tr>
         <tr><td>1. Vốn đầu tư của chủ hộ / cá nhân</td><td>411</td><td class="num">${f(a.endCapital)}</td></tr>
-        <tr><td>2. Lợi nhuận sau thuế chưa phân phối</td><td>421</td><td class="num">${f(a.retainedEarnings)}</td></tr>
+        <tr><td>2. Lợi nhuận chưa phân phối (ước tính, phần chênh lệch)</td><td>421</td><td class="num">${f(a.retainedEarnings)}</td></tr>
         <tr><td>&nbsp;</td><td>&nbsp;</td><td class="num">&nbsp;</td></tr>
         <tr class="total-row"><td>TỔNG CỘNG NGUỒN VỐN (300 + 400)</td><td>440</td><td class="num">${f(a.totalLiabAndEquity)}</td></tr>
       `;
     }
 
-    const balanced = Math.round(a.totalAssets) === Math.round(a.totalLiabAndEquity);
     const badge = document.getElementById("v21BalanceBadge");
     if (badge) {
-      badge.textContent = balanced ? "✓ Đã cân đối 100%: Tài sản = Nguồn vốn" : "Đang hiệu chỉnh cân đối";
+      badge.textContent = "Số liệu ước tính";
+      badge.title = "Tồn kho giả định bằng 30% tiền nhập hàng. Lợi nhuận là phần chênh lệch còn lại, nên hai bên luôn bằng nhau.";
     }
 
     const cfBody = document.getElementById("v21CfBody");
@@ -11044,7 +11032,7 @@ window.mfLiftSvg = (svg, sels) => {
           saveOverrides(map);
           renderAccountingUI();
           renderDeepForecast();
-          showToast("✓ Đã cập nhật phân loại kế toán & cân đối lại báo cáo");
+          showToast("✓ Đã cập nhật phân loại kế toán & tính lại báo cáo");
         });
       });
     }
@@ -11069,7 +11057,7 @@ window.mfLiftSvg = (svg, sels) => {
         <tr class="grp"><td>A. TÀI SẢN NGẮN HẠN</td><td style="text-align:center;">100</td><td class="num">${f(a.shortAssets)}</td></tr>
         <tr><td>1. Tiền và các khoản tương đương tiền</td><td style="text-align:center;">110</td><td class="num">${f(a.endCash)}</td></tr>
         <tr><td>2. Các khoản phải thu khách hàng</td><td style="text-align:center;">130</td><td class="num">${f(a.endAR)}</td></tr>
-        <tr><td>3. Hàng tồn kho (ước tính)</td><td style="text-align:center;">140</td><td class="num">${f(a.endInv)}</td></tr>
+        <tr><td>3. Hàng tồn kho (ước tính, gồm 30% tiền nhập hàng)</td><td style="text-align:center;">140</td><td class="num">${f(a.endInv)}</td></tr>
         <tr class="grp"><td>B. TÀI SẢN DÀI HẠN</td><td style="text-align:center;">200</td><td class="num">${f(a.endFixed)}</td></tr>
         <tr><td>1. Tài sản cố định &amp; Thiết bị kinh doanh</td><td style="text-align:center;">220</td><td class="num">${f(a.endFixed)}</td></tr>
         <tr class="tot"><td>TỔNG CỘNG TÀI SẢN (100 + 200)</td><td style="text-align:center;">270</td><td class="num">${f(a.totalAssets)}</td></tr>
@@ -11077,7 +11065,7 @@ window.mfLiftSvg = (svg, sels) => {
         <tr><td>1. Vay và nợ thuê tài chính / Phải trả</td><td style="text-align:center;">310</td><td class="num">${f(a.endDebt)}</td></tr>
         <tr class="grp"><td>D. VỐN CHỦ SỞ HỮU</td><td style="text-align:center;">400</td><td class="num">${f(a.totalEquity)}</td></tr>
         <tr><td>1. Vốn đầu tư của chủ sở hữu</td><td style="text-align:center;">411</td><td class="num">${f(a.endCapital)}</td></tr>
-        <tr><td>2. Lợi nhuận sau thuế chưa phân phối</td><td style="text-align:center;">421</td><td class="num">${f(a.retainedEarnings)}</td></tr>
+        <tr><td>2. Lợi nhuận chưa phân phối (ước tính, phần chênh lệch)</td><td style="text-align:center;">421</td><td class="num">${f(a.retainedEarnings)}</td></tr>
         <tr class="tot"><td>TỔNG CỘNG NGUỒN VỐN (300 + 400)</td><td style="text-align:center;">440</td><td class="num">${f(a.totalLiabAndEquity)}</td></tr>
       </table>`;
 
@@ -11127,7 +11115,7 @@ window.mfLiftSvg = (svg, sels) => {
       </div>
       <h1>${titleMap[mode]}</h1>
       ${bodyHtml}
-      <p class="note">Ghi chú: Số liệu được MekongFlow tự động tổng hợp và cân đối từ sổ thu/chi của người dùng (tham chiếu cấu trúc Thông tư 88/2021/TT-BTC và Thông tư 133/2016/TT-BTC), dùng cho mục đích quản trị dòng tiền và làm việc tham khảo với ngân hàng.</p>
+      <p class="note"><strong>SỐ LIỆU ƯỚC TÍNH, CHƯA ĐƯỢC KIỂM TOÁN.</strong> Hàng tồn kho được giả định bằng 30% tiền nhập hàng, chưa kiểm kê thực tế. Lợi nhuận chưa phân phối là phần chênh lệch để tổng tài sản bằng tổng nguồn vốn, chưa trừ thuế. Báo cáo được MekongFlow tự động tổng hợp từ sổ thu/chi do người dùng tự ghi (tham chiếu cấu trúc Thông tư 88/2021/TT-BTC và Thông tư 133/2016/TT-BTC), dùng cho mục đích quản trị dòng tiền và làm việc tham khảo với ngân hàng.</p>
       <div class="sign">
         <div><strong>Người lập biểu</strong><br><em>(Ký, ghi rõ họ tên)</em></div>
         <div><em>Ngày ${dt}</em><br><strong>Chủ hộ kinh doanh / Cá nhân</strong><br><em>(Ký, ghi rõ họ tên)</em></div>
@@ -11144,13 +11132,13 @@ window.mfLiftSvg = (svg, sels) => {
       ["A. TÀI SẢN NGẮN HẠN", "100", Math.round(a.shortAssets)],
       ["1. Tiền và tương đương tiền", "110", Math.round(a.endCash)],
       ["2. Phải thu khách hàng", "130", Math.round(a.endAR)],
-      ["3. Hàng tồn kho ước tính", "140", Math.round(a.endInv)],
+      ["3. Hàng tồn kho (ước tính, gồm 30% tiền nhập hàng)", "140", Math.round(a.endInv)],
       ["B. TÀI SẢN DÀI HẠN (TSCĐ)", "200", Math.round(a.endFixed)],
       ["TỔNG CỘNG TÀI SẢN", "270", Math.round(a.totalAssets)],
       ["C. NỢ PHẢI TRẢ", "300", Math.round(a.endDebt)],
       ["D. VỐN CHỦ SỞ HỮU", "400", Math.round(a.totalEquity)],
       ["1. Vốn đầu tư chủ sở hữu", "411", Math.round(a.endCapital)],
-      ["2. Lợi nhuận chưa phân phối", "421", Math.round(a.retainedEarnings)],
+      ["2. Lợi nhuận chưa phân phối (ước tính, phần chênh lệch)", "421", Math.round(a.retainedEarnings)],
       ["TỔNG CỘNG NGUỒN VỐN", "440", Math.round(a.totalLiabAndEquity)],
       ["", "", ""],
       ["BÁO CÁO LƯU CHUYỂN TIỀN TỆ", "Mã số", "Số tiền (VNĐ)"],
@@ -11170,6 +11158,10 @@ window.mfLiftSvg = (svg, sels) => {
   }
 
   // ===== 5. WIRE EVENTS =====
+  window.addEventListener("mf-account", () => {
+    const o = getOpening();
+    [["opCash", "cash"], ["opInv", "inv"], ["opFixed", "fixed"], ["opDebt", "debt"]].forEach(([id, k]) => { const el = document.getElementById(id); if (el) el.value = o[k]; });
+  });
   const op = getOpening();
   ["opCash", "opInv", "opFixed", "opDebt"].forEach((id) => {
     const el = document.getElementById(id);
@@ -11490,12 +11482,17 @@ window.mfLiftSvg = (svg, sels) => {
   const loadJson = (k, fb) => { try { const v = JSON.parse(localStorage.getItem(k) || "null"); return v ?? fb; } catch { return fb; } };
   const saveJson = (k, v) => localStorage.setItem(k, JSON.stringify(v));
 
-  let smartRules = loadJson(RULES_KEY, null);
-  if (!Array.isArray(smartRules) || !smartRules.length) { smartRules = DEFAULT_RULES.slice(); saveJson(RULES_KEY, smartRules); }
-  let recurringList = loadJson(REC_KEY, []);
-  if (!Array.isArray(recurringList)) recurringList = [];
-  let budgets = Object.assign({}, DEFAULT_BUDGETS, loadJson(BUDGET_KEY, {}));
-  let previewRows = [];
+  let smartRules, recurringList, budgets, previewRows;
+  const loadAccountData = () => {
+    smartRules = loadJson(RULES_KEY, null);
+    if (!Array.isArray(smartRules) || !smartRules.length) { smartRules = DEFAULT_RULES.slice(); saveJson(RULES_KEY, smartRules); }
+    recurringList = loadJson(REC_KEY, []);
+    if (!Array.isArray(recurringList)) recurringList = [];
+    budgets = Object.assign({}, DEFAULT_BUDGETS, loadJson(BUDGET_KEY, {}));
+    previewRows = [];
+  };
+  loadAccountData();
+  window.addEventListener("mf-account", () => { loadAccountData(); renderRulesTab(); renderRecurringTab(); renderPreviewTable(); }); // ngân sách được vẽ lại trong renderAll
 
   const getWalletMap = () => loadJson(WALLET_KEY, {});
   const setWalletFor = (id, w) => { const m = getWalletMap(); m[id] = w; saveJson(WALLET_KEY, m); };
@@ -12274,12 +12271,7 @@ window.mfLiftSvg = (svg, sels) => {
   const loadJ = (k, fb) => { try { const v = JSON.parse(localStorage.getItem(k) || "null"); return v ?? fb; } catch { return fb; } };
   const saveJ = (k, v) => localStorage.setItem(k, JSON.stringify(v));
   const setWalletFor = (id, w) => { const m = loadJ(WALLET_KEY, {}); m[id] = w; saveJ(WALLET_KEY, m); };
-  const getWalletFor = (tx) => {
-    const m = loadJ(WALLET_KEY, {});
-    if (m[tx.id]) return m[tx.id];
-    const txt = ((tx.desc || "") + " " + (tx.cat || "")).toLowerCase();
-    return /nhập|bán|tạp hóa|doanh thu|khách|cửa hàng|sỉ|lẻ|mặt bằng/.test(txt) ? "business" : "personal";
-  };
+  const getWalletFor = window.mfWallet;
 
   function openLedgerTab(tabName) {
     goToPage("ledger");
@@ -12320,9 +12312,14 @@ window.mfLiftSvg = (svg, sels) => {
   // =========================================================
   // 1. SỔ CÔNG NỢ & ĐÒI NỢ VĂN MINH QUA VIETQR / ZALO
   // =========================================================
-  let debts = loadJ(DEBTS_KEY, []);
-  if (!Array.isArray(debts)) debts = [];
-  let debtBank = loadJ(DEBT_BK_KEY, { bank: "", stk: "", owner: "" });
+  let debts, debtBank;
+  const loadDebts = () => {
+    debts = loadJ(DEBTS_KEY, []);
+    if (!Array.isArray(debts)) debts = [];
+    debtBank = loadJ(DEBT_BK_KEY, { bank: "", stk: "", owner: "" });
+  };
+  loadDebts();
+  window.addEventListener("mf-account", () => { document.getElementById("v28RemindModal")?.classList.add("hidden"); loadDebts(); fillBankInputs(); fillTaxInputs(); });
 
   window.mfGetOpenDebts = () => {
     let openAR = 0, openAP = 0;
@@ -12736,17 +12733,21 @@ window.mfLiftSvg = (svg, sels) => {
   // =========================================================
     // 3. ƯỚC TÍNH THUẾ HỘ KINH DOANH THEO DOANH THU 2026
   // =========================================================
-  const taxCfg = loadJ(TAX_CFG_KEY, { sector: "1|0.5", scope: "business", threshold: 1000000000, method: "full" });
+  const readTaxCfg = () => loadJ(TAX_CFG_KEY, { sector: "1|0.5", scope: "business", threshold: 1000000000, method: "full" });
   // Bản trước mặc định 100 triệu (quy định cũ): chuyển một lần sang mốc 1 tỷ
+  let taxCfg = readTaxCfg();
   if (!localStorage.getItem("mf_tax_1ty")) { if (Number(taxCfg.threshold) === 100000000) taxCfg.threshold = 1000000000; localStorage.setItem("mf_tax_1ty", "1"); }
   const elSector = document.getElementById("v28TaxSector");
   const elScope = document.getElementById("v28TaxScope");
   const elThresh = document.getElementById("v28TaxThreshold");
   const elMethod = document.getElementById("v28TaxMethod");
-  if (elSector) elSector.value = taxCfg.sector || "1|0.5";
-  if (elScope) elScope.value = taxCfg.scope || "business";
-  if (elThresh) elThresh.value = String(taxCfg.threshold ?? 1000000000);
-  if (elMethod) elMethod.value = taxCfg.method || "full";
+  function fillTaxInputs(cfg = readTaxCfg()) {
+    if (elSector) elSector.value = cfg.sector || "1|0.5";
+    if (elScope) elScope.value = cfg.scope || "business";
+    if (elThresh) elThresh.value = String(cfg.threshold ?? 1000000000);
+    if (elMethod) elMethod.value = cfg.method || "full";
+  }
+  fillTaxInputs(taxCfg);
 
   function computeTaxEstimate() {
     const [vatRate, pitRate] = (elSector?.value || "1|0.5").split("|").map(Number);
@@ -12843,7 +12844,11 @@ window.mfLiftSvg = (svg, sels) => {
   function applyStaffMode(on) {
     document.documentElement.classList.toggle("mf-staff-mode", on);
     localStorage.setItem(STAFF_KEY, on ? "1" : "0");
-    if (on) goToPage("ledger");
+    if (on) {
+      document.querySelector('#v20ViewTabs [data-view="table"]')?.click(); // đang mở Lịch dòng tiền thì đóng lại
+      document.getElementById("v20CalDetail").innerHTML = "";
+      goToPage("ledger");
+    }
     renderAll();
   }
 

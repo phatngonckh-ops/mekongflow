@@ -13,6 +13,8 @@ create table if not exists public.transactions (
   amount numeric not null,
   primary key (user_id, id)
 );
+-- Ví của từng khoản (business / personal), để các máy tính thuế giống nhau
+alter table public.transactions add column if not exists wallet text;
 create table if not exists public.user_settings (
   user_id uuid primary key references auth.users(id) on delete cascade,
   prior_revenue numeric not null default 0

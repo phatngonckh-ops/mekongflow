@@ -32,7 +32,15 @@ const SUPABASE_KEY = "sb_publishable_Z259HvuSXwVQuhroQ8MZ9w_f8iV081n";
   const check = ({ data, error }) => { if (error) throw error; return data; };
   const snapKey = () => "mf_synced_" + user.id;
   const readSnap = () => JSON.parse(localStorage.getItem(snapKey()) || "{}");
-  const toRow = (i) => ({ user_id: user.id, id: i.id, date: i.date, description: i.desc, type: i.type, cat: i.cat, amount: i.amount });
+  // Cột "wallet" (ví) chỉ có sau khi chạy supabase-setup.sql bản mới. Chưa có thì vẫn đồng bộ sổ như cũ, chỉ thiếu ví.
+  let hasWallet = false;
+  async function probeWallet() {
+    const { error } = await sb.from("transactions").select("wallet").limit(1);
+    if (error && error.code !== "42703" && error.code !== "PGRST204") throw error;
+    hasWallet = !error;
+  }
+  const baseRow = (i) => ({ user_id: user.id, id: i.id, date: i.date, description: i.desc, type: i.type, cat: i.cat, amount: i.amount });
+  const toRow = (i) => (hasWallet ? { ...baseRow(i), wallet: window.mfWalletMap()[i.id] || null } : baseRow(i));
   const fromRow = (r) => ({ id: Number(r.id), date: r.date, desc: r.description, type: r.type, cat: r.cat, amount: Number(r.amount) });
   const asMap = (list) => Object.fromEntries(list.map((i) => [i.id, JSON.stringify(toRow(i))]));
   const cacheLedger = () => localStorage.setItem(STORAGE_KEY, JSON.stringify(danhSach));
@@ -41,7 +49,9 @@ const SUPABASE_KEY = "sb_publishable_Z259HvuSXwVQuhroQ8MZ9w_f8iV081n";
   // Gửi lên cloud đúng những khoản đã thêm / sửa / xóa kể từ lần đồng bộ trước
   async function push() {
     const before = readSnap(), now = asMap(danhSach);
-    const upserts = Object.keys(now).filter((k) => now[k] !== before[k]).map((k) => JSON.parse(now[k]));
+    // Bản lưu cũ chưa có ví: chỉ thiếu ví thì chưa gửi, để không ghi đè khoản đã sửa ở máy khác
+    const base = hasWallet ? Object.fromEntries(danhSach.map((i) => [i.id, JSON.stringify(baseRow(i))])) : {};
+    const upserts = Object.keys(now).filter((k) => now[k] !== before[k] && !(before[k] && before[k] === base[k])).map((k) => JSON.parse(now[k]));
     const deletes = Object.keys(before).filter((k) => !(k in now));
     for (let i = 0; i < upserts.length; i += 500)
       check(await sb.from("transactions").upsert(upserts.slice(i, i + 500)));
@@ -57,7 +67,7 @@ const SUPABASE_KEY = "sb_publishable_Z259HvuSXwVQuhroQ8MZ9w_f8iV081n";
       rows.push(...page);
       if (page.length < 1000) break;
     }
-    return rows.map(fromRow);
+    return rows;
   }
 
   window.mfSync = () => {
@@ -72,21 +82,65 @@ const SUPABASE_KEY = "sb_publishable_Z259HvuSXwVQuhroQ8MZ9w_f8iV081n";
   };
   window.addEventListener("online", () => window.mfSync());
 
+  // Dữ liệu chỉ nằm trên máy (công nợ, khoản định kỳ, ngân sách...): mỗi tài khoản một ngăn riêng, đăng nhập lại là thấy
+  const ACCOUNT_KEYS = ["mf_debts_v28", "mf_debt_bank_v28", "mf_recurring_v26", "mf_budgets_v26", "mf_smart_rules_v26",
+    "mf_opening_bal_v21", "mf_acct_override_v21", "mf_tax_cfg_v28", "mf_wallet_map_v20"];
+  const slot = (k, who) => k + "::" + who;
+  const stash = (who, keys = ACCOUNT_KEYS) => keys.forEach((k) => {
+    const v = localStorage.getItem(k);
+    if (v === null) return localStorage.removeItem(slot(k, who));
+    localStorage.setItem(slot(k, who), v);
+    localStorage.removeItem(k);
+  });
+  const unstash = (who, keys = ACCOUNT_KEYS) => keys.forEach((k) => {
+    const v = localStorage.getItem(slot(k, who));
+    if (v === null) return;
+    localStorage.setItem(k, v);
+    localStorage.removeItem(slot(k, who));
+  });
+  const readKey = (k) => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
+  // Gộp dữ liệu đang có trên máy vào ngăn của tài khoản; trùng nhau thì giữ bản của tài khoản
+  const adopt = (who) => ACCOUNT_KEYS.forEach((k) => {
+    const mine = readKey(slot(k, who)), here = readKey(k);
+    if (mine === null) return;
+    let out = mine;
+    if (Array.isArray(mine) && Array.isArray(here) && k !== "mf_smart_rules_v26") out = mine.concat(here.filter((h) => !mine.some((m) => m.id === h.id)));
+    else if (here && (k === "mf_wallet_map_v20" || k === "mf_acct_override_v21")) out = { ...here, ...mine };
+    localStorage.setItem(k, JSON.stringify(out));
+    localStorage.removeItem(slot(k, who));
+  });
+  const accountChanged = () => window.dispatchEvent(new Event("mf-account"));
+
   async function loadLedger() {
     const owner = localStorage.getItem(OWNER_KEY);
-    let toUpload = [];
+    await probeWallet();
+    let toUpload = [], mine = [], keep = false;
     if (owner === user.id) {
       await push(); // đẩy các thay đổi làm lúc mất mạng
     } else if (!owner) {
       // Sổ ghi trên máy trước khi đăng nhập (bỏ qua 4 dòng mẫu)
       const samples = new Set(defaultData.map((i) => JSON.stringify(i)));
-      const mine = danhSach.filter((i) => !samples.has(JSON.stringify(i)));
-      if (mine.length && confirm("Máy này có " + mine.length + " khoản chưa lên cloud. Đưa vào tài khoản " + user.email + "?")) toUpload = mine;
+      mine = danhSach.filter((i) => !samples.has(JSON.stringify(i)));
+      const count = (k) => { const v = readKey(k); return Array.isArray(v) ? v.length : 0; };
+      const found = [[mine.length, "khoản thu chi"], [count("mf_debts_v28"), "công nợ"], [count("mf_recurring_v26"), "khoản định kỳ"]].filter(([n]) => n).map(([n, t]) => n + " " + t);
+      const other = readKey("mf_debt_bank_v28")?.stk || Object.values(readKey("mf_opening_bal_v21") || {}).some(Number);
+      if (!found.length && other) found.push("số dư đầu kỳ hoặc tài khoản nhận tiền");
+      keep = found.length > 0 && confirm("Máy này có " + found.join(", ") + " chưa thuộc tài khoản nào. Đưa vào tài khoản " + user.email + "?\n\nNếu không phải của bạn, hãy bấm Hủy.");
+      if (keep) toUpload = mine;
     }
-    if (toUpload.length) check(await sb.from("transactions").upsert(toUpload.map(toRow)));
-    danhSach = await pull();
+    if (toUpload.length) check(await sb.from("transactions").upsert(toUpload.map((i) => toRow(i))));
+    const rows = await pull();
+    if (owner !== user.id) {
+      if (keep) adopt(user.id);
+      else { stash("guest", mine.length ? [...ACCOUNT_KEYS, STORAGE_KEY] : ACCOUNT_KEYS); unstash(user.id); }
+      accountChanged();
+    }
+    danhSach = rows.map(fromRow);
     cacheLedger();
-    localStorage.setItem(snapKey(), JSON.stringify(asMap(danhSach)));
+    const wallets = { ...window.mfWalletMap() };
+    rows.forEach((r) => { if (r.wallet) wallets[r.id] = r.wallet; });
+    localStorage.setItem("mf_wallet_map_v20", JSON.stringify(wallets));
+    localStorage.setItem(snapKey(), JSON.stringify(Object.fromEntries(rows.map((r) => [r.id, JSON.stringify({ ...baseRow(fromRow(r)), ...(hasWallet && { wallet: r.wallet || null }) })]))));
     localStorage.setItem(OWNER_KEY, user.id);
 
     const st = check(await sb.from("user_settings").select("prior_revenue").eq("user_id", user.id).maybeSingle());
@@ -94,6 +148,7 @@ const SUPABASE_KEY = "sb_publishable_Z259HvuSXwVQuhroQ8MZ9w_f8iV081n";
     else if (!owner && localStorage.getItem("mf_prior")) await window.mfSavePrior();
     ready = true;
     redraw();
+    window.mfSync(); // gửi lên các ví đã chọn trên máy này mà cloud chưa có
   }
 
   // Xóa sổ của tài khoản khỏi máy này (dùng khi đăng xuất hoặc đổi tài khoản)
@@ -101,7 +156,10 @@ const SUPABASE_KEY = "sb_publishable_Z259HvuSXwVQuhroQ8MZ9w_f8iV081n";
     const owner = localStorage.getItem(OWNER_KEY);
     if (!owner) return;
     [STORAGE_KEY, OWNER_KEY, "mf_prior", "mf_synced_" + owner].forEach((k) => localStorage.removeItem(k));
-    danhSach = defaultData.slice();
+    stash(owner); // cất vào ngăn của tài khoản, không xóa, vì các mục này không có bản trên cloud
+    unstash("guest", [...ACCOUNT_KEYS, STORAGE_KEY]);
+    danhSach = readKey(STORAGE_KEY) || defaultData.slice();
+    accountChanged();
     redraw();
   }
 
