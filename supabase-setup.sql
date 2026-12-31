@@ -20,6 +20,15 @@ create table if not exists public.user_settings (
 create table if not exists public.pro_members (
   email text primary key
 );
+-- Ngày hết hạn PRO. Để trống = không giới hạn (người đã duyệt từ trước khi có cột này)
+alter table public.pro_members add column if not exists expires_at timestamptz;
+-- Giao dịch SePay đã cộng ngày, để SePay gửi lại cùng một giao dịch thì không cộng hai lần
+create table if not exists public.pro_payments (
+  tx_id text primary key,
+  email text not null,
+  amount numeric not null,
+  created_at timestamptz not null default now()
+);
 create table if not exists public.pro_requests (
   email text primary key,
   name text,
@@ -59,6 +68,7 @@ alter table public.user_settings enable row level security;
 alter table public.pro_members   enable row level security;
 alter table public.pro_requests  enable row level security;
 alter table public.reviews       enable row level security;
+alter table public.pro_payments  enable row level security; -- không có policy: chỉ service_role dùng được
 
 -- Cấp quyền truy cập bảng (đây là phần sửa lỗi "permission denied for table")
 grant usage on schema public to anon, authenticated;
@@ -69,7 +79,8 @@ grant select, insert, update, delete on public.transactions, public.user_setting
 grant select on public.reviews to anon;
 -- Hàm sepay-webhook tự duyệt PRO chạy bằng service_role, cần quyền ghi vào 2 bảng này
 grant usage on schema public to service_role;
-grant select, insert, update, delete on public.pro_members, public.pro_requests to service_role;
+grant select, insert, update, delete on public.pro_members, public.pro_requests, public.pro_payments to service_role;
+revoke all on public.pro_payments from anon, authenticated;
 grant insert (name, rating, comment) on public.reviews to anon;
 do $$
 declare s text := pg_get_serial_sequence('public.reviews', 'id');
@@ -84,7 +95,8 @@ create policy own_rows on public.user_settings for all to authenticated
   using (user_id = auth.uid()) with check (user_id = auth.uid());
 
 create policy read_own_or_admin on public.pro_members for select to authenticated
-  using (lower(email) = lower(auth.jwt() ->> 'email') or public.mf_is_admin());
+  using (public.mf_is_admin() or (lower(email) = lower(auth.jwt() ->> 'email')
+    and (expires_at is null or expires_at > now()))); -- hết hạn thì khách không còn đọc được dòng PRO của mình
 create policy admin_write on public.pro_members for all to authenticated
   using (public.mf_is_admin()) with check (public.mf_is_admin());
 
@@ -101,6 +113,32 @@ create policy admin_update on public.reviews for update to authenticated
 create policy admin_delete on public.reviews for delete to authenticated
   using (public.mf_is_admin());
 
+-- Duyệt hoặc gia hạn PRO: còn hạn thì cộng tiếp vào ngày cũ, hết hạn thì tính từ hôm nay, không giới hạn thì giữ nguyên.
+-- Chạy bằng quyền của người gọi nên chỉ admin và service_role dùng được (do RLS ở trên)
+create or replace function public.mf_extend_pro(p_email text, p_days int default 30) returns timestamptz
+language sql set search_path = '' as $$
+  insert into public.pro_members as m (email, expires_at)
+  values (lower(trim(p_email)), now() + make_interval(days => p_days))
+  on conflict (email) do update set expires_at = case when m.expires_at is null then null
+    else greatest(m.expires_at, now()) + make_interval(days => p_days) end
+  returning expires_at
+$$;
+-- Webhook gọi hàm này. Trả về false nếu giao dịch đã được cộng trước đó
+create or replace function public.mf_pro_paid(p_tx text, p_email text, p_amount numeric) returns boolean
+language plpgsql set search_path = '' as $$
+begin
+  insert into public.pro_payments (tx_id, email, amount) values (p_tx, p_email, p_amount) on conflict do nothing;
+  if not found then return false; end if;
+  perform public.mf_extend_pro(p_email, 30);
+  return true;
+end $$;
+revoke execute on function public.mf_extend_pro(text, int), public.mf_pro_paid(text, text, numeric) from public, anon, authenticated;
+grant execute on function public.mf_extend_pro(text, int) to authenticated, service_role;
+grant execute on function public.mf_pro_paid(text, text, numeric) to service_role;
+
 commit;
+
+-- TÙY CHỌN: muốn những người đã duyệt từ trước cũng chỉ còn 30 ngày kể từ hôm nay thì bỏ hai dấu gạch đầu dòng dưới rồi chạy riêng dòng đó
+-- update public.pro_members set expires_at = now() + interval '30 days' where expires_at is null;
 
 notify pgrst, 'reload schema';

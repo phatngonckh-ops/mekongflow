@@ -1,8 +1,9 @@
 // Supabase Edge Function: sepay-webhook – tự duyệt PRO khi tiền vào VPBank
+// Chạy supabase-setup.sql bản mới TRƯỚC, vì hàm này cần cột expires_at và hàm mf_pro_paid.
 // Dán toàn bộ file này vào Supabase > Edge Functions > sepay-webhook > Code rồi bấm Deploy.
 // "Verify JWT" phải TẮT. Secret cần có: SEPAY_API_KEY (SUPABASE_URL và SUPABASE_SERVICE_ROLE_KEY có sẵn).
 //
-// MFPRO <4 số> <GMAIL> từ 59.000đ: duyệt ngay, khách không cần tải hóa đơn.
+// MFPRO <4 số> <GMAIL> từ 59.000đ: duyệt ngay 30 ngày (còn hạn thì cộng tiếp), khách không cần tải hóa đơn.
 // MFSV (gói Student): không tự duyệt, vì admin phải xem thẻ sinh viên trước rồi bấm duyệt trong bảng Duyệt PRO.
 
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
@@ -49,6 +50,9 @@ Deno.serve(async (req) => {
   if (paid.includes("MFSV")) return done(`Gói Student, cần xem thẻ sinh viên rồi duyệt tay: giao dịch ${body.id}`);
   if (!paid.includes("MFPRO") || amount < 59000) return done(`Bỏ qua: giao dịch ${body.id} không phải mua gói PRO hoặc thiếu tiền`);
 
+  const txId = String(body.id || body.referenceCode || "");
+  if (!txId) return done("Thiếu mã giao dịch, cần duyệt tay");
+
   const supabase = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
 
   try {
@@ -63,8 +67,10 @@ Deno.serve(async (req) => {
     const email = findPayer(paid, emails);
     if (!email) return done(`Chưa khớp Gmail nào, cần duyệt tay: giao dịch ${body.id}`);
 
-    const up = await supabase.from("pro_members").upsert({ email });
-    if (up.error) throw up.error;
+    // Cộng 30 ngày; cùng một giao dịch gửi lại thì không cộng thêm
+    const paidUp = await supabase.rpc("mf_pro_paid", { p_tx: txId, p_email: email, p_amount: amount });
+    if (paidUp.error) throw paidUp.error;
+    if (!paidUp.data) return done(`Giao dịch ${txId} đã được cộng trước đó`);
     const del = await supabase.from("pro_requests").delete().eq("email", email);
     if (del.error) console.error("Đã duyệt nhưng chưa xóa được yêu cầu cũ", del.error);
     return done(`Đã duyệt ${email}`);

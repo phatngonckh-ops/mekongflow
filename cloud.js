@@ -13,8 +13,21 @@ const SUPABASE_KEY = "sb_publishable_Z259HvuSXwVQuhroQ8MZ9w_f8iV081n";
   const isAdmin = (email) => ADMIN_EMAILS.includes(normEmail(email));
   let user = null;   // { id, email, name }
   let pro = false;
+  let proUntil = null; // ngày hết hạn PRO (chuỗi ISO), null = không giới hạn
   let ready = false; // true sau khi đã tải sổ từ cloud
   let queue = Promise.resolve();
+
+  // PRO còn hạn hay không, theo dòng trong pro_members (chưa có cột expires_at thì coi như không giới hạn)
+  const alive = (until) => !until || Date.parse(until) > Date.now();
+  const setPro = (row) => {
+    pro = isAdmin(user.email) || (!!row && alive(row.expires_at));
+    proUntil = pro && !isAdmin(user.email) ? row.expires_at || null : null;
+    proUntil ? localStorage.setItem("mf_pro_until", proUntil) : localStorage.removeItem("mf_pro_until");
+  };
+  const proDays = () => (proUntil ? Math.max(0, Math.ceil((Date.parse(proUntil) - Date.now()) / 864e5)) : Infinity);
+  const canRenew = () => pro && proDays() <= 7; // còn 7 ngày trở xuống thì cho gia hạn
+  const viDate = (iso) => new Date(iso).toLocaleDateString("vi-VN");
+  const fetchPro = async () => check(await sb.from("pro_members").select("*").eq("email", user.email).maybeSingle());
 
   const check = ({ data, error }) => { if (error) throw error; return data; };
   const snapKey = () => "mf_synced_" + user.id;
@@ -138,10 +151,10 @@ const SUPABASE_KEY = "sb_publishable_Z259HvuSXwVQuhroQ8MZ9w_f8iV081n";
   const checkProStatusOnce = async (silent = true) => {
     if (!sb || !user) return false;
     try {
-      const found = check(await sb.from("pro_members").select("email").eq("email", user.email).maybeSingle());
-      if (found || isAdmin(user.email)) {
-        pro = true;
-        localStorage.setItem("mf_pro_since_" + user.email, localStorage.getItem("mf_pro_since_" + user.email) || new Date().toISOString());
+      const wasPro = pro, before = proUntil, row = await fetchPro();
+      const ok = isAdmin(user.email) || (!!row && alive(row.expires_at) && (!wasPro || row.expires_at !== before)); // đang gia hạn: chờ ngày hết hạn đổi
+      if (ok) {
+        setPro(row);
         stopPayPolling();
         payModal?.classList.add("hidden");
         syncAuthUI();
@@ -155,7 +168,7 @@ const SUPABASE_KEY = "sb_publishable_Z259HvuSXwVQuhroQ8MZ9w_f8iV081n";
 
   const startPayPolling = () => {
     stopPayPolling();
-    if (!sb || !user || pro) return;
+    if (!sb || !user || (pro && !canRenew())) return;
     document.getElementById("payAutoPollBox")?.classList.remove("hidden");
     payPollTimer = setInterval(() => {
       if (!payModal || payModal.classList.contains("hidden")) { stopPayPolling(); return; }
@@ -244,37 +257,44 @@ const SUPABASE_KEY = "sb_publishable_Z259HvuSXwVQuhroQ8MZ9w_f8iV081n";
       document.getElementById("profilePlanText").textContent = admin
         ? "ADMIN (Toàn quyền PRO)"
         : pro
-        ? (() => {
-            const since = localStorage.getItem("mf_pro_since_" + user.email);
-            if (!since || !PAY_ON) return "Gói PRO (Đã duyệt)";
-            const left = Math.max(0, 30 - Math.floor((Date.now() - new Date(since).getTime()) / 86400000));
-            return `Gói PRO (Còn ${left} ngày${left <= 3 ? " • Sắp gia hạn" : ""})`;
-          })()
+        ? proUntil ? `Gói PRO (Còn ${proDays()} ngày, đến ${viDate(proUntil)})` : "Gói PRO (Đã duyệt)"
         : trialLeft() > 0 ? `Dùng thử PRO (còn ${trialLeft()} ngày)` : "Gói FREE";
     }
     setPlan(pro);
   };
 
   async function loadPlan() {
-    pro = isAdmin(user.email)
-      || !!check(await sb.from("pro_members").select("email").eq("email", user.email).maybeSingle());
+    const old = localStorage.getItem("mf_pro_until");
+    setPro(await fetchPro());
+    if (!pro && old && !alive(old)) showToast("Gói PRO đã hết hạn. Sổ của bạn vẫn còn nguyên và dùng miễn phí.");
     syncAuthUI();
     const note = document.getElementById("payPendingNote");
-    const req = pro ? null : check(await sb.from("pro_requests").select("email").eq("email", user.email).maybeSingle());
+    const req = pro && !canRenew() ? null : check(await sb.from("pro_requests").select("email").eq("email", user.email).maybeSingle());
     note.textContent = "Yêu cầu của " + user.email + " đang chờ Admin duyệt.";
     note.classList.toggle("hidden", !req);
   }
+
+  // true khi còn chờ biết đã đăng nhập chưa hoặc sổ cloud chưa tải xong: khoản định kỳ phải đợi
+  window.mfCloudPending = !!sb;
+  const cloudSettled = () => { window.mfCloudPending = false; window.mfRunRecurring?.(); };
+
+  // Trang mở lâu: tới giờ hết hạn thì hỏi lại cloud
+  const tickPro = () => { if (user && pro && !alive(proUntil)) loadPlan().catch(() => { pro = false; syncAuthUI(); }); };
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) tickPro(); });
+  setInterval(tickPro, 36e5);
 
   async function onSession(session) {
     const u = session?.user;
     if (u && user?.id === u.id) return;
     ready = false;
-    if (!u) { user = null; pro = false; clearLocal(); syncAuthUI(); return; }
+    if (!u) { user = null; pro = false; proUntil = null; localStorage.removeItem("mf_pro_until"); clearLocal(); syncAuthUI(); return cloudSettled(); }
+    window.mfCloudPending = true;
     if (localStorage.getItem(OWNER_KEY) && localStorage.getItem(OWNER_KEY) !== u.id) clearLocal();
     user = { id: u.id, email: normEmail(u.email), name: u.user_metadata?.full_name || "" };
-    pro = isAdmin(user.email) || localStorage.getItem("mf_pro") === "1";
+    proUntil = localStorage.getItem("mf_pro_until"); // dùng tạm bản lưu trên máy tới khi hỏi được cloud
+    pro = isAdmin(user.email) || (localStorage.getItem("mf_pro") === "1" && alive(proUntil));
     syncAuthUI();
-    try { await loadLedger(); await loadPlan(); }
+    try { await loadLedger(); cloudSettled(); await loadPlan(); }
     catch (e) { console.error(e); showToast("Lỗi cloud: " + (e?.message || e?.code || "Kiểm tra mạng rồi tải lại trang.")); }
   }
 
@@ -300,7 +320,7 @@ const SUPABASE_KEY = "sb_publishable_Z259HvuSXwVQuhroQ8MZ9w_f8iV081n";
   });
 
   const openProUpgrade = (plan = "pro") => {
-    if (pro) return showToast("Tài khoản của bạn đã ở gói PRO!");
+    if (pro && !canRenew()) return showToast("Tài khoản của bạn đã ở gói PRO!");
     if (!PAY_ON) return showToast("MekongFlow đang tạm dừng thu phí, bạn không cần chuyển khoản.");
     if (!user) {
       showToast("Vui lòng đăng nhập Google trước khi đăng ký gói PRO!");
@@ -393,7 +413,7 @@ const SUPABASE_KEY = "sb_publishable_Z259HvuSXwVQuhroQ8MZ9w_f8iV081n";
 
   document.getElementById("confirmPayBtn")?.addEventListener("click", async () => {
     if (!PAY_ON || !user) return openProUpgrade(payPlan);
-    if (pro) { payModal.classList.add("hidden"); return showToast("Tài khoản của bạn đã ở gói PRO!"); }
+    if (pro && !canRenew()) { payModal.classList.add("hidden"); return showToast("Tài khoản của bạn đã ở gói PRO!"); }
     if (!pendingReceiptData) {
       showToast("Vui lòng tải lên ảnh hóa đơn chuyển khoản trước khi gửi yêu cầu!");
       return receiptFileInput?.click();
@@ -492,39 +512,41 @@ const SUPABASE_KEY = "sb_publishable_Z259HvuSXwVQuhroQ8MZ9w_f8iV081n";
   async function renderAdminList() {
     const listEl = document.getElementById("adminReqList");
     const reqs = check(await sb.from("pro_requests").select("email,name,created_at,receipt_name").order("created_at", { ascending: false }));
-    const members = check(await sb.from("pro_members").select("email"));
-    const approved = new Set(members.map((m) => m.email));
+    const members = check(await sb.from("pro_members").select("*"));
+    const until = new Map(members.map((m) => [m.email, m.expires_at || null]));
     const map = new Map(reqs.map((r) => [r.email, r]));
-    approved.forEach((e) => { if (!map.has(e)) map.set(e, { email: e }); });
+    until.forEach((_, e) => { if (!map.has(e)) map.set(e, { email: e }); });
 
     listEl.innerHTML = "";
     document.getElementById("adminEmptyMsg").classList.toggle("hidden", map.size > 0);
     map.forEach((item) => {
-      const isApp = approved.has(item.email);
+      const had = until.has(item.email), end = until.get(item.email), isApp = had && alive(end);
       const li = document.createElement("li");
       li.className = "admin-req-item";
       li.innerHTML = `
         <div>
           <strong>${esc(item.email)}</strong>
           <small>${item.created_at ? esc(new Date(item.created_at).toLocaleString("vi-VN")) : "Duyệt trực tiếp"}${item.receipt_name?.startsWith("[Student]") ? " • Gói Student" : ""}</small>
+          ${had ? `<small style="display:block">${!end ? "Không giới hạn thời gian" : (isApp ? "Hết hạn: " : "Đã hết hạn: ") + esc(viDate(end))}</small>` : ""}
           ${item.created_at ? `<small style="display:block">Nội dung CK: ${esc(makeOrderCode(normEmail(item.email), PLANS[item.receipt_name?.startsWith("[Student]") ? "student" : "pro"].prefix))}</small>` : ""}
         </div>
         <div style="display:flex; align-items:center; gap:0.4rem;">
-          <span class="status-chip ${isApp ? "status-approved" : "status-pending"}">${isApp ? "Đã lên PRO" : "Chờ duyệt"}</span>
+          <span class="status-chip ${isApp ? "status-approved" : "status-pending"}">${isApp ? "Đã lên PRO" : had ? "Hết hạn" : "Chờ duyệt"}</span>
+          ${isApp && end ? `<button type="button" class="btn-cobalt" data-act="more">+30 ngày</button>` : ""}
           <button type="button" data-act="toggle" class="${isApp ? "act-btn act-del" : "btn-cobalt"}">${isApp ? "Thu hồi" : "Duyệt PRO"}</button>
           ${item.created_at ? `<button type="button" class="act-btn" data-act="receipt">Xem hóa đơn</button>` : ""}
         </div>`;
       li.querySelector('[data-act="toggle"]').addEventListener("click", () => setMember(item.email, !isApp));
+      li.querySelector('[data-act="more"]')?.addEventListener("click", () => setMember(item.email, true));
       li.querySelector('[data-act="receipt"]')?.addEventListener("click", () => showReceipt(item.email));
       listEl.appendChild(li);
     });
   }
 
   async function setMember(email, approve) {
-    const t = sb.from("pro_members");
-    const { error } = approve ? await t.upsert({ email }) : await t.delete().eq("email", email);
-    if (error) return showToast("Không thực hiện được, vui lòng thử lại.");
-    showToast((approve ? "✓ Đã duyệt PRO cho " : "Đã thu hồi PRO của ") + email);
+    const { data, error } = approve ? await sb.rpc("mf_extend_pro", { p_email: email, p_days: 30 }) : await sb.from("pro_members").delete().eq("email", email);
+    if (error) { console.error(error); return showToast(approve && error.code === "PGRST202" ? "Hãy chạy supabase-setup.sql bản mới trong Supabase trước." : "Không thực hiện được, vui lòng thử lại."); }
+    showToast((approve ? "✓ Đã duyệt PRO cho " + email + (data ? " đến " + viDate(data) : "") : "Đã thu hồi PRO của " + email));
     renderAdminList().catch(console.error);
   }
 
