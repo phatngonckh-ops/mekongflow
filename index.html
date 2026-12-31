@@ -9793,7 +9793,7 @@ window.mfLiftSvg = (svg, sels) => {
   </div>
 
   <form class="mf-chat-form" id="mfChatForm">
-    <input type="text" class="mf-chat-input" id="mfChatInput" placeholder="Nhập thắc mắc về sản phẩm..." autocomplete="off" />
+    <input type="text" class="mf-chat-input" id="mfChatInput" placeholder="Hỏi về buôn bán, sổ sách, MekongFlow..." maxlength="1000" autocomplete="off" />
     <button type="submit" class="mf-chat-send" aria-label="Gửi câu hỏi">➤</button>
   </form>
 </section>
@@ -10040,7 +10040,7 @@ window.mfLiftSvg = (svg, sels) => {
     if (!greeted) {
       greeted = true;
       appendMsg(
-        "Xin chào! Mình là <b>Trợ lý 3D MekongFlow</b>. Bạn đang thắc mắc về tính năng, bảng giá Free/Pro hay mốc thuế 1 tỷ/năm? Chọn câu hỏi nhanh bên dưới hoặc gõ cho mình nhé!",
+        "Xin chào! Mình là <b>Trợ lý 3D MekongFlow</b>. Bạn cứ gõ câu hỏi về buôn bán, sổ sách hay cách dùng web, hoặc chọn nhanh bên dưới nhé!<br><small>Câu bạn gõ được gửi tới AI của Google để trả lời, có thể có lúc sai. Đừng gửi mật khẩu, mã OTP hay số thẻ.</small>",
         "bot"
       );
     }
@@ -10060,23 +10060,58 @@ window.mfLiftSvg = (svg, sels) => {
   if (tipEl) tipEl.addEventListener("click", openChat);
   closeBtn.addEventListener("click", closeChat);
 
-  const handleQuestion = (qText) => {
+  // Câu gõ tay hỏi AI qua api/chat.js. AI lỗi hoặc chưa có key thì dùng câu trả lời soạn sẵn ở trên.
+  const chatLog = []; // các lượt gần đây, để AI hiểu câu hỏi nối tiếp
+  let chatBusy = false;
+  const aiHtml = (t) => esc(t).replace(/\*\*([^*\n]+)\*\*/g, "<b>$1</b>").replace(/^[ \t]*[*-][ \t]+/gm, "• ").replace(/\n{2,}/g, "\n").replace(/\n/g, "<br>");
+  const plain = (html) => { const d = document.createElement("div"); d.innerHTML = html.replace(/<br>/g, "\n"); return d.textContent; };
+  const askAI = async () => {
+    const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 28000);
+    try {
+      const r = await fetch("/api/chat", {
+        method: "POST", headers: { "Content-Type": "application/json" }, signal: ctl.signal,
+        body: JSON.stringify({ messages: chatLog.slice(-8), payOn: PAY_ON })
+      });
+      const data = await r.json();
+      if (!r.ok || !data.reply) throw new Error(data.error || r.status);
+      return data.reply;
+    } finally { clearTimeout(timer); }
+  };
+
+  const handleQuestion = async (qText, useAI) => {
     const clean = (qText || "").trim();
-    if (!clean) return;
-    appendMsg(clean.replace(/</g, "&lt;"), "user");
+    if (!clean || chatBusy) return false;
+    chatBusy = true;
+    appendMsg(esc(clean), "user");
+    chatLog.push({ role: "user", text: clean });
     setMood("thinking");
-    setTimeout(() => {
+    let reply = "";
+    if (useAI) {
+      appendMsg("Đang trả lời…", "bot");
+      const wait = bodyEl.lastElementChild;
+      try { reply = await askAI(); } catch (e) { console.warn("Trợ lý AI:", e.message); }
+      wait.remove();
+    } else await new Promise((ok) => setTimeout(ok, 320));
+    if (reply) {
+      setMood("grin");
+      appendMsg(aiHtml(reply), "bot");
+      chatLog.push({ role: "model", text: reply });
+    } else {
       const res = getAnswer(clean);
       setMood(res.mood || "grin");
-      appendMsg(res.text, "bot", res.actions || []);
-    }, 320);
+      appendMsg((useAI ? "<small>AI đang bận, đây là câu trả lời có sẵn:</small><br>" : "") + res.text, "bot", res.actions || []);
+      chatLog.push({ role: "model", text: plain(res.text) });
+    }
+    chatBusy = false;
+    return true;
   };
 
   formEl.addEventListener("submit", (e) => {
     e.preventDefault();
+    if (chatBusy) return; // đang chờ trả lời: giữ nguyên chữ khách đang gõ
     const val = inputEl.value;
     inputEl.value = "";
-    handleQuestion(val);
+    handleQuestion(val, true);
   });
 
   chipsEl.addEventListener("click", (e) => {
